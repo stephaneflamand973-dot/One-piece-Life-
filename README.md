@@ -128,3 +128,15 @@ Tests : navigation interceptée, reprise après rechargement, abordage, fuite, n
 ## V0.6.0 proposée
 
 Développer les **styles de combat du personnage**, l'entraînement du Haki et les Fruits du Démon, avec des probabilités dynamiques et une progression façon BitLife.
+
+---
+
+# Hoop Performance (`hoop-performance/`)
+
+Suivi de musculation pour basketteur, pensé pour l'iPhone. Refonte de l'application Floot du même nom, pour un seul utilisateur.
+
+- **Progression automatique :** au bilan, une charge réussie au-dessus du programme devient la charge de la prochaine même séance. La plupart des séries réussies plus lourd : la nouvelle charge est reprise. Une seule : un cran de plus au maximum. Répétitions manquées : simple proposition à cocher.
+- **Fichiers :** `donnees.js` (programme de départ), `logique.js` (règles, sans affichage), `stockage.js` (sauvegarde), `app.js` (écrans), `sw.js` (hors ligne).
+- **Mise à jour :** augmenter le numéro de `CACHE` dans `sw.js` à chaque modification, sinon les téléphones gardent l'ancienne version.
+- **Données :** sur l'appareil ; synchronisées dans une base privée quand la page est publiée comme artefact Claude. Aucune donnée d'entraînement n'est envoyée au dépôt.
+- **Tests :** `node --test test/hoop-performance.test.mjs` (règles) et `node test/browser/hoop-performance.mjs [dossier]` (parcours complet, demande Playwright).
