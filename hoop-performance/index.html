@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoop Performance</title>
+<meta name="claude:search" content="Application de suivi de musculation pour basketteur, en français. On y suit deux séances guidées A et B, série par série, avec minuteur de repos ; le bilan augmente automatiquement les charges réussies. Calendrier des entraînements club et des matchs, courbes de progression et historique. Écran sombre bleu nuit et bleu vif, pensé pour téléphone. Carnet d'entraînement, workout tracker.">
+<meta name="theme-color" content="#0a111e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hoop">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icone-180.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app"><p class="attente">Chargement de ton programme…</p></main>
+<nav id="nav" aria-label="Menu principal" hidden></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialogue"></dialog>
+<script src="./donnees.js"></script>
+<script src="./logique.js"></script>
+<script src="./stockage.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

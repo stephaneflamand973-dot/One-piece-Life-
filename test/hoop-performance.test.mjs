@@ -1,0 +1,114 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import "../hoop-performance/donnees.js";
+import "../hoop-performance/logique.js";
+const L = globalThis.HoopLogique, D = globalThis.HoopDonnees;
+
+const squat = { id: "x", nom: "Squat", series: 3, cible: 5, unite: "reps", cote: "", charge: 70, pas: 2.5, repos: 180 };
+const log = (sets, effort = null) => ({ id: "x", effort, unite: "reps", sets: sets.map(([charge, reps, fait = true]) => ({ charge, reps, fait })) });
+const essai = (sets, opt, exo = squat, effort) => { const p = L.proposer(exo, log(sets, effort), opt); return p && [p.champ, p.a, p.auto]; };
+
+test("charge augmentée et réussie : la prochaine séance augmente automatiquement", () => {
+  assert.deepEqual(essai([[75, 5], [75, 5], [75, 5]]), ["charge", 75, true]);
+  assert.deepEqual(essai([[70, 5], [75, 5], [75, 5]]), ["charge", 75, true]);
+  assert.deepEqual(essai([[70, 5], [72.5, 5], [75, 5]]), ["charge", 72.5, true]);
+});
+test("une seule série plus lourde : un seul cran", () => {
+  assert.deepEqual(essai([[70, 5], [70, 5], [80, 5]]), ["charge", 72.5, true]);
+  assert.deepEqual(essai([[70, 5], [70, 5], [71, 5]]), ["charge", 71, true]);
+});
+test("plus lourd mais répétitions manquées : proposition non cochée", () => {
+  assert.deepEqual(essai([[70, 5], [75, 3], [75, 2]]), ["charge", 72.5, false]);
+});
+test("séries non validées ignorées", () => {
+  assert.equal(essai([[90, 5, false], [90, 5, false], [90, 5, false]]), null);
+  assert.equal(essai([[70, 5], [70, 5], [90, 5, false]]), null);
+});
+test("séance conforme : rien ne change ; facile ou +2 reps : proposition", () => {
+  assert.equal(essai([[70, 5], [70, 5], [70, 5]]), null);
+  assert.deepEqual(essai([[70, 5], [70, 5], [70, 5]], {}, squat, "facile"), ["charge", 72.5, false]);
+  assert.deepEqual(essai([[70, 7], [70, 7], [70, 8]]), ["charge", 72.5, false]);
+});
+test("échec deux fois de suite : baisse proposée, jamais imposée", () => {
+  const rate = [[70, 4], [70, 3], [70, 3]];
+  assert.equal(essai(rate), null);
+  assert.deepEqual(essai(rate, { precedent: log(rate) }), ["charge", 62.5, false]);
+});
+test("séance allégée : ne baisse jamais le programme, mais peut l'augmenter", () => {
+  assert.equal(essai([[62.5, 5], [62.5, 5]], { allegee: true }), null);
+  assert.deepEqual(essai([[75, 5], [75, 5]], { allegee: true }), ["charge", 75, true]);
+});
+test("poids du corps : première charge, ou répétitions et secondes en plus", () => {
+  const pdc = { ...squat, charge: null, cible: 12 };
+  assert.deepEqual(essai([[null, 15], [null, 14], [null, 14]], {}, pdc), ["cible", 14, true]);
+  assert.equal(essai([[null, 15], [null, 14]], {}, pdc), null);
+  assert.deepEqual(essai([[20, 12], [25, 12], [25, 12]], {}, pdc), ["charge", 20, true]);
+  assert.deepEqual(essai([[null, 50], [null, 45], [null, 45]], {}, { ...pdc, unite: "s", cible: 40 }), ["cible", 45, true]);
+});
+test("bilan puis application : la séance suivante démarre à la nouvelle charge", () => {
+  const etat = D.etat(), s = L.creer(etat, "A"), e = s.exos.find(x => x.id === "a-squat");
+  e.sets.forEach(x => Object.assign(x, { charge: 75, fait: true }));
+  const b = L.bilan(etat, s);
+  assert.equal(b.propositions.length, 1); assert.equal(b.propositions[0].ok, true);
+  assert.equal(b.records[0].charge, 75);
+  const r = L.appliquer(etat.programme, "A", b.propositions);
+  assert.deepEqual(r.faites.map(f => [f.id, f.de, f.a]), [["a-squat", 70, 75]]);
+  assert.equal(etat.programme.A.exos[1].charge, 70, "l'original n'est pas modifié");
+  assert.equal(L.creer({ ...etat, programme: r.programme }, "A").exos[1].sets[0].charge, 75);
+  etat.reglages.auto = false;
+  assert.equal(L.bilan(etat, s).propositions[0].ok, false);
+});
+test("version allégée : jambes seulement", () => {
+  const s = L.creer(D.etat(), "B", { allegee: true });
+  const v = id => { const e = s.exos.find(x => x.id === id); return [e.sets.length, e.sets[0].charge]; };
+  assert.deepEqual(v("b-couche"), [3, 65]);
+  assert.deepEqual(v("b-rdl"), [2, 32.5]);
+  assert.deepEqual(v("b-copenhagen"), [1, null]);
+});
+
+const J = (a, m, j, h = 12) => new Date(a, m - 1, j, h);
+const faite = (lettre, d) => ({ id: "s" + +d, maj: 1, lettre, debut: +d, exos: [] });
+test("conseil du jour", () => {
+  const e = D.etat(); // club lundi, mercredi, vendredi ; 22/12/2026 = mardi
+  assert.equal(L.conseil(e, J(2026, 12, 22)).type, "go");
+  assert.equal(L.conseil(e, J(2026, 12, 22)).lettre, "A");
+  assert.equal(L.conseil(e, J(2026, 12, 23)).type, "club");
+  e.seances = [faite("A", J(2026, 12, 22))];
+  assert.equal(L.conseil(e, J(2026, 12, 22, 20)).type, "fait");
+  assert.equal(L.conseil(e, J(2026, 12, 23, 1)).type, "repos");
+  assert.equal(L.conseil(e, J(2026, 12, 24)).lettre, "B");
+  e.matchs = [{ id: "m", date: "2026-12-26", heure: "20:00" }];
+  assert.equal(L.conseil(e, J(2026, 12, 24)).type, "allege");
+  assert.equal(L.conseil(e, J(2026, 12, 26)).type, "match");
+  assert.equal(L.conseil(e, J(2026, 12, 29)).type, "go", "un match passé ne compte plus");
+});
+test("semaines réussies d'affilée, y compris au changement d'heure", () => {
+  const e = D.etat();
+  e.seances = [J(2026, 10, 20), J(2026, 10, 22), J(2026, 10, 27), J(2026, 10, 29)].map((d, i) => faite("AB"[i % 2], d));
+  assert.deepEqual(L.semaines(e, J(2026, 11, 3)), { cette: 0, suite: 2 });
+  assert.equal(L.ecartJours(J(2026, 10, 24, 23), J(2026, 10, 25, 1)), 1);
+});
+test("saisie et disques", () => {
+  assert.equal(L.nombre("72,5"), 72.5); assert.equal(L.nombre("abc"), null); assert.equal(L.nombre("-5"), null); assert.equal(L.nombre(""), null);
+  assert.deepEqual(L.disques(70), [20, 5]); assert.deepEqual(L.disques(20), []); assert.equal(L.disques(71), null);
+});
+test("synchronisation : un téléphone neuf n'écrase jamais les données existantes", () => {
+  const distant = D.etat(); distant.maj = 100; distant.programme.A.exos[1].charge = 90; distant.seances = [faite("A", J(2026, 12, 1))];
+  const neuf = D.etat(); neuf.maj = 999;
+  const r = L.fusionner(neuf, distant);
+  assert.equal(r.programme.A.exos[1].charge, 90); assert.equal(r.seances.length, 1);
+  const local = { ...L.copie(r), maj: 200, supprimees: { [r.seances[0].id]: 150 }, seances: [] };
+  assert.equal(L.fusionner(local, distant).seances.length, 0, "une séance supprimée ne revient pas");
+});
+test("sauvegarde importée : vérifiée", () => {
+  const e = D.etat(); assert.ok(L.verifier(L.copie(e)));
+  assert.equal(L.verifier({}), null); assert.equal(L.verifier(null), null);
+  const casse = L.copie(e); casse.programme.A.exos[0].series = "3"; assert.equal(L.verifier(casse), null);
+});
+test("hors ligne : tous les fichiers de la page sont mis en cache", () => {
+  const sw = readFileSync("hoop-performance/sw.js", "utf8"), page = readFileSync("hoop-performance/index.html", "utf8") + readFileSync("hoop-performance/style.css", "utf8");
+  const liste = [...sw.matchAll(/"\.\/([^"]+)"/g)].map(m => m[1]);
+  for (const f of liste) assert.ok(existsSync("hoop-performance/" + f), f);
+  for (const m of page.matchAll(/(?:src|href)="(?!data:|#)([^"]+)"|url\("([^"]+)"\)/g)) assert.ok(liste.includes((m[1] || m[2]).replace("./", "")), m[0]);
+});
