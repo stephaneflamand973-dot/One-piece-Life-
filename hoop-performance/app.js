@@ -26,21 +26,21 @@
     if (!S.ecrire(E)) toast("Impossible d'enregistrer : la mémoire du téléphone est pleine ou bloquée.");
   }
   const sauver = () => { garder(); rendre(); };
-  const exoActif = () => E.active.exos[E.active.etape - 1];
+  const groupeDe = e => e.groupe || D.groupes[e.id], exoActif = () => E.active.exos[E.active.etape - 1];
   const exoProg = id => ["A", "B"].flatMap(l => E.programme[l].exos).find(e => e.id === id);
 
   // --- Petits éléments ---
   const objectif = e => `${e.series} × ${e.cible}${e.unite === "s" ? " s" : ""}${e.cote ? "/" + h(e.cote) : e.unite === "reps" ? " reps" : ""}`;
   const resume = e => `${objectif(e)} · ${kg(e.charge)} · repos ${mmss(e.repos)}`;
   const serieTxt = (s, u) => `${s.charge ? fr(s.charge) + " kg × " : ""}${s.reps}${u === "s" ? " s" : s.charge ? "" : " reps"}`;
-  const duree = p => Math.round((18 * 60 + p.exos.reduce((n, e) => n + e.series * (e.repos + (e.unite === "s" ? e.cible : 35) * (e.cote ? 2 : 1)), 0)) / 300) * 5;
+  const duree = p => L.duree(p.exos);
   const choix = (action, options, actuel, nom) => `<div class="choix" role="group" aria-label="${nom}">${options.map(([v, t]) => `<button data-a="${action}" data-v="${v}" aria-pressed="${v === actuel}">${t}</button>`).join("")}</div>`;
   const changement = c => `${c.de == null ? "à définir" : fr(c.de)} → ${fr(c.a)} ${c.champ === "charge" ? "kg" : c.unite}`;
 
   let minToast = 0, annulation = null;
-  function toast(texte, annuler) {
+  function toast(texte, annuler, bouton = "Annuler") {
     annulation = annuler || null; clearTimeout(minToast);
-    $("#toast").innerHTML = `<div><span>${h(texte)}</span>${annuler ? '<button data-a="annuler">Annuler</button>' : ""}</div>`;
+    $("#toast").innerHTML = `<div><span>${h(texte)}</span>${annuler ? `<button data-a="annuler">${bouton}</button>` : ""}</div>`;
     minToast = setTimeout(() => { $("#toast").innerHTML = ""; annulation = null; }, annuler ? 8000 : 4000);
   }
   function ouvrir(html) { const d = $("#dialogue"); d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; }
@@ -77,6 +77,7 @@
     const charges = p.exos.filter(e => e.charge != null), der = L.derniere(E.seances.filter(s => s.lettre === lettre));
     const gains = new Map((der?.changements || []).map(g => [g.id, g]));
     return `<div class="marque"><i>${ico("pouls")}</i><span>HOOP <b>PERFORMANCE</b></span></div>${heros}
+      ${L.copieARefaire(E) && !a ? `<section class="carte ligne entre"><div><h3>${L.copieARefaire(E)} séances sans copie</h3><p class="petit doux">Tes données ne sont que sur ce téléphone.</p></div><button class="b" data-a="exporter">Copier</button></section>` : ""}
       <section><h2>Cette semaine</h2><ul class="semaine">${jours}</ul>
         ${ideal ? `<p class="petit doux" style="margin-top:10px">Meilleur jour pour la séance ${c.lettre} : ${date(c.meilleur.date, { weekday: "long", day: "numeric" })}.</p>` : ""}</section>
       <section class="carte ligne entre"><div><h3>${m ? `Match ${dans === 0 ? "aujourd'hui" : dans === 1 ? "demain" : date(L.deCle(m.date), { weekday: "long", day: "numeric", month: "long" })}` : "Aucun match prévu"}</h3>
@@ -117,39 +118,52 @@
 
   // --- Progrès ---
   const seancesTriees = () => [...E.seances].sort((a, b) => b.debut - a.debut);
-  function vueProgres() {
-    const suivis = ["A", "B"].flatMap(l => E.programme[l].exos).map(e => ({ e, n: L.historique(E.seances, e.id).length }));
-    if (!E.seances.length) return `<h1>Progrès</h1><div class="carte" style="margin-top:20px"><h2>Tes courbes démarrent à la prochaine séance</h2><p class="doux" style="margin-top:8px">Termine une séance ici et tu verras la charge de chaque exercice évoluer, tes records et le détail de chaque entraînement.</p><button class="b fort large" style="margin-top:18px" data-a="aller" data-v="accueil">Voir ma prochaine séance</button></div>`;
-    if (!suivis.some(x => x.e.id === ui.exoProgres && x.n)) ui.exoProgres = (suivis.filter(x => x.n && x.e.charge != null).sort((a, b) => b.n - a.n)[0] || suivis.find(x => x.n) || suivis[0]).e.id;
-    const e = exoProg(ui.exoProgres), hist = e ? L.historique(E.seances, e.id) : [], leste = hist.some(x => x.charge > 0), val = x => leste ? x.charge : x.reps, u = leste ? "kg" : e?.unite === "s" ? "s" : "reps";
-    const max = hist.reduce((r, x) => !r || val(x) > val(r) ? x : r, null), force = Math.max(0, ...hist.map(x => x.force)), gain = hist.length > 1 ? L.arrondi(val(hist.at(-1)) - val(hist[0])) : null;
-    return `<h1>Progrès</h1><section style="margin-top:18px"><label class="champ">Exercice<select id="exoProgres" data-c="exoProgres">${["A", "B"].map(l => `<optgroup label="Séance ${l}">${E.programme[l].exos.map(x => `<option value="${h(x.id)}"${x.id === ui.exoProgres ? " selected" : ""}>${h(x.nom)}</option>`).join("")}</optgroup>`).join("")}</select></label>
-      <div class="carte" style="margin-top:12px">${hist.length ? `<p id="lecture" class="nom"></p><svg class="courbe" id="courbe" role="img" aria-label="${leste ? "Charge maximale" : "Meilleure série"} par séance, ${h(e.nom)}"></svg>
-        <div class="stats" style="margin-top:14px"><div><span class="chiffre">${fr(val(max))}</span><span>${u}, meilleure ${leste ? "charge" : "série"}</span></div><div><span class="chiffre">${gain == null ? "–" : (gain > 0 ? "+" : "") + fr(gain)}</span><span>${u} depuis le début</span></div>${force ? `<div><span class="chiffre">${fr(Math.round(force))}</span><span>kg, maximum estimé sur 1 rép.</span></div>` : ""}</div>` : '<p class="doux">Pas encore de série enregistrée pour cet exercice.</p>'}</div></section>
-      <section><h2>Historique</h2><ul class="liste">${seancesTriees().map(s => `<li><button class="rang" data-a="voirSeance" data-v="${h(s.id)}"><span class="pastille">${h(s.lettre)}</span><span class="pousse"><span class="nom">${date(s.debut, { weekday: "long", day: "numeric", month: "long" })}</span><br><span class="doux petit">${pl(L.nbSeries(s), "série")}, ${L.volume(s).toLocaleString("fr-FR")} kg soulevés${s.allegee ? ", allégée" : ""}</span>${(s.changements || []).some(c => c.a > c.de) ? `<br><span class="hausse petit">${pl(s.changements.filter(c => c.a > c.de).length, "augmentation")}</span>` : ""}</span>${ico("droite")}</button></li>`).join("")}</ul></section>`;
+  // Points de la courbe choisie : { date, val, texte }
+  function serieChoisie(id) {
+    if (id?.startsWith("m:")) {
+      const type = id.slice(2), t = D.mesures[type];
+      return { nom: t.nom, u: t.unite, type, quoi: "meilleure mesure", points: E.mesures.filter(m => m.type === type).sort((a, b) => a.date.localeCompare(b.date)).map(m => ({ id: m.id, date: +L.deCle(m.date), val: m.valeur, texte: "" })) };
+    }
+    const e = exoProg(id) || L.autresExos(E).find(x => x.id === id); if (!e) return null;
+    const hist = L.historique(E.seances, id), leste = hist.some(x => x.charge > 0);
+    return { nom: e.nom, u: leste ? "kg" : e.unite === "s" ? "s" : "reps", quoi: leste ? "meilleure charge" : "meilleure série", force: Math.max(0, ...hist.map(x => x.force)),
+      points: hist.map(x => ({ date: x.date, val: leste ? x.charge : x.reps, texte: (leste ? ` (${x.sets.map(z => z.reps).join(", ")} ${x.unite === "s" ? "s" : "reps"})` : "") + (x.allegee ? ", séance allégée" : "") })) };
   }
+  function vueProgres() {
+    if (!E.seances.length && !E.mesures.length) return `<h1>Progrès</h1><div class="carte" style="margin-top:20px"><h2>Tes courbes démarrent à la prochaine séance</h2><p class="doux" style="margin-top:8px">Termine une séance ici et tu verras la charge de chaque exercice évoluer, tes records et le détail de chaque entraînement.</p><button class="b fort large" style="margin-top:18px" data-a="aller" data-v="accueil">Voir ma prochaine séance</button><button class="b large" style="margin-top:12px" data-a="mesurer" data-v="detente">Noter ma détente</button></div>`;
+    const autres = L.autresExos(E), suivis = [...["A", "B"].flatMap(l => E.programme[l].exos), ...autres].map(e => ({ id: e.id, charge: e.charge, n: L.historique(E.seances, e.id).length })).filter(x => x.n);
+    if (!serieChoisie(ui.exoProgres)) ui.exoProgres = (suivis.filter(x => x.charge != null).sort((a, b) => b.n - a.n)[0] || suivis[0])?.id || "m:" + E.mesures[0].type;
+    const c = serieChoisie(ui.exoProgres), p = c.points, max = Math.max(...p.map(x => x.val)), gain = p.length > 1 ? L.arrondi(p.at(-1).val - p[0].val) : null, opt = (v, t) => `<option value="${h(v)}"${v === ui.exoProgres ? " selected" : ""}>${h(t)}</option>`;
+    const premier = c.type === "poids" ? [p.at(-1)?.val, "dernière mesure"] : [max, c.quoi];
+    return `<h1>Progrès</h1><section style="margin-top:18px"><label class="champ">Ce que tu suis<select id="exoProgres" data-c="exoProgres"><optgroup label="Mon corps">${Object.entries(D.mesures).map(([k, m]) => opt("m:" + k, m.nom)).join("")}</optgroup>${["A", "B"].map(l => `<optgroup label="Séance ${l}">${E.programme[l].exos.map(x => opt(x.id, x.nom)).join("")}</optgroup>`).join("")}${autres.length ? `<optgroup label="Hors programme">${autres.map(x => opt(x.id, x.nom)).join("")}</optgroup>` : ""}</select></label>
+      <div class="carte" style="margin-top:12px">${p.length ? `<p id="lecture" class="nom"></p><svg class="courbe" id="courbe" role="img" aria-label="${h(c.nom)}, ${pl(p.length, "point")}"></svg>
+        <div class="stats" style="margin-top:14px"><div><span class="chiffre">${fr(premier[0])}</span><span>${c.u}, ${premier[1]}</span></div><div><span class="chiffre">${gain == null ? "–" : (gain > 0 ? "+" : "") + fr(gain)}</span><span>${c.u} depuis le début</span></div>${c.force ? `<div><span class="chiffre">${fr(Math.round(c.force))}</span><span>kg, maximum estimé sur 1 rép.</span></div>` : ""}</div>` : `<p class="doux">${c.type ? D.mesures[c.type].aide : "Pas encore de série enregistrée pour cet exercice."}</p>`}
+        ${c.type ? `<button class="b large" style="margin-top:16px" data-a="mesurer" data-v="${c.type}">${ico("plus")}Ajouter une mesure</button>${p.length ? `<ul class="liste" style="margin-top:8px">${[...p].reverse().slice(0, 8).map(x => `<li class="ligne" style="min-height:52px"><span class="pousse">${date(x.date, { day: "numeric", month: "long" })}</span><b>${fr(x.val)} ${c.u}</b><button class="b danger" data-a="supprimerMesure" data-v="${h(x.id)}" aria-label="Supprimer la mesure du ${date(x.date)}">Supprimer</button></li>`).join("")}</ul>` : ""}` : ""}</div></section>
+      ${E.seances.length ? `<section><h2>Historique</h2><ul class="liste">${seancesTriees().map(ligneSeance).join("")}</ul></section>` : ""}`;
+  }
+  const ligneSeance = s => { const hausses = (s.changements || []).filter(c => c.a > c.de).length, mal = s.exos.filter(e => e.effort === "douleur").length;
+    return `<li><button class="rang" data-a="voirSeance" data-v="${h(s.id)}"><span class="pastille">${h(s.lettre)}</span><span class="pousse"><span class="nom">${date(s.debut, { weekday: "long", day: "numeric", month: "long" })}</span><br><span class="doux petit">${pl(L.nbSeries(s), "série")}, ${L.volume(s).toLocaleString("fr-FR")} kg soulevés${s.allegee ? ", allégée" : s.courte ? ", courte" : ""}${mal ? ", douleur signalée" : ""}</span>${hausses ? `<br><span class="hausse petit">${pl(hausses, "augmentation")}</span>` : ""}</span>${ico("droite")}</button></li>`; };
   function dessinerCourbe() {
     const svg = $("#courbe"); if (!svg) return;
-    const e = exoProg(ui.exoProgres), hist = L.historique(E.seances, e.id), leste = hist.some(x => x.charge > 0), val = x => leste ? x.charge : x.reps, u = leste ? " kg" : e.unite === "s" ? " s" : " reps";
-    const W = svg.clientWidth || 300, H = 200, g = 40, dr = 16, ht = 26, b = 26, v = hist.map(val), brut = Math.max(...v) - Math.min(...v);
+    const c = serieChoisie(ui.exoProgres), hist = c.points, W = svg.clientWidth || 300, H = 200, g = 44, dr = 16, ht = 26, b = 26, v = hist.map(p => p.val), brut = Math.max(...v) - Math.min(...v);
     const pas = [1, 2.5, 5, 10, 20, 50, 100].find(p => brut / p <= 3) || 200, bas = Math.max(0, Math.floor(Math.min(...v) / pas) * pas - (brut ? 0 : pas)), haut = Math.ceil(Math.max(...v) / pas) * pas + (brut ? 0 : pas);
     const t0 = hist[0].date, t1 = hist.at(-1).date, x = d => t1 === t0 ? (g + W - dr) / 2 : g + (d - t0) / (t1 - t0) * (W - g - dr), y = n => ht + (haut - n) / (haut - bas) * (H - ht - b);
     let s = ""; for (let n = bas; n <= haut + .001; n += pas) s += `<line x1="${g}" x2="${W}" y1="${y(n)}" y2="${y(n)}" stroke="#2a4058"/><text x="${g - 8}" y="${y(n) + 4}" text-anchor="end">${fr(L.arrondi(n))}</text>`;
     s += t1 === t0 ? `<text x="${x(t0)}" y="${H - 4}" text-anchor="middle">${date(t0)}</text>` : `<text x="${g}" y="${H - 4}">${date(t0)}</text><text x="${W}" y="${H - 4}" text-anchor="end">${date(t1)}</text>`;
-    s += `<polyline fill="none" stroke="#4db2ff" stroke-width="2.500" stroke-linejoin="round" points="${hist.map(p => x(p.date) + "," + y(val(p))).join(" ")}"/>`;
+    s += `<polyline fill="none" stroke="#4db2ff" stroke-width="2.500" stroke-linejoin="round" points="${hist.map(p => x(p.date) + "," + y(p.val)).join(" ")}"/>`;
     const sel = Math.min(ui.point ?? hist.length - 1, hist.length - 1);
-    s += hist.map((p, i) => `<circle cx="${x(p.date)}" cy="${y(val(p))}" r="${i === sel ? 7 : 4.5}" fill="${i === sel ? "#f3f6fc" : "#4db2ff"}" stroke="#132036" stroke-width="2"/>`).join("");
+    s += hist.map((p, i) => `<circle cx="${x(p.date)}" cy="${y(p.val)}" r="${i === sel ? 7 : 4.5}" fill="${i === sel ? "#f3f6fc" : "#4db2ff"}" stroke="#132036" stroke-width="2"/>`).join("");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
-    $("#lecture").textContent = `${date(hist[sel].date, { day: "numeric", month: "long" })} : ${fr(val(hist[sel]))}${u}${leste ? ` (${hist[sel].sets.map(z => z.reps).join(", ")} reps)` : ""}`;
+    $("#lecture").textContent = `${date(hist[sel].date, { day: "numeric", month: "long" })} : ${fr(hist[sel].val)} ${c.u}${hist[sel].texte}`;
     svg.onpointerdown = svg.onpointermove = ev => {
-      if (ev.type === "pointermove" && ev.pointerType === "mouse" ? false : ev.type === "pointermove" && !ev.buttons) return;
+      if (ev.type === "pointermove" && ev.pointerType !== "mouse" && !ev.buttons) return;
       const px = ev.clientX - svg.getBoundingClientRect().left; let m = 0; hist.forEach((p, i) => { if (Math.abs(x(p.date) - px) < Math.abs(x(hist[m].date) - px)) m = i; });
       if (m !== ui.point) { ui.point = m; dessinerCourbe(); }
     };
   }
   function vueSeancePassee() {
     const s = E.seances.find(x => x.id === ui.seance); if (!s) { ui.seance = null; return vueProgres(); }
-    return `<button class="b nu" data-a="fermerSeance" style="padding-left:0">Retour aux progrès</button><h1>Séance ${h(s.lettre)}</h1><p class="doux">${h(s.nom)}${s.allegee ? ", version allégée" : ""}</p>
+    return `<button class="b nu" data-a="fermerSeance" style="padding-left:0">Retour aux progrès</button><h1>Séance ${h(s.lettre)}</h1><p class="doux">${h(s.nom)}${s.allegee ? ", version allégée" : s.courte ? ", version courte" : ""}</p>
       <section class="stats"><div><span class="chiffre">${Math.max(1, Math.round((s.fin - s.debut) / 60000)) || "–"}</span><span>min</span></div><div><span class="chiffre">${L.nbSeries(s)}</span><span>séries</span></div><div><span class="chiffre">${L.volume(s).toLocaleString("fr-FR")}</span><span>kg soulevés</span></div></section>
       <section><label class="champ">Date<input type="date" id="dateSeance" data-c="dateSeance" value="${L.cleJour(s.debut)}" max="${L.cleJour(Date.now())}"></label></section>
       ${(s.changements || []).length ? `<section><h2>Changé pour la suite</h2><ul class="liste">${s.changements.map(c => `<li class="ligne" style="min-height:46px"><span class="pousse">${h(c.nom)}</span><b class="hausse">${h(changement(c))}</b></li>`).join("")}</ul></section>` : ""}
@@ -175,6 +189,8 @@
         <button class="b danger large" style="margin-top:20px" data-a="effacer">Tout effacer</button></section>`;
   }
 
+  const listeModeles = (liste, action) => [...new Set(liste.map(m => m.groupe))].map(g => `<div><h3 style="margin-top:8px">${g}</h3><ul class="liste">${liste.filter(m => m.groupe === g).map(m => `<li><button class="rang" data-a="${action}" data-v="${D.bibliotheque.indexOf(m)}"><span class="pousse"><span class="nom">${m.nom}</span><br><span class="doux petit">${m.conseil}</span></span>${ico("droite")}</button></li>`).join("")}</ul></div>`).join("");
+
   // --- Séance en cours ---
   function vueSeance() {
     const a = E.active, n = a.exos.length;
@@ -193,16 +209,19 @@
   }
   function vueExo(a, e) {
     const k = Math.min(a.serie, e.sets.length - 1), s = e.sets[k], der = L.dernierLog(E.seances, e.id), tout = e.sets.every(x => x.fait), sec = e.unite === "s", pas = sec ? 5 : 1;
-    const d = e.barre && s.charge ? L.disques(s.charge) : null;
+    const d = e.barre && s.charge ? L.disques(s.charge) : null, montee = e.barre && !e.sets.some(x => x.fait) ? L.montee(e.sets[0].charge, e.pas) : [];
     const regl = (champ, nom, v, p) => `<div class="reglage"><button data-a="ajuster" data-champ="${champ}" data-v="${-p}" aria-label="Moins ${fr(p)}">−</button><label><input id="s-${champ}" data-c="serieActive" data-champ="${champ}" inputmode="${champ === "charge" ? "decimal" : "numeric"}" value="${v == null ? "" : fr(v)}" placeholder="–" aria-label="${nom}"><small>${nom}</small></label><button data-a="ajuster" data-champ="${champ}" data-v="${p}" aria-label="Plus ${fr(p)}">+</button></div>`;
     return `<h1>${h(e.nom)}</h1><p class="objectif">${resume(e)}</p><p class="doux">${h(e.conseil)}</p>
       <p class="petit doux" style="margin-top:8px">${der ? `Dernière fois, le ${date(der.date)} : ${L.faits(der).map(x => serieTxt(x, e.unite)).join(", ")}` : "Première fois ici : ces séries serviront de repère."}</p>
+      ${der?.effort === "douleur" ? '<p class="record" style="margin-top:12px"><b>Douleur signalée la dernière fois.</b> Commence léger et arrête si elle revient.</p>' : ""}
+      ${montee.length ? `<p class="petit" style="margin-top:8px">Avant la série 1 : ${montee.map(([c, n]) => `${fr(c)}\u00a0kg\u00a0×\u00a0${n}`).join(", ")}</p>` : ""}
       <div class="series" role="group" aria-label="Séries">${e.sets.map((x, i) => `<button data-a="serie" data-v="${i}" class="${x.fait ? "ok" : ""}" aria-pressed="${i === k}">Série ${i + 1}<br>${x.fait ? "✓ " + serieTxt(x, e.unite) : "à faire"}</button>`).join("")}</div>
       <div class="panneau">${regl("charge", e.charge == null && s.charge == null ? "kg (facultatif)" : "kg", s.charge, e.pas)}${regl("reps", (sec ? "secondes" : "répétitions") + (e.cote ? " par " + h(e.cote) : ""), s.reps, pas)}
         ${d ? `<p class="petit doux" style="text-align:center">${d.length ? `Barre de 20 kg, par côté : ${d.map(fr).join(" + ")} kg` : "Barre de 20 kg à vide"}</p>` : ""}
         ${s.fait ? `<button class="b large" data-a="devalider">Série validée : annuler</button>` : `${sec ? `<button class="b large" data-a="chrono">${ico("chrono")}Lancer le chrono</button>` : ""}<button class="b fort large" data-a="valider">Valider la série ${k + 1}</button>`}</div>
-      ${tout ? `<div style="margin-top:20px"><p style="margin-bottom:8px">Comment c'était ?</p>${choix("effort", [["facile", "Facile"], ["bien", "Bien"], ["dur", "Dur"]], e.effort, "Difficulté de l'exercice")}</div>` : ""}
-      <div class="ligne entre" style="margin-top:12px"><button class="b nu" data-a="serieEnPlus">Ajouter une série</button>${e.sets.length > 1 && !e.sets.at(-1).fait ? '<button class="b nu" data-a="serieEnMoins">Retirer une série</button>' : ""}</div>`;
+      ${tout ? `<div style="margin-top:20px"><p style="margin-bottom:8px">Comment c'était ?</p>${choix("effort", [["facile", "Facile"], ["bien", "Bien"], ["dur", "Dur"], ["douleur", "Douleur"]], e.effort, "Difficulté de l'exercice")}${e.effort === "douleur" ? '<p class="petit doux" style="margin-top:10px">Noté : la charge ne montera pas toute seule. Si la douleur dure, parles-en à un médecin ou un kiné.</p>' : ""}</div>` : ""}
+      <button class="b large" style="margin-top:14px" data-a="machine">Machine prise ou à changer</button>
+      <div class="ligne entre" style="margin-top:4px"><button class="b nu" data-a="serieEnPlus">Ajouter une série</button>${e.sets.length > 1 && !e.sets.at(-1).fait ? '<button class="b nu" data-a="serieEnMoins">Retirer une série</button>' : ""}</div>`;
   }
   const finReelle = a => Math.max(a.debut + 60000, ...a.exos.flatMap(e => e.sets.map(s => s.t || 0)));
   function vueBilan() {
@@ -223,7 +242,7 @@
     const plein = ui.plein && E.active, vue = plein ? "seance" + (E.active.bilan ? "bilan" : E.active.etape) : ui.onglet + (ui.seance || "") + (ui.onglet === "seances" ? ui.lettre : "");
     const foyer = document.activeElement?.id, defile = $(".etapes")?.scrollLeft;
     $("#app").innerHTML = plein ? vueSeance() : ui.onglet === "accueil" ? vueAccueil() : ui.onglet === "seances" ? vueSeances() : ui.onglet === "progres" ? (ui.seance ? vueSeancePassee() : vueProgres()) : vueReglages();
-    $("#nav").hidden = !!plein;
+    $("#nav").hidden = !!plein; document.body.classList.toggle("en-seance", !!plein);
     $("#nav").innerHTML = `<div>${[["accueil", "Accueil"], ["seances", "Séances"], ["progres", "Progrès"], ["reglages", "Réglages"]].map(([v, t]) => `<button data-a="aller" data-v="${v}"${v === ui.onglet ? ' aria-current="page"' : ""}>${ico(v)}${t}</button>`).join("")}</div>`;
     if (vue !== derniereVue) { scrollTo(0, 0); $(".etapes [aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" }); }
     else { if (defile) $(".etapes") && ($(".etapes").scrollLeft = defile); if (foyer) document.getElementById(foyer)?.focus({ preventScroll: true }); }
@@ -241,21 +260,28 @@
   function phases(m) { const p = [["Prépare-toi", 5], ["Tiens", m.secondes]]; if (m.cote) p.push(["Change de côté", 5], ["Tiens", m.secondes]); return p; }
   function phase(m, t = Date.now()) { let r = (t - m.debut) / 1000; const p = phases(m); for (let i = 0; i < p.length; i++) { if (r < p[i][1]) return { i, nom: p[i][0], ecoule: r, reste: p[i][1] - r, total: p[i][1] }; r -= p[i][1]; } return null; }
   let phaseVue = -1;
+  // Fin de repos ou de chrono, même si on regarde un autre écran. Renvoie false si l'écran vient d'être redessiné.
+  function echeance(a, t) {
+    const m = a.minuteur;
+    if (m.type === "repos") {
+      const retard = t - m.fin; if (retard < 0) return true;
+      a.minuteur = null; garder(); // surtout pas de rendre() ici : il effacerait une charge en cours de saisie
+      if (retard < 3000) { son(880, 3); navigator.vibrate?.([200, 100, 200]); }
+      if (!$("#dialogue").open) toast("Repos terminé, c'est reparti."); return true;
+    }
+    const p = phase(m, t);
+    if (!p) { son(880, 3); navigator.vibrate?.(400); finirChrono(m.secondes); return false; }
+    if (p.i !== phaseVue) { if (phaseVue >= 0) son(p.i % 2 ? 1046 : 660); phaseVue = p.i; }
+    return true;
+  }
   function tic() {
-    const a = E.active; if (!a || !ui.plein || a.bilan) return;
-    const t = Date.now(), d = $("#duree"); if (d) d.textContent = t - a.debut > 5 * 3600000 ? "en pause" : mmss((t - a.debut) / 1000);
+    const a = E.active; if (!a || a.bilan) return;
+    const t = Date.now(), d = $("#duree"); if (a.minuteur && !echeance(a, t)) return;
+    if (!ui.plein) return; if (d) d.textContent = t - a.debut > 5 * 3600000 ? "en pause" : mmss((t - a.debut) / 1000);
     const m = a.minuteur, z = $("#minuteur"); if (!z) return;
     $("#app").classList.toggle("avec-minuteur", !!m); z.hidden = !m; if (!m) { z.innerHTML = ""; return; }
-    let nom = "Repos", reste, total;
-    if (m.type === "repos") {
-      reste = (m.fin - t) / 1000; total = (m.fin - m.debut) / 1000;
-      if (reste <= 0) { a.minuteur = null; if (reste > -3) { son(880, 3); navigator.vibrate?.([200, 100, 200]); } toast("Repos terminé, c'est reparti."); return sauver(); }
-    } else {
-      const p = phase(m, t);
-      if (!p) { son(880, 3); navigator.vibrate?.(400); return finirChrono(m.secondes); }
-      if (p.i !== phaseVue) { if (phaseVue >= 0) son(p.i % 2 ? 1046 : 660); phaseVue = p.i; }
-      ({ nom, reste, total } = p);
-    }
+    let nom = "Repos", reste = (m.fin - t) / 1000, total = (m.fin - m.debut) / 1000;
+    if (m.type === "effort") ({ nom, reste, total } = phase(m, t));
     const effort = m.type === "effort";
     if (z.dataset.type !== m.type || !z.firstChild) { z.dataset.type = m.type; z.className = m.type; z.innerHTML = `<div class="ligne entre"><div><span class="doux" id="m-nom"></span><div class="chiffre" id="m-t" role="timer"></div></div><div class="ligne" style="gap:8px">${effort ? '<button class="b" data-a="stopChrono">Arrêter</button>' : '<button class="b" data-a="repos" data-v="-15" aria-label="15 secondes de moins">−15</button><button class="b" data-a="repos" data-v="15" aria-label="15 secondes de plus">+15</button><button class="b" data-a="passerRepos">Passer</button>'}</div></div><div class="jauge"><i></i></div>`; }
     $("#m-nom").textContent = nom; $("#m-t").textContent = mmss(Math.ceil(reste)); z.querySelector(".jauge i").style.width = Math.max(0, Math.min(100, 100 * reste / total)) + "%";
@@ -282,9 +308,11 @@
   // --- Boutons ---
   let prep = null;
   function dialoguePrep() {
-    const p = E.programme[prep.lettre], c = L.conseil(E), jambes = p.exos.filter(e => e.jambes);
+    const v = prep.version, options = { allegee: v === "allegee", courte: v === "courte" }, exos = L.exosPrevus(E, prep.lettre, options), min = L.duree(exos), c = L.conseil(E), club = L.avantClub(E, min);
+    const texte = v === "allegee" ? `Une série et 10 % de charge en moins sur les jambes (${pl(exos.filter(e => e.jambes).length, "exercice")}). Ton programme ne baisse pas.` : v === "courte" ? `Seulement les ${exos.length} premiers exercices, aux charges du programme.` : c.allegee ? "Match tout proche : la version allégée est conseillée." : "Toutes les séries prévues, aux charges du programme.";
     ouvrir(`<div class="pile" style="gap:18px"><h2>Séance ${prep.lettre} : comment tu te sens ?</h2>${choix("forme", [["frais", "Frais"], ["normal", "Normal"], ["fatigué", "Fatigué"]], prep.forme, "Forme du jour")}
-      <div><p style="margin-bottom:8px">Version</p>${choix("version", [["0", "Complète"], ["1", "Allégée"]], prep.allegee ? "1" : "0", "Version")}<p class="doux petit" style="margin-top:10px">${prep.allegee ? `Une série et 10 % de charge en moins sur les jambes (${pl(jambes.length, "exercice")}). Ton programme ne baisse pas.` : c.allegee ? "Match tout proche : la version allégée est conseillée." : "Toutes les séries prévues, aux charges du programme."}</p></div>
+      <div><p style="margin-bottom:8px">Version</p>${choix("version", [["complete", "Complète"], ["allegee", "Allégée"], ["courte", "Courte"]], v, "Version")}<p class="doux petit" style="margin-top:10px">${texte}</p>
+        <p style="margin-top:10px">Environ ${min} min, fin vers ${L.heure(new Date(Date.now() + min * 60000))}.${club?.passe && Date.now() < +club.club ? ` Trop juste avant le club de ${L.heure(club.club)}.` : ""}</p></div>
       <button class="b fort large" data-a="demarrer">C'est parti</button><button class="b nu large" data-a="fermer">Plus tard</button></div>`);
   }
   function supprimerAvec(texte, agir) { const avant = L.copie(E); agir(); sauver(); toast(texte, () => { const maj = E.maj; E = avant; E.maj = maj; sauver(); }); }
@@ -294,9 +322,9 @@
     annuler: () => { const f = annulation; $("#toast").innerHTML = ""; annulation = null; f?.(); },
     fermer, confirmer: () => { const f = oui; oui = null; fermer(); f?.(); },
     choix: v => { ui.choix = v; rendre(); }, lettre: v => { ui.lettre = v; ui.exo = null; rendre(); },
-    preparer: v => { const c = L.conseil(E); prep = { lettre: v, forme: "normal", allegee: c.allegee }; dialoguePrep(); },
-    forme: v => { prep.forme = v; prep.allegee = v === "fatigué" || L.conseil(E).allegee; dialoguePrep(); }, version: v => { prep.allegee = v === "1"; dialoguePrep(); },
-    demarrer: () => { reveillerSon(); if (!E.active) E.active = L.creer(E, prep.lettre, prep); ui.choix = null; ui.plein = true; fermer(); sauver(); },
+    preparer: v => { const c = L.conseil(E); prep = { lettre: v, forme: "normal", version: c.allegee ? "allegee" : "complete" }; dialoguePrep(); },
+    forme: v => { prep.forme = v; if (prep.version !== "courte") prep.version = v === "fatigué" || L.conseil(E).allegee ? "allegee" : "complete"; dialoguePrep(); }, version: v => { prep.version = v; dialoguePrep(); },
+    demarrer: () => { reveillerSon(); if (!E.active) E.active = L.creer(E, prep.lettre, { forme: prep.forme, allegee: prep.version === "allegee", courte: prep.version === "courte" }); ui.choix = null; ui.plein = true; fermer(); sauver(); },
     reprendre: () => { ui.plein = true; reveillerSon(); rendre(); }, quitter: () => { ui.plein = false; ui.onglet = "accueil"; rendre(); },
     // Séance
     etape: v => { const a = E.active; a.etape = Math.max(0, Math.min(a.exos.length + 1, +v)); const e = exoActif(); a.serie = e ? Math.max(0, e.sets.findIndex(s => !s.fait)) : 0; sauver(); },
@@ -313,6 +341,13 @@
     effort: v => { const e = exoActif(); e.effort = e.effort === v ? null : v; sauver(); },
     serieEnPlus: () => { const e = exoActif(), d = e.sets.at(-1); if (e.sets.length >= 12) return; e.sets.push({ charge: d.charge, reps: d.reps, fait: false }); E.active.serie = e.sets.findIndex(s => !s.fait); sauver(); },
     serieEnMoins: () => { const e = exoActif(); e.sets.pop(); E.active.serie = Math.min(E.active.serie, e.sets.length - 1); sauver(); },
+    machine: () => {
+      const a = E.active, e = exoActif(), i = a.etape - 1, vierge = !L.faits(e).length, g = groupeDe(e.origine || e), pris = new Set(a.exos.map(x => x.nom)), choixPossibles = D.bibliotheque.filter(m => (!g || m.groupe === g) && !pris.has(m.nom));
+      ouvrir(`<div class="pile"><h2>${h(e.nom)}</h2>${i < a.exos.length - 1 ? '<button class="b fort large" data-a="plusTard">Le faire à la fin</button>' : ""}${e.origine && vierge ? `<button class="b large" data-a="remettre">Revenir à : ${h(e.origine.nom)}</button>` : ""}
+        ${vierge ? `<p class="doux petit" style="margin-top:6px">Ou remplace-le pour aujourd'hui seulement. Ton programme ne change pas.</p>${listeModeles(choixPossibles, "remplacer")}` : '<p class="doux petit">Tu as déjà validé une série ici, il ne peut plus être remplacé.</p>'}<button class="b nu large" data-a="fermer">Annuler</button></div>`); },
+    plusTard: () => { const a = E.active, [e] = a.exos.splice(a.etape - 1, 1); a.exos.push(e); if (a.minuteur?.type === "effort") a.minuteur = null; fermer(); A.etape(a.etape); toast(`${e.nom} passe à la fin.`); },
+    remplacer: v => { const a = E.active; a.exos[a.etape - 1] = L.remplacer(E, exoActif(), D.bibliotheque[v]); if (a.minuteur?.type === "effort") a.minuteur = null; a.serie = 0; fermer(); sauver(); },
+    remettre: () => { const a = E.active; a.exos[a.etape - 1] = exoActif().origine; a.serie = 0; fermer(); sauver(); },
     menuSeance: () => ouvrir(`<div class="pile"><h2>Séance ${E.active.lettre}</h2><button class="b fort large" data-a="terminer">Terminer et faire le bilan</button><button class="b danger large" data-a="abandonner">Abandonner la séance</button><button class="b large" data-a="fermer">Continuer</button></div>`),
     abandonner: () => confirmer("Abandonner cette séance ?", `${pl(L.nbSeries(E.active), "série validée")} ${L.nbSeries(E.active) > 1 ? "seront perdues" : "sera perdue"}. Pour les garder, termine plutôt la séance.`, "Abandonner", () => { ui.plein = false; ui.onglet = "accueil"; supprimerAvec("Séance abandonnée.", () => { E.active = null; }); }),
     terminer: () => { fermer(); if (!L.nbSeries(E.active)) return toast("Valide au moins une série avant de faire le bilan."); E.active.minuteur = null; E.active.bilan = { ressenti: null, note: "", ...L.bilan(E, E.active) }; sauver(); },
@@ -323,7 +358,7 @@
       const a = E.active, r = L.appliquer(E.programme, a.lettre, a.bilan.propositions), maj = Date.now();
       E.programme = r.programme;
       E.seances.push({ id: a.id, maj, lettre: a.lettre, nom: a.nom, debut: a.debut, fin: finReelle(a), allegee: a.allegee, forme: a.forme, ressenti: a.bilan.ressenti, note: a.bilan.note.trim(), changements: r.faites,
-        exos: a.exos.map(e => ({ ...e, sets: L.faits(e) })).filter(e => e.sets.length) });
+        courte: a.courte, exos: a.exos.map(({ origine, ...e }) => ({ ...e, sets: L.faits(e) })).filter(e => e.sets.length) });
       E.active = null; ui.plein = false; ui.onglet = "accueil"; ui.choix = null; ui.point = null; sauver();
       const n = r.faites.filter(f => f.de == null || f.a > f.de).length; toast(n ? `Séance enregistrée. ${pl(n, "objectif")} en hausse pour la prochaine ${a.lettre}.` : "Séance enregistrée.");
     },
@@ -331,10 +366,16 @@
     ouvrirExo: v => { ui.exo = ui.exo === v ? null : v; rendre(); },
     bouger: v => { const x = E.programme[ui.lettre].exos, i = x.findIndex(e => e.id === ui.exo), j = i + +v; if (x[j]) { [x[i], x[j]] = [x[j], x[i]]; sauver(); } },
     supprimerExo: () => { const x = E.programme[ui.lettre].exos, i = x.findIndex(e => e.id === ui.exo); if (x.length < 2) return toast("Garde au moins un exercice dans la séance."); supprimerAvec(`${x[i].nom} supprimé du programme.`, () => { x.splice(i, 1); ui.exo = null; }); },
-    ajouterExo: () => { const id = "x" + Date.now().toString(36); E.programme[ui.lettre].exos.push({ id, nom: "Nouvel exercice", series: 3, cible: 10, unite: "reps", cote: "", charge: null, repos: 90, conseil: "", pas: 2.5, jambes: false, barre: false }); ui.exo = id; sauver(); $("#x-nom")?.select(); },
+    ajouterExo: () => ouvrir(`<div class="pile"><h2>Ajouter à la séance ${ui.lettre}</h2><button class="b large" data-a="choisirExo" data-v="">${ico("plus")}Créer mon exercice</button>${listeModeles(D.bibliotheque, "choisirExo")}<button class="b nu large" data-a="fermer">Annuler</button></div>`),
+    choisirExo: v => { const id = "x" + Date.now().toString(36), m = v === "" ? { nom: "Nouvel exercice", series: 3, cible: 10, unite: "reps", cote: "", charge: null, repos: 90, conseil: "", pas: 2.5, jambes: false, barre: false } : L.copie(D.bibliotheque[v]);
+      E.programme[ui.lettre].exos.push({ ...m, id }); ui.exo = id; fermer(); sauver(); if (v === "") $("#x-nom")?.select(); else $("#x-nom")?.scrollIntoView({ block: "center" }); },
     listeTexte: v => ouvrir(`<div class="pile"><h2>${v === "retour" ? "Retour au calme" : "Échauffement"}</h2><label class="champ">Une étape par ligne<textarea id="liste" rows="7">${h(E.programme[ui.lettre][v].join("\n"))}</textarea></label><button class="b fort large" data-a="garderListe" data-v="${v}">Enregistrer</button><button class="b nu large" data-a="fermer">Annuler</button></div>`),
     garderListe: v => { E.programme[ui.lettre][v] = $("#liste").value.split("\n").map(t => t.trim()).filter(Boolean).slice(0, 20); fermer(); sauver(); },
     // Progrès
+    mesurer: v => { const t = D.mesures[v]; ouvrir(`<div class="pile"><h2>${t.nom}</h2><p class="doux">${t.aide}</p><div class="grille2"><label class="champ">Valeur (${t.unite})<input id="me-valeur" inputmode="decimal"></label><label class="champ">Date<input type="date" id="me-date" value="${L.cleJour(Date.now())}" max="${L.cleJour(Date.now())}"></label></div><p id="me-err" role="alert"></p><button class="b fort large" data-a="garderMesure" data-v="${v}">Enregistrer</button><button class="b nu large" data-a="fermer">Annuler</button></div>`); $("#me-valeur").focus(); },
+    garderMesure: v => { const t = D.mesures[v], n = L.nombre($("#me-valeur").value, t.max), d = $("#me-date").value; if (!n || !d || d > L.cleJour(Date.now())) { $("#me-err").textContent = n ? "Choisis une date passée ou aujourd'hui." : `Entre un nombre entre 1 et ${t.max}.`; return; }
+      E.mesures = [...E.mesures.filter(m => m.type !== v || m.date !== d), { id: "m" + Date.now().toString(36), type: v, date: d, valeur: n }]; ui.exoProgres = "m:" + v; ui.point = null; fermer(); sauver(); },
+    supprimerMesure: v => supprimerAvec("Mesure supprimée.", () => { E.mesures = E.mesures.filter(m => m.id !== v); ui.point = null; }),
     voirSeance: v => { ui.seance = v; rendre(); }, fermerSeance: () => { ui.seance = null; rendre(); },
     supprimerSeance: () => { const id = ui.seance, s = E.seances.find(x => x.id === id); ui.seance = null; E.seances = E.seances.filter(x => x !== s); E.supprimees[id] = Date.now(); sauver();
       toast("Séance supprimée.", () => { delete E.supprimees[id]; s.maj = Date.now(); E.seances.push(s); E.seances.sort((a, b) => a.debut - b.debut); sauver(); }); },
@@ -345,12 +386,22 @@
         <button class="b fort large" data-a="garderMatch" data-v="${h(v)}">Enregistrer</button>${v ? `<button class="b danger large" data-a="supprimerMatch" data-v="${h(v)}">Supprimer</button>` : ""}<button class="b nu large" data-a="fermer">Annuler</button></div>`); },
     garderMatch: v => { const d = $("#m-date").value; if (!d) { $("#m-err").textContent = "Choisis d'abord une date."; return; } const m = { id: v || "m" + Date.now().toString(36), date: d, heure: $("#m-heure").value, adversaire: $("#m-adv").value.trim(), lieu: $("#m-lieu").value.trim() }; E.matchs = [...E.matchs.filter(x => x.id !== m.id), m]; fermer(); sauver(); },
     supprimerMatch: v => { fermer(); supprimerAvec("Match supprimé.", () => { E.matchs = E.matchs.filter(m => m.id !== v); }); },
-    exporter: () => { const { synchro, ...propre } = E; ouvrir(`<div class="pile"><h2>Copie de tes données</h2><p class="doux">Copie ce texte et garde-le dans Notes ou dans un mail à toi-même. Il contient tout : programme, matchs et historique.</p><textarea id="copie" rows="6" readonly>${h(JSON.stringify(propre))}</textarea><button class="b fort large" data-a="copier">Copier le texte</button><button class="b nu large" data-a="fermer">Fermer</button></div>`); },
-    copier: async (v, d, el) => { const z = $("#copie"); try { await navigator.clipboard.writeText(z.value); el.textContent = "Copié"; } catch { z.focus(); z.select(); el.textContent = "Texte sélectionné : copie-le à la main"; } },
-    importer: () => ouvrir(`<div class="pile"><h2>Restaurer une copie</h2><p class="doux">Colle le texte de ta copie. Il remplacera tout ce qui est dans l'application.</p><textarea id="colle" rows="6"></textarea><p id="i-err" role="alert"></p><button class="b fort large" data-a="restaurer">Restaurer</button><button class="b nu large" data-a="fermer">Annuler</button></div>`),
+    exporter: () => ouvrir(`<div class="pile"><h2>Copie de tes données</h2><p class="doux">Elle contient tout : programme, matchs, mesures et historique.</p>${globalThis.claude?.use ? "" : '<button class="b fort large" data-a="fichier">Enregistrer un fichier</button><p class="doux petit">Sur iPhone, choisis « Enregistrer dans Fichiers », de préférence sur iCloud Drive.</p>'}<button class="b large" data-a="copier">Copier le texte</button><textarea id="copie" rows="4" readonly aria-label="Texte de la copie">${h(texteCopie())}</textarea><button class="b nu large" data-a="fermer">Fermer</button></div>`),
+    fichier: async (v, d, el) => {
+      const f = new File([texteCopie()], `hoop-performance-${L.cleJour(Date.now())}.txt`, { type: "text/plain" });
+      try {
+        if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] });
+        else { const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }
+        el.textContent = "Fichier créé"; copieFaite();
+      } catch (e) { if (e.name !== "AbortError") el.textContent = "Impossible ici : copie plutôt le texte"; }
+    },
+    copier: async (v, d, el) => { const z = $("#copie"); try { await navigator.clipboard.writeText(z.value); el.textContent = "Texte copié"; copieFaite(); } catch { z.focus(); z.select(); el.textContent = "Texte sélectionné : copie-le à la main"; } },
+    importer: () => ouvrir(`<div class="pile"><h2>Restaurer une copie</h2><p class="doux">Elle remplacera tout ce qui est dans l'application.</p><label class="champ">Fichier de copie<input type="file" id="fichierCopie" data-c="fichierCopie" accept=".txt,.json,text/plain,application/json"></label><label class="champ">Ou colle le texte<textarea id="colle" rows="5"></textarea></label><p id="i-err" role="alert"></p><button class="b fort large" data-a="restaurer">Restaurer</button><button class="b nu large" data-a="fermer">Annuler</button></div>`),
     restaurer: () => { let n = null; try { n = L.verifier(JSON.parse($("#colle").value)); } catch {} if (!n) { $("#i-err").textContent = "Ce texte n'est pas une copie complète de Hoop Performance. Rien n'a été modifié."; return; } fermer(); remplacer(n, "Copie restaurée."); },
     effacer: () => confirmer("Tout effacer ?", "Séances, charges, matchs et réglages reviendront à zéro. Fais d'abord une copie si tu veux les garder.", "Tout effacer", () => remplacer({ ...D.etat(), reprise: { seances: 0, series: 0 } }, "Données effacées.")),
   };
+  const texteCopie = () => { const { synchro, ...propre } = E; return JSON.stringify(propre); };
+  function copieFaite() { E.copie = { date: Date.now() }; garder(); if (!ui.plein) rendre(); }
   // Remplace tout en marquant les anciennes séances comme supprimées, pour que la synchronisation ne les fasse pas revenir.
   function remplacer(nouveau, texte) {
     const avant = L.copie(E), poser = (n, ancien) => { const t = Date.now(), ids = new Set(n.seances.map(s => s.id)), sup = {}; for (const s of ancien.seances) if (!ids.has(s.id)) sup[s.id] = t; for (const s of n.seances) s.maj = t;
@@ -368,6 +419,7 @@
     serieActive: (el, d) => { const e = exoActif(), k = Math.min(E.active.serie, e.sets.length - 1), n = vide(d.champ, el.value) ? null : lireNombre(d.champ, el.value); if (n !== undefined) modifierSerie(e, k, d.champ, n); sauver(); },
     case: (el, d) => { E.active[d.champ][d.i].ok = el.checked; sauver(); },
     prop: (el, d) => { E.active.bilan.propositions[d.i].ok = el.checked; sauver(); },
+    fichierCopie: async el => { if (el.files[0]) $("#colle").value = await el.files[0].text(); },
     note: el => { E.active.bilan.note = el.value; garder(); },
     exoProgres: el => { ui.exoProgres = el.value; ui.point = null; rendre(); },
     dateSeance: el => { const s = E.seances.find(x => x.id === ui.seance); if (!el.value || el.value > L.cleJour(Date.now())) return rendre(); const j = L.deCle(el.value), v = new Date(s.debut), n = new Date(j.getFullYear(), j.getMonth(), j.getDate(), v.getHours(), v.getMinutes()).getTime(); s.fin += n - s.debut; s.debut = n; s.maj = Date.now(); sauver(); },
@@ -399,6 +451,10 @@
     if (E.active) ui.plein = !E.active.bilan && Date.now() - finReelle(E.active) < 3 * 3600000;
     S.secourir(E); rendre();
     navigator.storage?.persist?.().catch(() => {});
-    if (!globalThis.claude?.use && isSecureContext) navigator.serviceWorker?.register("./sw.js").catch(() => {});
+    if (!globalThis.claude?.use && isSecureContext && navigator.serviceWorker) {
+      const ancienne = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (ancienne) toast("Nouvelle version prête.", () => location.reload(), "Recharger"); });
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   })();
 })();

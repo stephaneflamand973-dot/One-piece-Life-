@@ -5,7 +5,45 @@
   const exo = (id, nom, series, cible, unite, cote, charge, repos, conseil, options = {}) =>
     ({ id, nom, series, cible, unite, cote, charge, repos, conseil, pas: 2.5, jambes: false, barre: false, ...options });
 
+  // Exercices proposés pour remplacer une machine prise ou compléter une séance. Même groupe = remplaçants possibles.
+  const lib = (groupe, nom, series, cible, unite, cote, repos, conseil, options = {}) =>
+    ({ groupe, nom, series, cible, unite, cote, charge: null, repos, conseil, pas: 2.5, jambes: false, barre: false, ...options });
+  const J = { jambes: true };
+  const bibliotheque = [
+    lib("Explosivité", "Sauts sur caisse", 3, 3, "reps", "", 90, "Saut maximal, redescends en marchant.", J),
+    lib("Explosivité", "Kettlebell swing", 3, 10, "reps", "", 90, "Poussée des hanches, bras relâchés.", { jambes: true, pas: 4 }),
+    lib("Explosivité", "Lancer de med ball vers le haut", 3, 5, "reps", "", 90, "Extension complète, réception à distance.", { pas: 1 }),
+    lib("Cuisses", "Hack squat", 3, 8, "reps", "", 120, "Dos plaqué, amplitude contrôlée.", { jambes: true, pas: 5 }),
+    lib("Cuisses", "Goblet squat", 3, 10, "reps", "", 90, "Charge contre la poitrine, buste droit.", { jambes: true, pas: 2 }),
+    lib("Cuisses", "Squat bulgare", 3, 8, "reps", "jambe", 90, "Pied arrière surélevé, genou stable.", { jambes: true, pas: 1 }),
+    lib("Cuisses", "Montées sur banc", 3, 8, "reps", "jambe", 90, "Pousse avec la jambe du haut.", { jambes: true, pas: 1 }),
+    lib("Arrière des cuisses", "Nordic hamstring", 3, 5, "reps", "", 120, "Descente la plus lente possible, mains prêtes devant.", J),
+    lib("Arrière des cuisses", "Hip thrust", 3, 8, "reps", "", 120, "Fessiers serrés en haut, menton rentré.", { jambes: true, pas: 5 }),
+    lib("Arrière des cuisses", "Pont fessier une jambe", 3, 10, "reps", "jambe", 60, "Bassin horizontal.", J),
+    lib("Adducteurs", "Adducteurs à la machine", 2, 12, "reps", "", 60, "Fermeture contrôlée, retour lent."),
+    lib("Adducteurs", "Pression de ballon entre les genoux", 3, 20, "s", "", 45, "Presse sans bloquer la respiration."),
+    lib("Mollets et chevilles", "Équilibre sur une jambe", 2, 30, "s", "jambe", 30, "Genou souple. Trop facile : yeux fermés ou passes de ballon."),
+    lib("Mollets et chevilles", "Mollets à la presse", 3, 12, "reps", "", 60, "Amplitude complète, genoux déverrouillés.", { jambes: true, pas: 5 }),
+    lib("Mollets et chevilles", "Relevés de pointe de pied", 2, 15, "reps", "", 45, "Dos au mur, talons au sol."),
+    lib("Pectoraux", "Développé haltères", 3, 8, "reps", "", 120, "Charge par main, omoplates serrées.", { pas: 1 }),
+    lib("Pectoraux", "Pompes", 3, 12, "reps", "", 90, "Corps gainé, poitrine près du sol."),
+    lib("Pectoraux", "Presse pectorale", 3, 10, "reps", "", 90, "Épaules basses, retour contrôlé."),
+    lib("Dos", "Rowing haltère", 3, 10, "reps", "côté", 75, "Coude vers la hanche, dos plat.", { pas: 1 }),
+    lib("Dos", "Tirage vertical", 3, 10, "reps", "", 90, "Barre vers le haut de la poitrine."),
+    lib("Dos", "Tractions", 3, 6, "reps", "", 120, "Départ bras tendus, sans élan."),
+    lib("Épaules", "Oiseau haltères", 2, 15, "reps", "", 45, "Charge légère, omoplates vers l'arrière.", { pas: 1 }),
+    lib("Épaules", "Rotation externe élastique", 2, 15, "reps", "côté", 45, "Coude contre le corps."),
+    lib("Tronc", "Gainage latéral", 2, 30, "s", "côté", 30, "Bassin haut, corps aligné."),
+    lib("Tronc", "Bird dog", 2, 8, "reps", "côté", 30, "Bras et jambe opposés, dos immobile."),
+    lib("Tronc", "Marche du fermier", 3, 30, "s", "", 60, "Charge par main, buste grand.", { pas: 2 }),
+  ];
+  // Groupe des exercices du programme de départ (les états déjà enregistrés n'ont pas ce champ).
+  const groupes = { "a-sauts": "Explosivité", "a-squat": "Cuisses", "a-presse": "Cuisses", "a-legcurl": "Arrière des cuisses", "a-mollets": "Mollets et chevilles", "a-gainage": "Tronc", "a-deadbug": "Tronc",
+    "b-medball": "Explosivité", "b-couche": "Pectoraux", "b-rowing": "Dos", "b-rdl": "Arrière des cuisses", "b-fentes": "Cuisses", "b-copenhagen": "Adducteurs", "b-mollets": "Mollets et chevilles", "b-facepull": "Épaules", "b-pallof": "Tronc" };
+
   globalThis.HoopDonnees = {
+    bibliotheque, groupes,
+    mesures: { detente: { nom: "Détente verticale", unite: "cm", max: 150, aide: "Main tendue au mur, puis saut : note l'écart. Garde le meilleur de 3 essais." }, poids: { nom: "Poids du corps", unite: "kg", max: 250, aide: "Toujours au même moment, le matin de préférence." } },
     programme: () => ({
       A: {
         nom: "Force & explosivité",
@@ -64,6 +102,8 @@
       programme: globalThis.HoopDonnees.programme(),
       club: { jours: [1, 3, 5], debut: "19:30", fin: "21:30" }, // 0 = dimanche
       matchs: [],
+      mesures: [], // { id, type, date, valeur }
+      copie: null, // dernière copie de sauvegarde : { date }
       reglages: { auto: true, son: true, ecran: true, objectif: 2 },
       reprise: { seances: 9, series: 162 }, // totaux de l'ancienne application
       active: null,

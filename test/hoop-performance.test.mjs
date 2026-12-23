@@ -30,6 +30,45 @@ test("séance conforme : rien ne change ; facile ou +2 reps : proposition", () =
   assert.deepEqual(essai([[70, 5], [70, 5], [70, 5]], {}, squat, "facile"), ["charge", 72.5, false]);
   assert.deepEqual(essai([[70, 7], [70, 7], [70, 8]]), ["charge", 72.5, false]);
 });
+test("deux séances réussies de suite : un cran proposé, sauf si c'était dur ou douloureux", () => {
+  const ok = [[70, 5], [70, 5], [70, 5]];
+  assert.deepEqual(essai(ok, { precedent: log(ok) }), ["charge", 72.5, false]);
+  assert.equal(essai(ok, { precedent: log(ok) }, squat, "dur"), null);
+  assert.equal(essai(ok, { precedent: log(ok) }, squat, "douleur"), null);
+  assert.equal(essai(ok, { precedent: log([[67.5, 5], [67.5, 5], [67.5, 5]]) }), null);
+});
+test("douleur signalée : jamais de hausse automatique", () => {
+  assert.deepEqual(essai([[75, 5], [75, 5], [75, 5]], {}, squat, "douleur"), ["charge", 75, false]);
+  assert.deepEqual(essai([[null, 15], [null, 15], [null, 15]], {}, { ...squat, charge: null, cible: 12 }, "douleur"), ["cible", 15, false]);
+});
+test("séance courte, remplacement et montée en charge", () => {
+  const e = D.etat(), s = L.creer(e, "A", { courte: true });
+  assert.deepEqual(s.exos.map(x => x.id), ["a-sauts", "a-squat", "a-presse", "a-legcurl"]);
+  const hack = D.bibliotheque.find(x => x.nom === "Hack squat"), r = L.remplacer(e, s.exos[2], hack);
+  assert.equal(r.sets.length, 2); assert.equal(r.origine.id, "a-presse");
+  r.sets.forEach(x => Object.assign(x, { charge: 100, fait: true })); s.exos[2] = r;
+  assert.ok(!L.bilan(e, s).propositions.some(p => p.id === r.id), "le programme ne bouge pas");
+  e.seances = [{ ...s, maj: 1 }];
+  assert.equal(L.remplacer(e, s.exos[2], hack).sets[0].charge, 100, "la charge de la dernière fois revient");
+  assert.deepEqual(L.autresExos(e).map(x => x.nom), ["Hack squat"]);
+  assert.deepEqual(L.montee(70), [[20, 8], [35, 5], [52.5, 3]]); assert.deepEqual(L.montee(35), []); assert.deepEqual(L.montee(40), [[20, 8], [30, 3]]);
+});
+test("bibliothèque : tous les groupes du programme ont des remplaçants valides", () => {
+  for (const l of ["A", "B"]) for (const e of D.programme()[l].exos) assert.ok(D.bibliotheque.some(b => b.groupe === D.groupes[e.id]), e.nom);
+  assert.equal(new Set(D.bibliotheque.map(b => b.nom)).size, D.bibliotheque.length);
+});
+test("club le soir même : heure limite pour commencer", () => {
+  const e = D.etat(), c = L.avantClub(e, 55, J(2026, 12, 23, 12)); // mercredi, club à 19 h 30
+  assert.equal(L.heure(c.limite), "18 h 05"); assert.equal(c.passe, false);
+  assert.equal(L.avantClub(e, 55, J(2026, 12, 22)), null);
+  assert.match(L.conseil(e, J(2026, 12, 23, 12)).texte, /avant 18 h 05/);
+  assert.match(L.conseil(e, J(2026, 12, 23, 19)).texte, /Trop juste/);
+});
+test("rappel de copie toutes les 4 séances, sauf si synchronisé", () => {
+  const e = D.etat(); e.seances = [1, 3, 5, 7].map(j => faite("A", J(2026, 12, j)));
+  assert.equal(L.copieARefaire(e), 4); assert.equal(L.copieARefaire({ ...e, synchro: true }), 0);
+  assert.equal(L.copieARefaire({ ...e, copie: { date: +J(2026, 12, 4) } }), 0);
+});
 test("échec deux fois de suite : baisse proposée, jamais imposée", () => {
   const rate = [[70, 4], [70, 3], [70, 3]];
   assert.equal(essai(rate), null);
@@ -103,6 +142,8 @@ test("synchronisation : un téléphone neuf n'écrase jamais les données exista
 });
 test("sauvegarde importée : vérifiée", () => {
   const e = D.etat(); assert.ok(L.verifier(L.copie(e)));
+  const v1 = L.copie(e); delete v1.mesures; delete v1.copie; assert.deepEqual(L.verifier(v1).mesures, [], "les sauvegardes de la première version restent lisibles");
+  assert.equal(L.verifier({ ...L.copie(e), mesures: [{ id: "1", type: "detente", date: "2026-12-01", valeur: 60 }, { type: "x" }] }).mesures.length, 1);
   assert.equal(L.verifier({}), null); assert.equal(L.verifier(null), null);
   const casse = L.copie(e); casse.programme.A.exos[0].series = "3"; assert.equal(L.verifier(casse), null);
 });

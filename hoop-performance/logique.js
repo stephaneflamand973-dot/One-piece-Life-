@@ -32,25 +32,42 @@
     if (!exo.jambes) return exo;
     return { ...exo, series: Math.max(1, exo.series - 1), charge: exo.charge == null ? null : Math.max(exo.pas, auPas(exo.charge * 0.9, exo.pas)) };
   }
-  function creer(etat, lettre, { allegee = false, forme = "normal" } = {}, maintenant = Date.now()) {
+  const COURTE = 4; // une séance courte garde les premiers exercices, les plus importants
+  // Durée estimée en minutes, arrondie à 5 : échauffement et retour au calme (18 min) + séries + repos.
+  const duree = exos => Math.round((18 * 60 + exos.reduce((n, e) => n + e.series * (e.repos + (e.unite === "s" ? e.cible : 35) * (e.cote ? 2 : 1)), 0)) / 300) * 5;
+  const exosPrevus = (etat, lettre, { allegee, courte } = {}) => etat.programme[lettre].exos.slice(0, courte ? COURTE : undefined).map(e => allegee ? alleger(e) : e);
+  const prepare = x => ({ ...copie(x), effort: null, sets: Array.from({ length: x.series }, () => ({ charge: x.charge, reps: x.cible, fait: false })) });
+  function creer(etat, lettre, { allegee = false, courte = false, forme = "normal" } = {}, maintenant = Date.now()) {
     const p = etat.programme[lettre];
     return {
       id: "s" + maintenant.toString(36) + Math.random().toString(36).slice(2, 6),
-      lettre, nom: p.nom, debut: maintenant, allegee, forme, etape: 0, serie: 0, minuteur: null, bilan: null,
+      lettre, nom: p.nom, debut: maintenant, allegee, courte, forme, etape: 0, serie: 0, minuteur: null, bilan: null,
       echauffement: p.echauffement.map(t => ({ t, ok: false })),
       retour: p.retour.map(t => ({ t, ok: false })),
-      exos: p.exos.map(e => {
-        const x = allegee ? alleger(e) : e;
-        return { ...copie(x), effort: null, sets: Array.from({ length: x.series }, () => ({ charge: x.charge, reps: x.cible, fait: false })) };
-      }),
+      exos: exosPrevus(etat, lettre, { allegee, courte }).map(prepare),
     };
+  }
+  // Remplace un exercice pour aujourd'hui seulement. Le remplaçant garde son propre historique d'une fois sur l'autre.
+  function remplacer(etat, prevu, modele) {
+    const id = "r-" + modele.nom.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-"), der = dernierLog(etat.seances, id);
+    return { ...prepare({ ...modele, id, series: prevu.series, charge: der ? chargeMax(der) || null : null }), origine: prevu.origine || prevu };
+  }
+  // Séries légères avant une barre lourde : barre à vide, puis environ 50 % et 75 %.
+  function montee(charge, pas = 2.5, barre = 20) {
+    if (!(charge >= 40)) return [];
+    return [[barre, 8], [auPas(charge * .5, pas), 5], [auPas(charge * .75, pas), 3]].filter(([c], i, l) => c >= barre && c < charge && (!i || c > l[i - 1][0]));
   }
 
   /* --- Progression automatique ---
      auto: true  → appliqué d'office à la prochaine même séance (l'augmentation a été réussie).
      auto: false → simple proposition, à cocher.
      La référence est toujours le programme, jamais la charge allégée du jour. */
-  function proposer(exo, log, { allegee = false, precedent = null } = {}) {
+  function proposer(exo, log, options = {}) {
+    const p = calculer(exo, log, options);
+    // Une douleur bloque toute hausse automatique : elle reste visible, mais décochée.
+    return p && log.effort === "douleur" && (p.de == null || p.a > p.de) ? { ...p, auto: false, raison: "Douleur signalée : mieux vaut garder l'objectif actuel." } : p;
+  }
+  function calculer(exo, log, { allegee = false, precedent = null }) {
     const f = faits(log);
     if (!f.length) return null;
     const pas = exo.pas || 2.5, ref = exo.charge, unite = exo.unite === "s" ? "s" : "reps";
@@ -87,6 +104,9 @@
     if (f.length >= exo.series && f.every(s => s.charge === ref && reussi(s))) {
       if (log.effort === "facile") return { champ: "charge", de: ref, a: arrondi(ref + pas), auto: false, raison: "Tout réussi, et noté facile." };
       if (unite === "reps" && f.every(s => s.reps >= exo.cible + 2)) return { champ: "charge", de: ref, a: arrondi(ref + pas), auto: false, raison: "Au moins 2 répétitions de plus que prévu." };
+      const pf = precedent ? faits(precedent) : [];
+      if (!["dur", "douleur"].includes(log.effort) && pf.length >= exo.series && pf.every(s => s.charge === ref && reussi(s)))
+        return { champ: "charge", de: ref, a: arrondi(ref + pas), auto: false, raison: `Tout réussi deux séances de suite à ${fr(ref)} kg.` };
       return null;
     }
     const rate = (l, c) => l && l.sets.filter(s => s.fait && s.charge === c && s.reps < exo.cible).length >= majorite;
@@ -159,6 +179,12 @@
     for (let i = 0; i < horizon; i++) { const d = ajoute(maintenant, i), note = noteJour(etat, d); if (!r || note > r.note) r = { date: d, dans: i, note }; }
     return r;
   }
+  // Heure limite pour commencer en gardant 30 min avant le club ; null s'il n'y a pas club ce jour-là.
+  function avantClub(etat, minutes, maintenant = new Date()) {
+    if (!infosJour(etat, maintenant).club || !/^\d\d:\d\d$/.test(etat.club.debut)) return null;
+    const [h, m] = etat.club.debut.split(":").map(Number), d = new Date(maintenant), club = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m), limite = new Date(+club - (minutes + 30) * 60000);
+    return { limite, passe: d > limite, club };
+  }
   function conseil(etat, maintenant = new Date()) {
     const lettre = prochaine(etat.seances), j = infosJour(etat, maintenant), m = prochainMatch(etat.matchs, maintenant);
     const dansMatch = m ? ecartJours(maintenant, deCle(m.date)) : null, meilleur = meilleurJour(etat, maintenant);
@@ -168,11 +194,23 @@
     if (j.seances.length) return { ...base, type: "fait", titre: "Séance faite", texte: "C'est bon pour aujourd'hui. Place à la récupération." };
     if (dansMatch === 1 || dansMatch === 2) return { ...base, type: "allege", allegee: true, titre: `Séance ${lettre} allégée`, texte: `Match ${dansMatch === 1 ? "demain" : "après-demain"} : une série de moins et 10 % de charge en moins sur les jambes.` };
     if (faiteHier) return { ...base, type: "repos", titre: "Récupération conseillée", texte: "Tu t'es entraîné hier. Laisse passer au moins un jour entre deux séances." };
-    if (j.club && meilleur.dans > 0) return { ...base, type: "club", titre: `Séance ${lettre}`, texte: `Club ce soir à ${etat.club.debut.replace(":", " h ")}. Fais-la avant si tu es frais, sinon attends un jour sans club.` };
+    const club = avantClub(etat, duree(etat.programme[lettre].exos), maintenant);
+    if (club) return { ...base, type: "club", titre: `Séance ${lettre}`, texte: +new Date(maintenant) > +club.club ? "Il y a club ce soir : garde la musculation pour un autre jour."
+      : club.passe ? `Trop juste avant le club de ${heure(club.club)} pour la séance complète. Choisis la version courte ou un jour sans club.`
+      : `Club à ${heure(club.club)} : commence avant ${heure(club.limite)} pour garder 30 min de marge, ou attends un jour sans club.` };
     return { ...base, type: "go", titre: `Séance ${lettre}`, texte: "Bon jour pour t'entraîner." };
   }
 
   // --- Suivi ---
+  const heure = d => `${d.getHours()} h ${String(d.getMinutes()).padStart(2, "0")}`;
+  // Exercices faits mais absents du programme (remplaçants, exercices supprimés) : leur historique reste consultable.
+  function autresExos(etat) {
+    const connus = new Set(["A", "B"].flatMap(l => etat.programme[l].exos.map(e => e.id))), r = new Map();
+    for (const s of etat.seances) for (const e of s.exos) if (!connus.has(e.id) && faits(e).length) r.set(e.id, { id: e.id, nom: e.nom, unite: e.unite, charge: e.charge });
+    return [...r.values()];
+  }
+  // Rappel de copie quand les données ne sont que sur le téléphone : toutes les 4 séances.
+  const copieARefaire = etat => etat.synchro ? 0 : (n => n >= 4 ? n : 0)(etat.seances.filter(s => s.debut > (etat.copie?.date || 0)).length);
   function semaines(etat, maintenant = new Date()) {
     const parSemaine = new Map();
     for (const s of etat.seances) { const k = cleJour(lundi(s.debut)); parSemaine.set(k, (parSemaine.get(k) || 0) + 1); }
@@ -220,13 +258,15 @@
     const jours = Array.isArray(o.club?.jours) ? o.club.jours.filter(j => Number.isInteger(j) && j >= 0 && j < 7) : d.club.jours;
     const matchs = (Array.isArray(o.matchs) ? o.matchs : []).filter(m => m && /^\d{4}-\d\d-\d\d$/.test(m.date))
       .map(m => ({ id: String(m.id), date: m.date, heure: String(m.heure || ""), adversaire: String(m.adversaire || ""), lieu: String(m.lieu || "") }));
-    return copie({ ...d, maj: nb(o.maj) ? o.maj : 0, programme: o.programme, matchs, seances: o.seances, active: o.active || null,
+    const mesures = (Array.isArray(o.mesures) ? o.mesures : []).filter(m => m && globalThis.HoopDonnees.mesures[m.type] && /^\d{4}-\d\d-\d\d$/.test(m.date) && nb(m.valeur))
+      .map(m => ({ id: String(m.id), type: m.type, date: m.date, valeur: m.valeur }));
+    return copie({ ...d, mesures, copie: nb(o.copie?.date) ? { date: o.copie.date } : null, maj: nb(o.maj) ? o.maj : 0, programme: o.programme, matchs, seances: o.seances, active: o.active || null,
       supprimees: o.supprimees && typeof o.supprimees === "object" ? o.supprimees : {},
       club: { jours, debut: String(o.club?.debut || "19:30"), fin: String(o.club?.fin || "21:30") },
       reglages: { ...d.reglages, ...o.reglages }, reprise: { seances: nb(o.reprise?.seances) ? o.reprise.seances : 0, series: nb(o.reprise?.series) ? o.reprise.series : 0 },
       ...(o.synchro ? { synchro: true } : {}) });
   }
 
-  globalThis.HoopLogique = { copie, arrondi, cleJour, deCle, ajoute, ecartJours, lundi, nombre, fr, faits, nbSeries, volume, chargeMax, force, alleger, creer, proposer, dernierLog, bilan, appliquer,
+  globalThis.HoopLogique = { copie, arrondi, cleJour, deCle, ajoute, ecartJours, lundi, nombre, fr, faits, nbSeries, volume, chargeMax, force, alleger, duree, exosPrevus, creer, remplacer, montee, avantClub, heure, autresExos, copieARefaire, proposer, dernierLog, bilan, appliquer,
     prochainMatch, derniere, prochaine, infosJour, meilleurJour, conseil, semaines, historique, disques, fusionner, verifier };
 })();

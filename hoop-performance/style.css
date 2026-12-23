@@ -96,6 +96,7 @@ nav button { min-height: 52px; display: grid; justify-items: center; align-conte
 
 dialog { width: min(520px, 100%); max-width: none; max-height: 92dvh; overflow: auto; margin: auto auto 0; border: 0; border-radius: 26px 26px 0 0; background: var(--carte); color: var(--texte); padding: 24px 20px calc(env(safe-area-inset-bottom, 0px) + 20px); } dialog::backdrop { background: #040a13c0; }
 #toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); z-index: 9; margin: auto; max-width: 500px; pointer-events: none; }
+.en-seance #toast { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 10px); } /* en bas, il cacherait le minuteur */
 #toast div { pointer-events: auto; background: #f3f6fc; color: #0a111e; border-radius: 14px; padding: 8px 8px 8px 16px; min-height: 52px; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 30px #0008; } #toast span { flex: 1; } #toast button { min-height: 44px; padding: 0 12px; font-weight: 700; color: #0b5c9e; }
 @media (min-width: 700px) { dialog { margin: auto; border-radius: 26px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

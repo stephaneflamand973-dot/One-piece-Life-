@@ -1,6 +1,6 @@
 // Hors ligne : tout est servi depuis le cache, même avec un mauvais réseau à la salle.
 // À chaque modification de l'app, augmenter le numéro de version pour que les téléphones se mettent à jour.
-const CACHE = "hoop-performance-v1";
+const CACHE = "hoop-performance-v2";
 const FICHIERS = ["./index.html", "./style.css", "./donnees.js", "./logique.js", "./stockage.js", "./app.js", "./manifest.webmanifest",
   "./icone.svg", "./icone-180.png", "./icone-512.png", "./polices/dm-sans.woff2", "./polices/barlow-condensed-700.woff2"];
 self.addEventListener("install", e => e.waitUntil(
