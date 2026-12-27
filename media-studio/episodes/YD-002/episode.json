@@ -1,0 +1,301 @@
+{
+ "id": "YD-002",
+ "title": "Don't open the door",
+ "pillar": "Thriller",
+ "header": [
+  [
+   "YOUR ",
+   "OWN NUMBER*r",
+   " TEXTS YOU"
+  ],
+  [
+   "DON'T OPEN ",
+   "THE DOOR*g"
+  ]
+ ],
+ "mood": "mystery",
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "june": {
+   "id": "af_nova",
+   "speed": 1.05
+  },
+  "phone": {
+   "id": "af_nova",
+   "speed": 1.05,
+   "fx": "phone"
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "buzz",
+   "say": "Your phone buzzes. It's a text from your own number.",
+   "gap": 0.2
+  },
+  {
+   "id": "dont",
+   "say": "Don't open the door.",
+   "gap": 0.6
+  },
+  {
+   "id": "alone",
+   "say": "You live alone. There's nobody at the door."
+  },
+  {
+   "id": "who",
+   "say": "You write back: who is this?"
+  },
+  {
+   "id": "you",
+   "say": "You. Eight minutes from now.",
+   "gap": 0.25
+  },
+  {
+   "id": "prove",
+   "say": "Funny. Prove it."
+  },
+  {
+   "id": "lights",
+   "say": "Lights go out in three. Two.",
+   "gap": 0.95
+  },
+  {
+   "id": "notfunny",
+   "say": "Okay. Not funny.",
+   "gap": 0.25
+  },
+  {
+   "id": "knock",
+   "say": "Then somebody knocks.",
+   "gap": 1.0
+  },
+  {
+   "id": "june",
+   "say": "Hey! It's June, from next door. You okay in there?",
+   "voice": "june"
+  },
+  {
+   "id": "know",
+   "say": "You know June. June waters your plants."
+  },
+  {
+   "id": "grab",
+   "say": "You grab the handle. Your phone buzzes again.",
+   "gap": 0.2
+  },
+  {
+   "id": "next",
+   "say": "June is standing right next to me.",
+   "gap": 0.4
+  },
+  {
+   "id": "peep",
+   "say": "You look through the peephole. June is smiling. June is not blinking.",
+   "gap": 0.3
+  },
+  {
+   "id": "what",
+   "say": "What is that? you type."
+  },
+  {
+   "id": "cant",
+   "say": "It can't open doors. It needs you to.",
+   "gap": 0.3
+  },
+  {
+   "id": "stops",
+   "say": "The knocking stops. You don't breathe. One minute to midnight.",
+   "gap": 0.25
+  },
+  {
+   "id": "ring",
+   "say": "Your phone rings. It's June. The real one.",
+   "gap": 0.25
+  },
+  {
+   "id": "why",
+   "say": "Hey. Why are you knocking on my door?",
+   "voice": "phone",
+   "gap": 0.9
+  },
+  {
+   "id": "run",
+   "say": "You're not at her door."
+  },
+  {
+   "id": "smash",
+   "say": "You run out to save her. Midnight. Now you're the one standing next to June.",
+   "gap": 0.2
+  },
+  {
+   "id": "type",
+   "say": "So you grab your phone, and you text yourself:",
+   "gap": 0.15
+  },
+  {
+   "id": "loop",
+   "say": "Don't open the door.",
+   "gap": 0.7
+  },
+  {
+   "id": "cta",
+   "say": "Did it work? Follow, and tell me what you'd text.",
+   "variants": {
+    "youtube": {
+     "say": "Did it work? Subscribe, and tell me what you'd text."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "lights:end",
+   "june"
+  ],
+  [
+   "why:end",
+   "run"
+  ]
+ ],
+ "sfx": [
+  [
+   "0",
+   "buzz",
+   0.9
+  ],
+  [
+   "dont",
+   "pop",
+   0.8
+  ],
+  [
+   "who:3",
+   "send",
+   0.7
+  ],
+  [
+   "you",
+   "pop",
+   0.7
+  ],
+  [
+   "prove:1",
+   "send",
+   0.7
+  ],
+  [
+   "lights",
+   "pop",
+   0.7
+  ],
+  [
+   "lights:5",
+   "pop",
+   0.8
+  ],
+  [
+   "lights:end",
+   "powerdown",
+   1
+  ],
+  [
+   "knock:end",
+   "knock",
+   1
+  ],
+  [
+   "grab:4",
+   "buzz",
+   0.9
+  ],
+  [
+   "next",
+   "pop",
+   0.8
+  ],
+  [
+   "peep:5",
+   "boom",
+   0.6
+  ],
+  [
+   "peep:8",
+   "sting",
+   0.8
+  ],
+  [
+   "what",
+   "send",
+   0.7
+  ],
+  [
+   "cant",
+   "pop",
+   0.7
+  ],
+  [
+   "cant:4",
+   "pop",
+   0.8
+  ],
+  [
+   "stops",
+   "step",
+   0.8
+  ],
+  [
+   "stops:6",
+   "heart",
+   1
+  ],
+  [
+   "ring",
+   "phonering",
+   0.6
+  ],
+  [
+   "run",
+   "boom",
+   1
+  ],
+  [
+   "smash",
+   "runstep",
+   0.7
+  ],
+  [
+   "smash:6",
+   "boom",
+   1
+  ],
+  [
+   "smash:7",
+   "sting",
+   0.5
+  ],
+  [
+   "type:2",
+   "type",
+   0.6
+  ],
+  [
+   "loop",
+   "send",
+   0.9
+  ],
+  [
+   "cta",
+   "heart",
+   0.8
+  ],
+  [
+   "cta:3",
+   "ding",
+   0.5
+  ]
+ ]
+}

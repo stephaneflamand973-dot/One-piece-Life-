@@ -1,0 +1,268 @@
+{
+ "id": "YD-001",
+ "title": "The computer says war",
+ "pillar": "True story",
+ "header": [
+  [
+   "THE COMPUTER SAYS ",
+   "WAR*r"
+  ],
+  [
+   "YOU SAY ",
+   "WAIT*g"
+  ]
+ ],
+ "mood": "tension",
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.06
+  }
+ },
+ "tail": 0.6,
+ "lines": [
+  {
+   "id": "siren",
+   "say": "A siren. One word on the wall. LAUNCH.",
+   "gap": 0.22
+  },
+  {
+   "id": "who",
+   "show": "It's 1983. ~ You're the officer on duty in a secret Soviet bunker.",
+   "say": "It's nineteen eighty-three. You're the officer on duty in a secret Soviet bunker."
+  },
+  {
+   "id": "job",
+   "say": "Your job is simple. If America fires, you pick up the phone."
+  },
+  {
+   "id": "fired",
+   "say": "The computer says America just fired.",
+   "gap": 0.25
+  },
+  {
+   "id": "look",
+   "say": "Everyone is frozen. Everyone is looking at you."
+  },
+  {
+   "id": "reach",
+   "say": "You reach for the phone. Then you stop.",
+   "gap": 0.22
+  },
+  {
+   "id": "one",
+   "say": "One missile? Nobody starts a war with one missile."
+  },
+  {
+   "id": "more",
+   "say": "The siren goes again. Two. Three. Four. Five.",
+   "gap": 0.22
+  },
+  {
+   "id": "highest",
+   "say": "How sure is the computer? It says: highest.",
+   "gap": 0.2
+  },
+  {
+   "id": "radar",
+   "say": "You check with the radar crew. Their radar sees nothing.",
+   "gap": 0.25
+  },
+  {
+   "id": "lying",
+   "say": "So who's wrong? The machine, or the sky?"
+  },
+  {
+   "id": "wrong",
+   "say": "If you're wrong, the first bombs land in minutes."
+  },
+  {
+   "id": "rule",
+   "say": "The rule says trust the computer. Your gut says don't."
+  },
+  {
+   "id": "call",
+   "say": "You pick up the phone. And you say: it's a malfunction.",
+   "gap": 0.3
+  },
+  {
+   "id": "wait",
+   "say": "Then you wait. Ten minutes. Twenty. Twenty three.",
+   "gap": 0.3
+  },
+  {
+   "id": "nothing",
+   "say": "Nothing falls.",
+   "gap": 0.35
+  },
+  {
+   "id": "sun",
+   "say": "It was sunlight. Bouncing off the clouds, into a satellite that thought it was fire."
+  },
+  {
+   "id": "reward",
+   "say": "And your reward? A reprimand. For mistakes in the logbook."
+  },
+  {
+   "id": "name",
+   "say": "Your name is Stanislav Petrov. You stay silent for ten years."
+  },
+  {
+   "id": "cta",
+   "say": "Would you have trusted the computer? Follow. The next one is stranger.",
+   "variants": {
+    "youtube": {
+     "say": "Would you have trusted the computer? Subscribe. The next one is stranger."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "wait:end",
+   "sun"
+  ]
+ ],
+ "sfx": [
+  [
+   "0",
+   "alarm",
+   0.5
+  ],
+  [
+   "siren:7",
+   "boom",
+   1
+  ],
+  [
+   "job:4",
+   "ring",
+   0.5
+  ],
+  [
+   "fired:4",
+   "boom",
+   0.8
+  ],
+  [
+   "reach:5",
+   "riser_stop",
+   0.6
+  ],
+  [
+   "one:2",
+   "pop",
+   0.6
+  ],
+  [
+   "more",
+   "alarm",
+   0.45
+  ],
+  [
+   "more:4",
+   "hit",
+   0.7
+  ],
+  [
+   "more:5",
+   "hit",
+   0.8
+  ],
+  [
+   "more:6",
+   "hit",
+   0.9
+  ],
+  [
+   "more:7",
+   "boom",
+   1
+  ],
+  [
+   "highest",
+   "type",
+   0.5
+  ],
+  [
+   "highest:7",
+   "hit",
+   0.9
+  ],
+  [
+   "radar",
+   "ping",
+   0.5
+  ],
+  [
+   "radar:9",
+   "ding",
+   0.6
+  ],
+  [
+   "wrong",
+   "rumble",
+   0.8
+  ],
+  [
+   "rule:6",
+   "pop",
+   0.6
+  ],
+  [
+   "call:7",
+   "hit",
+   0.5
+  ],
+  [
+   "wait",
+   "tick",
+   0.7
+  ],
+  [
+   "wait:3",
+   "hit",
+   0.5
+  ],
+  [
+   "wait:5",
+   "hit",
+   0.5
+  ],
+  [
+   "wait:6",
+   "hit",
+   0.6
+  ],
+  [
+   "nothing",
+   "bird",
+   0.5
+  ],
+  [
+   "sun:3",
+   "shine",
+   0.6
+  ],
+  [
+   "sun:11",
+   "pop",
+   0.8
+  ],
+  [
+   "reward:4",
+   "stamp",
+   1
+  ],
+  [
+   "name:8",
+   "boom",
+   0.6
+  ],
+  [
+   "cta:6",
+   "ding",
+   0.6
+  ]
+ ]
+}

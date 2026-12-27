@@ -1,0 +1,159 @@
+{
+ "marque": "Youdunit Stories",
+ "identifiant": "youdunitstories",
+ "maj": "2026-12-27",
+ "langue": "en",
+ "validation_pilotes": false,
+ "publication_en_pause": true,
+ "comptes": [
+  {
+   "plateforme": "TikTok",
+   "identifiant": "@youdunitstories",
+   "etat": "a_creer",
+   "abonnes": null
+  },
+  {
+   "plateforme": "YouTube",
+   "identifiant": "@youdunitstories",
+   "etat": "a_creer",
+   "abonnes": null
+  }
+ ],
+ "contenus": [
+  {
+   "id": "YD-001",
+   "titre": "The computer says war",
+   "pilier": "Histoire vraie",
+   "etat": "a_valider",
+   "duree": "1:05",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-002",
+   "titre": "Don't open the door",
+   "pilier": "Thriller",
+   "etat": "a_valider",
+   "duree": "1:01",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-003",
+   "titre": "He never gets off",
+   "pilier": "Émotion",
+   "etat": "a_valider",
+   "duree": "1:03",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-004",
+   "titre": "The town that didn't exist",
+   "pilier": "Histoire vraie",
+   "etat": "idee",
+   "note": "Agloe (New York) : une ville inventée par des cartographes pour piéger les copieurs, puis devenue réelle."
+  },
+  {
+   "id": "YD-005",
+   "titre": "The elevator has one extra button",
+   "pilier": "Thriller",
+   "etat": "idee",
+   "note": "Un bouton apparaît chaque nuit. Quelqu'un a déjà appuyé dessus pour toi."
+  },
+  {
+   "id": "YD-006",
+   "titre": "The lunch nobody claimed",
+   "pilier": "Émotion",
+   "etat": "idee",
+   "note": "Chaque jour, un repas à ton nom à la cantine. Tu n'as jamais payé."
+  },
+  {
+   "id": "YD-007",
+   "titre": "He stopped the train to save the bridge",
+   "pilier": "Histoire vraie",
+   "etat": "idee",
+   "note": "À documenter avant écriture : choisir un cas avec deux sources solides."
+  },
+  {
+   "id": "YD-008",
+   "titre": "Your smart speaker answers someone else",
+   "pilier": "Thriller",
+   "etat": "idee",
+   "note": "Elle répond à une question que tu n'as pas posée."
+  },
+  {
+   "id": "YD-009",
+   "titre": "The last customer",
+   "pilier": "Émotion",
+   "etat": "idee",
+   "note": "Le dernier soir d'un petit restaurant, tout le quartier vient manger."
+  }
+ ],
+ "depenses_eur": 0,
+ "revenus_eur": 0,
+ "automatisations": [
+  {
+   "nom": "Production d'un épisode",
+   "etat": "en_attente",
+   "note": "Mercredi et samedi, 4 h 38 (Martinique), dans le cloud : ton ordinateur peut être éteint. S'arrête d'elle-même tant que les pilotes ne sont pas validés."
+  },
+  {
+   "nom": "Bilan des statistiques",
+   "etat": "en_attente",
+   "note": "Le samedi, dès qu'un compte existe."
+  }
+ ],
+ "resume": "Trois pilotes sont prêts à être regardés. Rien n'est publié : il manque ta validation et les deux comptes.",
+ "a_faire": [
+  "Regarde les trois vidéos avec le son et réponds « validé », ou dis ce que tu veux changer.",
+  "Crée le compte TikTok et la chaîne YouTube @youdunitstories. Logo, bannière et bio sont prêts.",
+  "Connecte les deux comptes au connecteur Picsart pour que la publication parte d'ici."
+ ],
+ "calendrier": [
+  {
+   "quoi": "Don't open the door",
+   "quand": "Jour 1, 19 h",
+   "note": "TikTok et YouTube Shorts. Le jour 1 est celui où les comptes sont prêts."
+  },
+  {
+   "quoi": "The computer says war",
+   "quand": "Jour 2, 19 h"
+  },
+  {
+   "quoi": "He never gets off",
+   "quand": "Jour 3, 19 h"
+  },
+  {
+   "quoi": "Premier bilan",
+   "quand": "Jour 10",
+   "note": "Chaque vidéo est comparée à 7 jours d'âge."
+  }
+ ],
+ "monetisation": [
+  {
+   "nom": "YouTube",
+   "etat": "0 sur 1 000 abonnés",
+   "note": "Il faut aussi 10 millions de vues Shorts en 90 jours, ou 4 000 heures de vidéos longues en 12 mois. La Martinique est éligible."
+  },
+  {
+   "nom": "TikTok Creator Rewards",
+   "etat": "À confirmer",
+   "note": "10 000 abonnés et 100 000 vues en 30 jours. Aucune source officielle lue ne confirme le cas de la Martinique."
+  }
+ ],
+ "blocages": [
+  "Les statistiques de rétention et les revenus ne sont visibles que dans tes applications.",
+  "Chaque publication demande ta confirmation dans l'aperçu Picsart.",
+  "La réponse automatique aux commentaires n'est pas disponible."
+ ]
+}

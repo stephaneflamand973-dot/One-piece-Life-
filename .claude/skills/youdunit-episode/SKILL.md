@@ -1,0 +1,46 @@
+---
+name: youdunit-episode
+description: Produire un épisode vidéo Youdunit Stories de bout en bout (sujet, vérification des faits, script, dessin animé par code, voix, musique, montage, contrôle). À utiliser pour créer, corriger ou refaire une vidéo YD-xxx, ou quand on demande une nouvelle vidéo TikTok ou YouTube Shorts pour la marque.
+---
+# Produire un épisode
+
+Lire d'abord `media-studio/registry.json`, `docs/MARQUE.md` et un épisode existant (`episodes/YD-003/`), qui sert de modèle.
+
+## 1. Sujet
+Prendre la première `idee` du pilier le moins servi, ou le mieux noté si des statistiques existent. Vérifier dans le registre que le sujet n'est pas déjà traité. Refuser un sujet qui demande les personnages ou l'univers d'un autre.
+
+## 2. Faits (pilier Histoire vraie)
+Deux sources, dont une de référence. Chaque affirmation du script doit s'y trouver ; ce qui diverge est évité ou noté dans `reserve`. Aucun fait solide : changer de sujet.
+
+## 3. Script (`episode.json`)
+- 170 à 200 mots, 20 à 24 lignes, 61 à 80 secondes.
+- Ligne 1 : l'événement étrange, sans introduction. Un retournement vers 40 %, un autre vers 75 %. La fin répond à l'accroche ou reboucle dessus.
+- Chaque ligne doit pouvoir se dessiner. Dernière ligne : une vraie question, puis l'appel (variante `youtube` : « Subscribe »).
+- `show` remplace le texte affiché, avec le même nombre de mots ; `~` = mot dit mais masqué. Écrire les nombres en lettres dans `say`.
+- Repères : `ligne`, `ligne:3` (4e mot), `ligne:end`.
+
+## 4. Dessin (`scenes.js`)
+Une scène par ligne environ. Réutiliser `engine/kit.js` (person, phone, door, monitor, city…), mais créer des décors et personnages propres à l'épisode. Zones : accroche y<200, compteur y 270 à 350, sujet y 400 à 1300, sous-titres y≈1385, rien d'important sous 1600.
+
+## 5. Fabriquer et regarder
+```
+cd media-studio && ./setup.sh
+python3 engine/voice.py YD-004 tiktok
+node engine/render.mjs YD-004 tiktok --stills auto
+montage build/YD-004-tiktok/stills/*.jpg -resize 270x -tile 8x build/planche.jpg
+./make.sh YD-004 tiktok && ./make.sh YD-004 youtube
+```
+Ouvrir la planche et la regarder avant le rendu complet : texte coupé, chevauchement, corps qui flotte, main ambiguë, écran vide pendant l'accroche. Un rendu prend environ 40 s ; le lancer en arrière-plan.
+
+## Validation
+- `qc.json` : tout à `true` pour les deux variantes.
+- Les lignes « à écouter » de `voice.py` sont expliquées (graphie) ou corrigées.
+- `publications/<id>.json` rempli, registre à `a_valider`.
+
+## Cas de test
+1. « Refais YD-002 avec une autre fin » : ne changer que les lignes finales et leurs scènes, refabriquer les deux variantes.
+2. Mot inconnu dans un repère : le rendu s'arrête avec « mot inconnu », jamais une vidéo décalée.
+3. Fait non sourcé : l'épisode reste à l'état `script`.
+
+## Sécurité
+Aucune dépense, aucun média de tiers, aucune voix clonée. Ne jamais publier depuis cette compétence.

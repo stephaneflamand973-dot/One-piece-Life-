@@ -1,0 +1,60 @@
+{
+ "id": "YD-001",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "The computer said WAR. He said wait. #shorts",
+  "description": "September 26, 1983. A Soviet early-warning system reports five American missiles. One officer has to decide if it's real.\n\nThis happened. His name was Stanislav Petrov.\n\nWould you have trusted the computer?\n\nSources: BBC News, \"Stanislav Petrov: The man who may have saved the world\" (2013); Wikipedia, \"1983 Soviet nuclear false alarm incident\".\nScenes are dramatized. Animation and script made with AI assistance. The voice is synthetic.",
+  "tags": [
+   "true story",
+   "history",
+   "cold war",
+   "stanislav petrov",
+   "animated story",
+   "pov"
+  ]
+ },
+ "tiktok": {
+  "caption": "The screen says five missiles are coming. The rule says trust the computer. You have minutes. This really happened in 1983. Would you have made the call? #truestory #history #coldwar #pov #animation"
+ },
+ "sources": [
+  {
+   "titre": "BBC News, 26/09/2013",
+   "url": "https://www.bbc.com/news/world-europe-24280831",
+   "verifie": [
+    "écran rouge « launch »",
+    "cinq missiles",
+    "fiabilité « highest »",
+    "radars : rien",
+    "appel : dysfonctionnement",
+    "23 minutes",
+    "réprimande pour le journal de bord",
+    "silence de 10 ans"
+   ]
+  },
+  {
+   "titre": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
+   "verifie": [
+    "peu après minuit",
+    "Serpukhov-15",
+    "reflet du soleil sur les nuages",
+    "1939–2017"
+   ]
+  }
+ ],
+ "reserve": "Les sources divergent sur le moment où Petrov a prévenu ses supérieurs ; le récit suit son témoignage à la BBC."
+}

@@ -1,0 +1,249 @@
+{
+ "id": "YD-003",
+ "title": "He never gets off",
+ "pillar": "Emotional",
+ "header": [
+  [
+   "HE RIDES YOUR BUS ",
+   "EVERY NIGHT*r"
+  ],
+  [
+   "HE NEVER ",
+   "GETS OFF*g"
+  ]
+ ],
+ "mood": "warm",
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.06
+  },
+  "old": {
+   "id": "bm_george",
+   "speed": 1.0
+  },
+  "wife": {
+   "id": "bf_emma",
+   "speed": 0.98,
+   "fx": "tape"
+  },
+  "robot": {
+   "id": "am_echo",
+   "speed": 1.0,
+   "fx": "robot"
+  }
+ },
+ "tail": 0.5,
+ "lines": [
+  {
+   "id": "every",
+   "say": "Every night, the same old man gets on your bus."
+  },
+  {
+   "id": "never",
+   "say": "He rides to the last stop. And he never gets off.",
+   "gap": 0.22
+  },
+  {
+   "id": "lost",
+   "say": "Night one, you think he's lost. Night ten, you think he's lonely."
+  },
+  {
+   "id": "ask",
+   "say": "Night thirty, you finally ask. Sir, where are you going?",
+   "gap": 0.2
+  },
+  {
+   "id": "shh",
+   "say": "Hush. This is my favorite part.",
+   "voice": "old",
+   "gap": 0.3
+  },
+  {
+   "id": "tape1",
+   "say": "Next stop. Willow Street.",
+   "voice": "wife",
+   "gap": 0.35
+  },
+  {
+   "id": "old",
+   "say": "That's it. An old recording. You've heard it ten thousand times."
+  },
+  {
+   "id": "wife",
+   "say": "That's my wife.",
+   "voice": "old",
+   "gap": 0.35
+  },
+  {
+   "id": "gone",
+   "show": "She recorded it in 1991. ~ She's been gone four years.",
+   "say": "She recorded it in nineteen ninety-one. She's been gone four years."
+  },
+  {
+   "id": "place",
+   "say": "And this bus is the only place he can still hear her.",
+   "gap": 0.3
+  },
+  {
+   "id": "slow",
+   "say": "You don't say a word. You just drive a little slower.",
+   "gap": 0.3
+  },
+  {
+   "id": "memo",
+   "say": "Then, a memo. New voices on every bus. Starting Monday."
+  },
+  {
+   "id": "sixty",
+   "say": "Night sixty one. He sits in the front. He closes his eyes.",
+   "gap": 0.25
+  },
+  {
+   "id": "robot",
+   "say": "Next. Stop. Willow. Street.",
+   "voice": "robot",
+   "gap": 0.4
+  },
+  {
+   "id": "falls",
+   "say": "His face falls. And for the first time ever, he presses the button.",
+   "gap": 0.2
+  },
+  {
+   "id": "wait",
+   "say": "Wait, you say. And you reach under your seat."
+  },
+  {
+   "id": "beg",
+   "say": "An old tape player. Three days of begging the sound office."
+  },
+  {
+   "id": "play",
+   "say": "You press play.",
+   "gap": 0.4
+  },
+  {
+   "id": "tape2",
+   "say": "Next stop. Willow Street.",
+   "voice": "wife",
+   "gap": 0.7
+  },
+  {
+   "id": "stays",
+   "say": "He doesn't get off.",
+   "gap": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "Whose voice would you ride for? Follow for the next story.",
+   "variants": {
+    "youtube": {
+     "say": "Whose voice would you ride for? Subscribe for the next story."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "robot",
+   "wait"
+  ],
+  [
+   "play:end",
+   "tape2:1"
+  ]
+ ],
+ "sfx": [
+  [
+   "0",
+   "brake",
+   0.6
+  ],
+  [
+   "lost",
+   "pop",
+   0.5
+  ],
+  [
+   "lost:6",
+   "rain",
+   0.5
+  ],
+  [
+   "tape1",
+   "chime",
+   0.6
+  ],
+  [
+   "old:7",
+   "pop",
+   0.6
+  ],
+  [
+   "gone",
+   "shine",
+   0.5
+  ],
+  [
+   "memo",
+   "stamp",
+   0.8
+  ],
+  [
+   "memo:8",
+   "hit",
+   0.7
+  ],
+  [
+   "sixty",
+   "brake",
+   0.35
+  ],
+  [
+   "robot",
+   "blip",
+   0.7
+  ],
+  [
+   "falls:11",
+   "ding",
+   0.9
+  ],
+  [
+   "wait:4",
+   "step",
+   0.4
+  ],
+  [
+   "beg",
+   "shine",
+   0.5
+  ],
+  [
+   "beg:4",
+   "pop",
+   0.5
+  ],
+  [
+   "play:2",
+   "click",
+   1
+  ],
+  [
+   "tape2",
+   "chime",
+   0.5
+  ],
+  [
+   "cta",
+   "brake",
+   0.3
+  ],
+  [
+   "cta:6",
+   "ding",
+   0.4
+  ]
+ ]
+}

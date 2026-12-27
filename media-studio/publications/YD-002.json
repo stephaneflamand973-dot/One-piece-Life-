@@ -1,0 +1,34 @@
+{
+ "id": "YD-002",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "Your own number texts you: don't open the door #shorts",
+  "description": "11:52 PM. A text from your own number. Then somebody knocks.\n\nWatch the clock. Then watch it again.\n\nWhat would you text yourself?\n\nOriginal fiction. Animation and script made with AI assistance. The voice is synthetic.",
+  "tags": [
+   "scary story",
+   "thriller",
+   "time loop",
+   "animated story",
+   "pov"
+  ]
+ },
+ "tiktok": {
+  "caption": "11:52 PM. The text comes from your own number. Then June knocks. But June is on the phone. What would you text yourself? #scarystory #timeloop #pov #storytime #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale."
+}

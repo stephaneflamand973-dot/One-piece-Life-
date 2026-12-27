@@ -1,0 +1,34 @@
+{
+ "id": "YD-003",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "He rides your bus every night. He never gets off. #shorts",
+  "description": "Every night, the same old man rides to the last stop. On night 30, you finally ask him why.\n\nWhose voice would you ride for?\n\nOriginal fiction, inspired by the real story of the \"Mind the gap\" announcement at Embankment station in London. Animation and script made with AI assistance. The voice is synthetic.",
+  "tags": [
+   "emotional story",
+   "wholesome",
+   "love story",
+   "animated story",
+   "pov"
+  ]
+ },
+ "tiktok": {
+  "caption": "He rides to the last stop every night and never gets off. On night 30 you ask why. Whose voice would you ride for? #emotional #wholesome #storytime #pov #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction inspirée d'un fait réel : la voix « Mind the gap » de la station Embankment, à Londres. Personnages et lieux inventés."
+}
