@@ -117,7 +117,8 @@
  "a_faire": [
   "Regarde les trois vidéos avec le son et réponds « validé », ou dis ce que tu veux changer.",
   "Crée le compte TikTok et la chaîne YouTube @youdunitstories. Logo, bannière et bio sont prêts.",
-  "Connecte les deux comptes au connecteur Picsart pour que la publication parte d'ici."
+  "Connecte les deux comptes au connecteur Picsart pour que la publication parte d'ici.",
+  "Ajoute le dépôt One-piece-Life- à la tâche planifiée : sans lui, elle peut le lire mais son droit d'y enregistrer n'est pas confirmé."
  ],
  "calendrier": [
   {
@@ -154,6 +155,7 @@
  "blocages": [
   "Les statistiques de rétention et les revenus ne sont visibles que dans tes applications.",
   "Chaque publication demande ta confirmation dans l'aperçu Picsart.",
-  "La réponse automatique aux commentaires n'est pas disponible."
+  "La réponse automatique aux commentaires n'est pas disponible.",
+  "La tâche planifiée démarre bien (essai du 27/12), mais elle n'a encore produit aucun épisode seule."
  ]
 }
