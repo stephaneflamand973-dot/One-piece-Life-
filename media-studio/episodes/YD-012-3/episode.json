@@ -1,0 +1,271 @@
+{
+ "id": "YD-012-3",
+ "title": "Your own number texts you, ending 2: stay",
+ "pillar": "Thriller",
+ "header": [
+  [
+   "YOU PICKED ",
+   "2*y"
+  ],
+  [
+   "YOU ",
+   "STAY*r"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "mystery"
+  ],
+  [
+   "chest",
+   "tension"
+  ],
+  [
+   "breath",
+   "emotion"
+  ],
+  [
+   "second",
+   "mystery"
+  ],
+  [
+   "right",
+   "emotion"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "you": {
+   "id": "af_nova",
+   "speed": 0.98,
+   "fx": "phone"
+  },
+  "driver": {
+   "id": "am_onyx",
+   "speed": 0.95
+  },
+  "doc": {
+   "id": "am_fenrir",
+   "speed": 1.0
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "pick",
+   "say": "You picked two. You don't move.",
+   "gap": 0.3
+  },
+  {
+   "id": "sure",
+   "say": "Are you sure, kid?",
+   "voice": "driver",
+   "gap": 0.35
+  },
+  {
+   "id": "shake",
+   "say": "You shake your head. But he doesn't close the doors. He just looks at you.",
+   "gap": 0.25
+  },
+  {
+   "id": "wait",
+   "say": "Five seconds. Ten seconds. He's worried about you.",
+   "gap": 0.4
+  },
+  {
+   "id": "chest",
+   "say": "Then he puts a hand on his chest.",
+   "gap": 0.45
+  },
+  {
+   "id": "fall",
+   "say": "And he falls onto the wheel. The horn doesn't stop.",
+   "gap": 0.35
+  },
+  {
+   "id": "park",
+   "say": "But the bus isn't moving. It's parked. Because Walt was waiting for you. Like he always does.",
+   "gap": 0.3
+  },
+  {
+   "id": "coffee",
+   "say": "The man with the coffee runs right past you.",
+   "gap": 0.15
+  },
+  {
+   "id": "doc",
+   "say": "I'm a doctor! Call an ambulance!",
+   "voice": "doc",
+   "gap": 0.25
+  },
+  {
+   "id": "call",
+   "say": "You call. He counts out loud. Nineteen passengers hold their breath.",
+   "gap": 0.7
+  },
+  {
+   "id": "breath",
+   "say": "And then the driver takes one.",
+   "gap": 0.5
+  },
+  {
+   "id": "hosp",
+   "say": "Eight forty-two. The hospital. He's going to be okay.",
+   "show": "~ 8:42. The hospital. He's going to be okay.",
+   "gap": 0.3
+  },
+  {
+   "id": "noth",
+   "say": "You saved him. And all you did was miss a bus.",
+   "gap": 0.35
+  },
+  {
+   "id": "light",
+   "say": "Your phone lights up. Send a message to six forty-two?",
+   "show": "Your phone lights up. Send a message to ~ 6:42?",
+   "gap": 0.3
+  },
+  {
+   "id": "type",
+   "say": "So you type it. Do not get on the bus.",
+   "gap": 0.4
+  },
+  {
+   "id": "second",
+   "say": "But wait. Then who sent the second one?",
+   "gap": 0.5
+  },
+  {
+   "id": "photo",
+   "say": "A photo arrives. It's you. Tonight. On a bridge. Holding a steering wheel.",
+   "gap": 0.5
+  },
+  {
+   "id": "right",
+   "say": "Two messages. Two of you. And both of you were right.",
+   "gap": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "That was two. Follow, and go see what happens if you pick one.",
+   "variants": {
+    "youtube": {
+     "say": "That was two. Subscribe, and go see what happens if you pick one."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "call:end",
+   "breath"
+  ],
+  [
+   "second:end",
+   "photo"
+  ]
+ ],
+ "sfx": [
+  [
+   "pick:4",
+   "step",
+   0.5
+  ],
+  [
+   "wait",
+   "tick",
+   0.6
+  ],
+  [
+   "wait:2",
+   "tick",
+   0.7
+  ],
+  [
+   "chest:4",
+   "heart",
+   1
+  ],
+  [
+   "fall:2",
+   "hit",
+   0.9
+  ],
+  [
+   "fall:6",
+   "alarm",
+   0.5
+  ],
+  [
+   "park:4",
+   "boom",
+   0.5
+  ],
+  [
+   "coffee:5",
+   "runstep",
+   1
+  ],
+  [
+   "call:1",
+   "phonering",
+   0.4
+  ],
+  [
+   "call:2",
+   "heart",
+   0.8
+  ],
+  [
+   "call:5",
+   "heart",
+   0.8
+  ],
+  [
+   "breath:5",
+   "shine",
+   0.6
+  ],
+  [
+   "light:3",
+   "ping",
+   0.7
+  ],
+  [
+   "type",
+   "type",
+   0.5
+  ],
+  [
+   "second:3",
+   "sting",
+   0.5
+  ],
+  [
+   "photo:1",
+   "ping",
+   0.8
+  ],
+  [
+   "photo:7",
+   "boom",
+   0.5
+  ],
+  [
+   "right:9",
+   "shine",
+   0.7
+  ],
+  [
+   "cta:3",
+   "hit",
+   0.4
+  ]
+ ],
+ "partie": "ENDING 2",
+ "commun": "YD-012-commun.js"
+}

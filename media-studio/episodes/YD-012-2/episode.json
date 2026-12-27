@@ -1,0 +1,278 @@
+{
+ "id": "YD-012-2",
+ "title": "Your own number texts you, ending 1: get on",
+ "pillar": "Thriller",
+ "header": [
+  [
+   "YOU PICKED ",
+   "1*y"
+  ],
+  [
+   "YOU ",
+   "GET ON*g"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "mystery"
+  ],
+  [
+   "bridge",
+   "tension"
+  ],
+  [
+   "breath",
+   "emotion"
+  ],
+  [
+   "first",
+   "mystery"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "you": {
+   "id": "af_nova",
+   "speed": 0.98,
+   "fx": "phone"
+  },
+  "driver": {
+   "id": "am_onyx",
+   "speed": 0.95
+  },
+  "doc": {
+   "id": "am_fenrir",
+   "speed": 1.0
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "pick",
+   "say": "You picked one. You get on the bus.",
+   "gap": 0.25
+  },
+  {
+   "id": "seat",
+   "say": "You sit right behind the driver. You watch everything.",
+   "gap": 0.3
+  },
+  {
+   "id": "norm",
+   "say": "Five minutes. Ten minutes. Nothing happens. You feel stupid.",
+   "gap": 0.35
+  },
+  {
+   "id": "bridge",
+   "say": "Then the road turns onto the bridge. The bus doesn't.",
+   "gap": 0.45
+  },
+  {
+   "id": "eyes",
+   "say": "You look at the driver. His eyes are closed.",
+   "gap": 0.4
+  },
+  {
+   "id": "foot",
+   "say": "And his foot is still on the gas.",
+   "gap": 0.3
+  },
+  {
+   "id": "pass",
+   "say": "Nineteen people. Nobody else has noticed.",
+   "gap": 0.25
+  },
+  {
+   "id": "walt",
+   "say": "You shout his name. Walt! Nothing.",
+   "gap": 0.3
+  },
+  {
+   "id": "jump",
+   "say": "You jump. You grab the wheel. You pull the brake with both hands."
+  },
+  {
+   "id": "scream",
+   "say": "The tires scream. The railing gets bigger. And bigger.",
+   "gap": 0.35
+  },
+  {
+   "id": "stop",
+   "say": "And then, it stops.",
+   "gap": 0.7
+  },
+  {
+   "id": "inch",
+   "say": "One wheel is hanging over the water.",
+   "gap": 0.35
+  },
+  {
+   "id": "quiet",
+   "say": "Nobody moves. Nobody breathes.",
+   "gap": 0.5
+  },
+  {
+   "id": "breath",
+   "say": "Then Walt takes a breath. Then another one.",
+   "gap": 0.4
+  },
+  {
+   "id": "hosp",
+   "say": "Eight forty-two. You're at the hospital. He's going to be okay.",
+   "show": "~ 8:42. You're at the hospital. He's going to be okay.",
+   "gap": 0.3
+  },
+  {
+   "id": "light",
+   "say": "Your phone lights up. Send a message to six forty-two?",
+   "show": "Your phone lights up. Send a message to ~ 6:42?",
+   "gap": 0.35
+  },
+  {
+   "id": "type",
+   "say": "So you type it. Get on the bus.",
+   "gap": 0.45
+  },
+  {
+   "id": "first",
+   "say": "But wait. Then who sent the first one?",
+   "gap": 0.5
+  },
+  {
+   "id": "photo",
+   "say": "A photo arrives. It's you. Tonight. Still at the bus stop.",
+   "gap": 0.5
+  },
+  {
+   "id": "cta",
+   "say": "That was one. Follow, and go see what happens if you pick two.",
+   "variants": {
+    "youtube": {
+     "say": "That was one. Subscribe, and go see what happens if you pick two."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "scream:end",
+   "stop"
+  ],
+  [
+   "stop:end",
+   "inch"
+  ],
+  [
+   "first:end",
+   "photo"
+  ]
+ ],
+ "sfx": [
+  [
+   "pick:4",
+   "step",
+   0.8
+  ],
+  [
+   "norm",
+   "tick",
+   0.5
+  ],
+  [
+   "norm:2",
+   "tick",
+   0.6
+  ],
+  [
+   "bridge:8",
+   "sting",
+   0.7
+  ],
+  [
+   "eyes:8",
+   "boom",
+   0.7
+  ],
+  [
+   "foot:3",
+   "rumble",
+   0.6
+  ],
+  [
+   "pass:1",
+   "heart",
+   0.8
+  ],
+  [
+   "jump:1",
+   "whoosh",
+   0.8
+  ],
+  [
+   "jump:3",
+   "hit",
+   0.8
+  ],
+  [
+   "scream",
+   "brake",
+   1.1
+  ],
+  [
+   "scream:5",
+   "rumble",
+   0.7
+  ],
+  [
+   "stop:3",
+   "hit",
+   1
+  ],
+  [
+   "breath:4",
+   "shine",
+   0.4
+  ],
+  [
+   "light:3",
+   "ping",
+   0.7
+  ],
+  [
+   "type",
+   "type",
+   0.5
+  ],
+  [
+   "type:4",
+   "whoosh",
+   0.4
+  ],
+  [
+   "first:3",
+   "sting",
+   0.5
+  ],
+  [
+   "photo:1",
+   "ping",
+   0.8
+  ],
+  [
+   "photo:7",
+   "boom",
+   0.6
+  ],
+  [
+   "cta:3",
+   "shine",
+   0.4
+  ]
+ ],
+ "partie": "ENDING 1",
+ "commun": "YD-012-commun.js"
+}

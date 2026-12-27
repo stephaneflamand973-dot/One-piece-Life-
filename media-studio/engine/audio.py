@@ -114,6 +114,6 @@ def main(ep, var):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", B/"mix.wav", "-af", flt+":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex("{"):r.rindex("}")+1])
     flt += f":measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B/"video.mp4", "-i", B/"mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", flt, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", B/"final.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", B/"video.mp4", "-i", B/"mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", flt+",aresample=192000,alimiter=limit=0.78:attack=2:release=60:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", B/"final.mp4"], check=True)
     print(B/"final.mp4")
 main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "tiktok")

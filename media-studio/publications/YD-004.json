@@ -1,0 +1,37 @@
+{
+ "id": "YD-004",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "He invented a fake town. Then it became real (true story) #shorts",
+  "description": "In the 1920s, a mapmaker put a town that didn't exist on his map of New York, to catch anyone who copied it. Then somebody moved in.\n\nTrue story of Agloe, New York. Some details differ between accounts: a general store, or a fishing lodge.\n\nSources: Wikipedia, NPR. Images are illustrations.\n\nAnimation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "true story",
+   "agloe",
+   "maps",
+   "history",
+   "paper towns"
+  ]
+ },
+ "tiktok": {
+  "caption": "A mapmaker invents a fake town to catch thieves. Then the town becomes real. True story. So, was Agloe ever real? Yes or no. #truestory #history #maps #storytime #animation"
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Agloe,_New_York",
+  "https://www.npr.org/sections/krulwich/2014/03/18/290236647/an-imaginary-town-becomes-real-then-not-true-story"
+ ],
+ "reserve": "Date : années 1920 selon Wikipédia, années 1930 selon NPR. Magasin (NPR) ou pavillon de pêche (habitants) : les deux versions sont dites. Le procès, raconté par NPR seulement, n'est pas affirmé. Dialogues reconstitués."
+}

@@ -57,13 +57,6 @@
    "stats": null
   },
   {
-   "id": "YD-004",
-   "titre": "The town that didn't exist",
-   "pilier": "Histoire vraie",
-   "etat": "idee",
-   "note": "Agloe (New York) : une ville inventée par des cartographes pour piéger les copieurs, puis devenue réelle."
-  },
-  {
    "id": "YD-005-1",
    "titre": "The elevator has one extra button, partie 1",
    "pilier": "Thriller",
@@ -158,6 +151,72 @@
    "stats": null
   },
   {
+   "id": "YD-012-1",
+   "titre": "Your own number texts you, 1 ou 2 ?",
+   "pilier": "Thriller",
+   "serie": "YD-012",
+   "partie": "dilemme",
+   "etat": "a_valider",
+   "duree": "1:01",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-012-2",
+   "titre": "Your own number texts you, fin 1 : get on",
+   "pilier": "Thriller",
+   "serie": "YD-012",
+   "partie": "fin 1",
+   "etat": "a_valider",
+   "duree": "1:01",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-012-3",
+   "titre": "Your own number texts you, fin 2 : stay",
+   "pilier": "Thriller",
+   "serie": "YD-012",
+   "partie": "fin 2",
+   "etat": "a_valider",
+   "duree": "1:02",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-013",
+   "titre": "In this town, it snows when somebody lies",
+   "pilier": "Émotion",
+   "etat": "a_valider",
+   "duree": "1:15",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-004",
+   "titre": "The town that didn't exist",
+   "pilier": "Histoire vraie",
+   "etat": "a_valider",
+   "duree": "1:18",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
    "id": "YD-006",
    "titre": "The lunch nobody claimed",
    "pilier": "Émotion",
@@ -185,7 +244,7 @@
   {
    "nom": "Production d'un épisode",
    "etat": "active",
-   "note": "Mercredi et samedi, 4 h 38 (Martinique), dans le cloud : ton ordinateur peut être éteint. S'arrête quand 6 vidéos attendent d'être publiées : avec 10 en réserve, elle ne produira rien tant que les premières ne sont pas en ligne. Elle n'a encore produit aucune vidéo seule."
+   "note": "Mercredi et samedi, 4 h 38 (Martinique), dans le cloud : ton ordinateur peut être éteint. S'arrête quand 6 vidéos attendent d'être publiées : avec 15 en réserve, elle ne produira rien tant que les premières ne sont pas en ligne. Elle n'a encore produit aucune vidéo seule."
   },
   {
    "nom": "Bilan des statistiques",
@@ -195,7 +254,7 @@
  ],
  "resume": "Les trois pilotes sont validés. La première histoire en deux parties est prête à être regardée. Rien n'est publié : il manque les deux comptes.",
  "a_faire": [
-  "Regarde les cinq nouvelles vidéos et « The elevator » (parties 1 et 2) avec le son, et dis-moi lesquelles tu valides.",
+  "Regarde les dix nouvelles vidéos et « The elevator » (parties 1 et 2) avec le son, et dis-moi lesquelles tu valides.",
   "Crée le compte TikTok et la chaîne YouTube @youdunitstories. Logo, bannière et bio sont prêts.",
   "Connecte les deux comptes au connecteur Picsart pour que la publication parte d'ici.",
   "Ajoute le dépôt One-piece-Life- à la tâche planifiée : sans lui, elle peut le lire mais son droit d'y enregistrer n'est pas confirmé."
@@ -219,33 +278,53 @@
    "quand": "Jour 4, 19 h"
   },
   {
-   "quoi": "In this town, words run out",
+   "quoi": "In this town, it snows when somebody lies",
    "quand": "Jour 5, 19 h"
   },
   {
-   "quoi": "Don't open the door",
+   "quoi": "Your own number texts you, 1 ou 2 ?",
    "quand": "Jour 6, 19 h"
   },
   {
-   "quoi": "The computer says war",
+   "quoi": "Your own number texts you, fin 1",
    "quand": "Jour 7, 19 h"
   },
   {
-   "quoi": "He never gets off",
+   "quoi": "Your own number texts you, fin 2",
    "quand": "Jour 8, 19 h"
   },
   {
-   "quoi": "The elevator, partie 1",
+   "quoi": "The town that didn't exist",
    "quand": "Jour 9, 19 h"
   },
   {
-   "quoi": "The elevator, partie 2",
+   "quoi": "In this town, you're born with a word limit",
    "quand": "Jour 10, 19 h"
   },
   {
    "quoi": "Premier bilan",
-   "quand": "Jour 17",
-   "note": "Chaque vidéo est comparée à 7 jours d'âge."
+   "quand": "Jour 11",
+   "note": "Sur les vidéos qui ont 7 jours d'âge, avant de fabriquer la suite."
+  },
+  {
+   "quoi": "Don't open the door",
+   "quand": "Jour 11, 19 h"
+  },
+  {
+   "quoi": "The computer says war",
+   "quand": "Jour 12, 19 h"
+  },
+  {
+   "quoi": "He never gets off",
+   "quand": "Jour 13, 19 h"
+  },
+  {
+   "quoi": "The elevator, partie 1",
+   "quand": "Jour 14, 19 h"
+  },
+  {
+   "quoi": "The elevator, partie 2",
+   "quand": "Jour 15, 19 h"
   }
  ],
  "monetisation": [

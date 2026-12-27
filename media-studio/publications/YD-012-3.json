@@ -1,0 +1,37 @@
+{
+ "id": "YD-012-3",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "You picked 2: you stay at the bus stop (Ending 2) #shorts",
+  "description": "You picked 2. You don't move. The driver doesn't either.\n\nEnding 2 of 2. The choice comes first: start with \"1 or 2?\"\n\nOriginal fiction. Not medical advice: in a real emergency, call your local emergency number.\n\nAnimation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "thriller",
+   "time travel",
+   "animated story",
+   "pov",
+   "what would you do"
+  ]
+ },
+ "tiktok": {
+  "caption": "You picked 2. You stay. And the driver doesn't close the doors. Ending 2 of 2. #whatwouldyoudo #pov #storytime #thriller #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale.",
+ "serie": "YD-012",
+ "partie": "fin 2",
+ "apres_publication": "Mettre le lien des deux autres vidéos en commentaire et réunir les trois dans une playlist."
+}

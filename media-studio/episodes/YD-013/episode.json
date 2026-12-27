@@ -1,0 +1,299 @@
+{
+ "id": "YD-013",
+ "title": "In this town, it snows when somebody lies",
+ "pillar": "Émotion",
+ "header": [
+  [
+   "IN THIS TOWN IT SNOWS"
+  ],
+  [
+   "WHEN SOMEBODY ",
+   "LIES*y"
+  ]
+ ],
+ "mood": "emotion",
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "kid": {
+   "id": "af_sky",
+   "speed": 0.95,
+   "pitch": 1.2
+  },
+  "mom": {
+   "id": "af_sarah",
+   "speed": 0.94
+  },
+  "old": {
+   "id": "af_sarah",
+   "speed": 0.8
+  },
+  "adult": {
+   "id": "af_nova",
+   "speed": 0.88
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "rule",
+   "say": "In this town, it snows when somebody lies.",
+   "gap": 0.3
+  },
+  {
+   "id": "small",
+   "say": "Small lie, one flake. I love your new haircut.",
+   "gap": 0.3
+  },
+  {
+   "id": "big",
+   "say": "Big lie, big snow. On election day, they close the schools.",
+   "gap": 0.25
+  },
+  {
+   "id": "ten",
+   "say": "You're ten years old. You love election day.",
+   "gap": 0.35
+  },
+  {
+   "id": "july",
+   "say": "Then one morning in July, you wake up, and your window is white.",
+   "gap": 0.35
+  },
+  {
+   "id": "plates",
+   "say": "In the kitchen, your mom is making pancakes. She put out three plates.",
+   "gap": 0.25
+  },
+  {
+   "id": "where",
+   "say": "Where's Dad?",
+   "voice": "kid",
+   "gap": 0.4
+  },
+  {
+   "id": "trip",
+   "say": "He's on a work trip, sweetie.",
+   "voice": "mom",
+   "gap": 0.35
+  },
+  {
+   "id": "hard",
+   "say": "It snows harder.",
+   "gap": 0.35
+  },
+  {
+   "id": "ask",
+   "say": "Are you okay, Mom?",
+   "voice": "kid",
+   "gap": 0.35
+  },
+  {
+   "id": "fine",
+   "say": "I'm fine.",
+   "voice": "mom",
+   "gap": 0.5
+  },
+  {
+   "id": "nine",
+   "say": "It snows for nine days.",
+   "gap": 0.35
+  },
+  {
+   "id": "deep",
+   "say": "It covers the mailbox. Then the car. Then the window.",
+   "gap": 0.25
+  },
+  {
+   "id": "knows",
+   "say": "The whole town shovels. The whole town knows. And nobody says a word.",
+   "gap": 0.4
+  },
+  {
+   "id": "night",
+   "say": "On the ninth night, you hear her crying. So you go and sit next to her.",
+   "gap": 0.4
+  },
+  {
+   "id": "say",
+   "say": "Mom. You're not fine.",
+   "voice": "kid",
+   "gap": 0.7
+  },
+  {
+   "id": "no",
+   "say": "No. I'm not.",
+   "voice": "mom",
+   "gap": 0.8
+  },
+  {
+   "id": "stop",
+   "say": "And it stops. Just like that.",
+   "gap": 0.45
+  },
+  {
+   "id": "street",
+   "say": "In the morning, there's a path to your door. And the whole street is standing on it, with soup.",
+   "gap": 0.5
+  },
+  {
+   "id": "years",
+   "say": "Thirty years later, she's in a hospital bed. She's holding your hand.",
+   "gap": 0.35
+  },
+  {
+   "id": "will",
+   "say": "Am I going to be okay?",
+   "voice": "old",
+   "gap": 0.6
+  },
+  {
+   "id": "yes",
+   "say": "Yes, Mom.",
+   "voice": "adult",
+   "gap": 0.6
+  },
+  {
+   "id": "look",
+   "say": "You both look at the window.",
+   "gap": 1.0
+  },
+  {
+   "id": "snow",
+   "say": "And it starts to snow.",
+   "gap": 0.6
+  },
+  {
+   "id": "pretty",
+   "say": "It's beautiful.",
+   "voice": "old",
+   "gap": 1.0
+  },
+  {
+   "id": "cta",
+   "say": "What lie would make it snow on your street? Follow, and tell me.",
+   "variants": {
+    "youtube": {
+     "say": "What lie would make it snow on your street? Subscribe, and tell me."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "no:end",
+   "stop"
+  ],
+  [
+   "yes:end",
+   "look"
+  ],
+  [
+   "look:end",
+   "snow"
+  ],
+  [
+   "pretty:end",
+   "cta"
+  ]
+ ],
+ "sfx": [
+  [
+   "rule:7",
+   "shine",
+   0.4
+  ],
+  [
+   "small:3",
+   "ding",
+   0.5
+  ],
+  [
+   "big:2",
+   "hit",
+   0.6
+  ],
+  [
+   "big:10",
+   "chime",
+   0.5
+  ],
+  [
+   "ten:5",
+   "pop",
+   0.5
+  ],
+  [
+   "july:12",
+   "boom",
+   0.5
+  ],
+  [
+   "plates:12",
+   "pop",
+   0.5
+  ],
+  [
+   "hard:2",
+   "rumble",
+   0.4
+  ],
+  [
+   "fine",
+   "rumble",
+   0.5
+  ],
+  [
+   "nine:4",
+   "boom",
+   0.5
+  ],
+  [
+   "deep:3",
+   "hit",
+   0.4
+  ],
+  [
+   "deep:6",
+   "hit",
+   0.5
+  ],
+  [
+   "deep:9",
+   "hit",
+   0.6
+  ],
+  [
+   "knows:3",
+   "step",
+   0.5
+  ],
+  [
+   "stop:2",
+   "shine",
+   0.5
+  ],
+  [
+   "street:8",
+   "knock",
+   0.6
+  ],
+  [
+   "street:17",
+   "ding",
+   0.4
+  ],
+  [
+   "snow:3",
+   "shine",
+   0.6
+  ],
+  [
+   "cta:3",
+   "pop",
+   0.4
+  ]
+ ]
+}

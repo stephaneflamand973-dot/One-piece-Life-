@@ -1,0 +1,296 @@
+{
+ "id": "YD-012-1",
+ "title": "Your own number texts you",
+ "pillar": "Thriller",
+ "header": [
+  [
+   "YOUR OWN NUMBER"
+  ],
+  [
+   "JUST ",
+   "TEXTED YOU*y"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "mystery"
+  ],
+  [
+   "bus",
+   "tension"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "you": {
+   "id": "af_nova",
+   "speed": 0.98,
+   "fx": "phone"
+  },
+  "driver": {
+   "id": "am_onyx",
+   "speed": 0.95
+  },
+  "doc": {
+   "id": "am_fenrir",
+   "speed": 1.0
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "text",
+   "say": "Do not get on the six forty-five bus.",
+   "voice": "you",
+   "show": "Do not get on the ~ 6:45 bus.",
+   "gap": 0.35
+  },
+  {
+   "id": "own",
+   "say": "You check the number. It's yours.",
+   "gap": 0.6
+  },
+  {
+   "id": "who",
+   "say": "You write back. Who is this?",
+   "gap": 0.3
+  },
+  {
+   "id": "me",
+   "say": "It's you. Two hours from now.",
+   "voice": "you",
+   "gap": 0.45
+  },
+  {
+   "id": "joke",
+   "say": "Very funny. You look around. There's just you, and a man with a coffee.",
+   "gap": 0.25
+  },
+  {
+   "id": "watch",
+   "say": "Watch his cup. Three. Two. One.",
+   "voice": "you",
+   "gap": 0.45
+  },
+  {
+   "id": "drop",
+   "say": "He drops it.",
+   "gap": 0.5
+  },
+  {
+   "id": "hands",
+   "say": "Now your hands are shaking. You write: what happens on the bus?",
+   "gap": 0.3
+  },
+  {
+   "id": "dots",
+   "say": "Three dots. They stop. Three dots again. Then nothing.",
+   "gap": 0.4
+  },
+  {
+   "id": "bus",
+   "say": "Headlights. It's the six forty-five.",
+   "show": "Headlights. It's the ~ 6:45.",
+   "gap": 0.25
+  },
+  {
+   "id": "door",
+   "say": "The doors open. The driver smiles at you, like every night.",
+   "gap": 0.15
+  },
+  {
+   "id": "kid",
+   "say": "Evening, kid.",
+   "voice": "driver",
+   "gap": 0.3
+  },
+  {
+   "id": "walt",
+   "say": "That's Walt. When you're late, he waits for you.",
+   "gap": 0.35
+  },
+  {
+   "id": "buzz",
+   "say": "Your phone buzzes again. Same number. Your number.",
+   "gap": 0.35
+  },
+  {
+   "id": "second",
+   "say": "Don't listen to her. Get on the bus.",
+   "voice": "you",
+   "gap": 0.6
+  },
+  {
+   "id": "both",
+   "say": "Two messages. Both from you. One of them has to be wrong.",
+   "gap": 0.35
+  },
+  {
+   "id": "cost",
+   "say": "Pick the wrong one, and in two hours, there's nobody left to text you.",
+   "gap": 0.85
+  },
+  {
+   "id": "coming",
+   "say": "You coming?",
+   "voice": "driver",
+   "gap": 0.35
+  },
+  {
+   "id": "one",
+   "say": "One. You get on.",
+   "gap": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Two. You stay.",
+   "gap": 0.35
+  },
+  {
+   "id": "close",
+   "say": "The doors start to close.",
+   "gap": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "One, or two? Comment it now. Follow, because I'm posting both endings.",
+   "variants": {
+    "youtube": {
+     "say": "One, or two? Comment it now. Subscribe, because I'm posting both endings."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "own:end",
+   "who"
+  ],
+  [
+   "drop:end",
+   "hands"
+  ],
+  [
+   "second:end",
+   "both"
+  ]
+ ],
+ "sfx": [
+  [
+   "text",
+   "buzz",
+   0.8
+  ],
+  [
+   "own:4",
+   "boom",
+   0.5
+  ],
+  [
+   "who",
+   "type",
+   0.4
+  ],
+  [
+   "me",
+   "ping",
+   0.6
+  ],
+  [
+   "me:3",
+   "sting",
+   0.5
+  ],
+  [
+   "watch",
+   "ping",
+   0.5
+  ],
+  [
+   "watch:3",
+   "tick",
+   0.8
+  ],
+  [
+   "watch:4",
+   "tick",
+   0.9
+  ],
+  [
+   "watch:5",
+   "tick",
+   1
+  ],
+  [
+   "drop:1",
+   "hit",
+   0.9
+  ],
+  [
+   "hands:5",
+   "type",
+   0.5
+  ],
+  [
+   "dots",
+   "blip",
+   0.5
+  ],
+  [
+   "bus",
+   "brake",
+   0.6
+  ],
+  [
+   "door:1",
+   "whoosh",
+   0.6
+  ],
+  [
+   "buzz:2",
+   "buzz",
+   0.9
+  ],
+  [
+   "second",
+   "ping",
+   0.7
+  ],
+  [
+   "second:4",
+   "boom",
+   0.6
+  ],
+  [
+   "one",
+   "ding",
+   0.6
+  ],
+  [
+   "two",
+   "ding",
+   0.6
+  ],
+  [
+   "close:3",
+   "whoosh",
+   0.6
+  ],
+  [
+   "cta",
+   "heart",
+   0.8
+  ],
+  [
+   "cta:3",
+   "tick",
+   0.7
+  ]
+ ],
+ "partie": "PICK 1 OR 2",
+ "commun": "YD-012-commun.js"
+}

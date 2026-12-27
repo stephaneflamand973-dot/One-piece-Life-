@@ -1,0 +1,302 @@
+{
+ "id": "YD-004",
+ "title": "The town that didn't exist",
+ "pillar": "Histoire vraie",
+ "header": [
+  [
+   "YOU INVENTED A FAKE TOWN"
+  ],
+  [
+   "THEN IT ",
+   "BECAME REAL*y"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "mystery"
+  ],
+  [
+   "there",
+   "tension"
+  ],
+  [
+   "found",
+   "mystery"
+  ],
+  [
+   "gone",
+   "emotion"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "otto": {
+   "id": "bm_george",
+   "speed": 0.95
+  },
+  "rival": {
+   "id": "am_fenrir",
+   "speed": 0.98,
+   "fx": "phone"
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "steal",
+   "say": "You make maps. And somebody keeps copying them.",
+   "gap": 0.3
+  },
+  {
+   "id": "proof",
+   "say": "But you can't prove it. A copy of the real world looks exactly like the real world.",
+   "gap": 0.3
+  },
+  {
+   "id": "evil",
+   "say": "So you do something a little evil. You invent a town.",
+   "gap": 0.3
+  },
+  {
+   "id": "name",
+   "say": "You take your initials. Otto G. Lindberg. You add your assistant's. Ernest Alpers. You shake them up."
+  },
+  {
+   "id": "agloe",
+   "say": "Agloe.",
+   "voice": "otto",
+   "gap": 0.4
+  },
+  {
+   "id": "road",
+   "say": "You put it on an empty dirt road in New York. No houses. No people. No town.",
+   "gap": 0.3
+  },
+  {
+   "id": "trap",
+   "say": "If Agloe ever shows up on another map, you've caught your thief.",
+   "gap": 0.35
+  },
+  {
+   "id": "years",
+   "say": "Years go by. Then you open a map from your biggest rival.",
+   "gap": 0.3
+  },
+  {
+   "id": "there",
+   "say": "And there it is. Agloe.",
+   "gap": 0.35
+  },
+  {
+   "id": "got",
+   "say": "Got you.",
+   "voice": "otto",
+   "gap": 0.35
+  },
+  {
+   "id": "call",
+   "say": "You call them. You're ready for a fight. They don't even panic.",
+   "gap": 0.25
+  },
+  {
+   "id": "real",
+   "say": "But Agloe is real. Go and look.",
+   "voice": "rival",
+   "gap": 0.5
+  },
+  {
+   "id": "imp",
+   "say": "That's impossible. You made it up. At this desk.",
+   "gap": 0.4
+  },
+  {
+   "id": "found",
+   "say": "But the story goes, somebody bought your map at a gas station. They found the name on an empty road.",
+   "gap": 0.25
+  },
+  {
+   "id": "sign",
+   "say": "And they put it on their building.",
+   "gap": 0.5
+  },
+  {
+   "id": "store",
+   "say": "Some say it was a general store. Locals say it was a fishing lodge.",
+   "gap": 0.25
+  },
+  {
+   "id": "either",
+   "say": "Either way, it was really there. And it was really called Agloe.",
+   "gap": 0.4
+  },
+  {
+   "id": "liar",
+   "say": "You drew a lie to catch a thief. And somebody moved in.",
+   "gap": 0.5
+  },
+  {
+   "id": "maps",
+   "say": "It stayed on maps until the nineties. For a while, even Google had it.",
+   "gap": 0.35
+  },
+  {
+   "id": "gone",
+   "say": "Today, it's an empty road again.",
+   "gap": 0.6
+  },
+  {
+   "id": "cta",
+   "say": "So, was Agloe ever real? Follow, and tell me yes or no.",
+   "variants": {
+    "youtube": {
+     "say": "So, was Agloe ever real? Subscribe, and tell me yes or no."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "there:end",
+   "got"
+  ],
+  [
+   "real:end",
+   "imp"
+  ],
+  [
+   "gone:end",
+   "cta"
+  ]
+ ],
+ "sfx": [
+  [
+   "steal:5",
+   "stamp",
+   0.5
+  ],
+  [
+   "proof:16",
+   "pop",
+   0.4
+  ],
+  [
+   "evil:9",
+   "ding",
+   0.6
+  ],
+  [
+   "name:4",
+   "type",
+   0.5
+  ],
+  [
+   "name:11",
+   "type",
+   0.5
+  ],
+  [
+   "name:14",
+   "whoosh",
+   0.6
+  ],
+  [
+   "agloe",
+   "shine",
+   0.7
+  ],
+  [
+   "road:12",
+   "pop",
+   0.4
+  ],
+  [
+   "road:14",
+   "pop",
+   0.4
+  ],
+  [
+   "road:16",
+   "hit",
+   0.5
+  ],
+  [
+   "trap:8",
+   "sting",
+   0.4
+  ],
+  [
+   "years:4",
+   "whoosh",
+   0.4
+  ],
+  [
+   "there:4",
+   "boom",
+   0.8
+  ],
+  [
+   "got",
+   "hit",
+   0.6
+  ],
+  [
+   "call:1",
+   "phonering",
+   0.5
+  ],
+  [
+   "real:3",
+   "boom",
+   0.7
+  ],
+  [
+   "imp:1",
+   "sting",
+   0.6
+  ],
+  [
+   "found:9",
+   "ding",
+   0.4
+  ],
+  [
+   "sign:3",
+   "stamp",
+   0.9
+  ],
+  [
+   "store:6",
+   "pop",
+   0.5
+  ],
+  [
+   "store:12",
+   "pop",
+   0.5
+  ],
+  [
+   "liar:11",
+   "knock",
+   0.7
+  ],
+  [
+   "maps:12",
+   "click",
+   0.7
+  ],
+  [
+   "gone:2",
+   "powerdown",
+   0.5
+  ],
+  [
+   "cta:4",
+   "pop",
+   0.5
+  ]
+ ]
+}

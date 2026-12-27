@@ -1,0 +1,37 @@
+{
+ "id": "YD-012-2",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "You picked 1: you get on the bus (Ending 1) #shorts",
+  "description": "You picked 1. Ten minutes later, the road turns. The bus doesn't.\n\nEnding 1 of 2. The choice comes first: start with \"1 or 2?\"\n\nOriginal fiction.\n\nAnimation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "thriller",
+   "time travel",
+   "animated story",
+   "pov",
+   "what would you do"
+  ]
+ },
+ "tiktok": {
+  "caption": "You picked 1. The road turns onto the bridge. The bus doesn't. Ending 1 of 2. #whatwouldyoudo #pov #storytime #thriller #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale.",
+ "serie": "YD-012",
+ "partie": "fin 1",
+ "apres_publication": "Mettre le lien des deux autres vidéos en commentaire et réunir les trois dans une playlist."
+}
