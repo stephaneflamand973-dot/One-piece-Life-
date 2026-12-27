@@ -1,0 +1,272 @@
+{
+ "id": "YD-008-1",
+ "title": "Your smart speaker answers someone else",
+ "pillar": "Thriller",
+ "header": [
+  [
+   "YOU LIVE ",
+   "ALONE*g"
+  ],
+  [
+   "YOUR SPEAKER ",
+   "DISAGREES*r"
+  ]
+ ],
+ "mood": "mystery",
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "juno": {
+   "id": "af_kore",
+   "speed": 0.95,
+   "fx": "phone"
+  },
+  "echo": {
+   "id": "am_puck",
+   "speed": 0.95,
+   "fx": "phone"
+  },
+  "cop": {
+   "id": "am_fenrir",
+   "speed": 1.05,
+   "fx": "phone"
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "okay",
+   "say": "Okay. I won't tell him.",
+   "voice": "juno",
+   "gap": 0.35
+  },
+  {
+   "id": "three",
+   "say": "It's three in the morning. That was your smart speaker. And you live alone.",
+   "gap": 0.3
+  },
+  {
+   "id": "ask",
+   "say": "Juno? Who are you talking to?",
+   "gap": 0.45
+  },
+  {
+   "id": "nobody",
+   "say": "Nobody. Go back to sleep.",
+   "voice": "juno",
+   "gap": 0.4
+  },
+  {
+   "id": "never",
+   "say": "She has never said that before. And she whispered it.",
+   "gap": 0.25
+  },
+  {
+   "id": "app",
+   "say": "So you open the app. It saves every question anyone asks her.",
+   "gap": 0.25
+  },
+  {
+   "id": "mon",
+   "say": "Monday, three A M. Juno, is he asleep?",
+   "gap": 0.3
+  },
+  {
+   "id": "tue",
+   "say": "Tuesday. Juno, which stair creaks?",
+   "gap": 0.3
+  },
+  {
+   "id": "tonight",
+   "say": "Tonight. Juno, how long do the police take to get here?",
+   "gap": 0.35
+  },
+  {
+   "id": "answer",
+   "say": "Eleven minutes.",
+   "voice": "juno",
+   "gap": 0.5
+  },
+  {
+   "id": "voice",
+   "say": "You press play. It's a man. It's not you.",
+   "gap": 0.35
+  },
+  {
+   "id": "map",
+   "say": "You check the map. Speaker in the kitchen. Speaker in the bedroom. Speaker in the attic."
+  },
+  {
+   "id": "bought",
+   "say": "You never bought one for the attic.",
+   "gap": 0.6
+  },
+  {
+   "id": "creak",
+   "say": "Then the ceiling creaks. Right above your bed.",
+   "gap": 0.6
+  },
+  {
+   "id": "whisper",
+   "say": "He can hear me. I can only help you once. Choose.",
+   "voice": "juno",
+   "gap": 0.4
+  },
+  {
+   "id": "one",
+   "say": "One. I lock every door, and you hide.",
+   "voice": "juno",
+   "gap": 0.25
+  },
+  {
+   "id": "two",
+   "say": "Two. I unlock every door, and you run.",
+   "voice": "juno",
+   "gap": 0.35
+  },
+  {
+   "id": "ladder",
+   "say": "The attic ladder comes down. One step. Two steps.",
+   "gap": 0.35
+  },
+  {
+   "id": "tensec",
+   "say": "The police need eleven minutes. You have about ten seconds.",
+   "gap": 0.4
+  },
+  {
+   "id": "cta",
+   "say": "One, or two? Comment it now. Follow, because I'm posting both endings.",
+   "variants": {
+    "youtube": {
+     "say": "One, or two? Comment it now. Subscribe, because I'm posting both endings."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "okay:end",
+   "three"
+  ],
+  [
+   "bought:end",
+   "creak"
+  ],
+  [
+   "creak:end",
+   "whisper"
+  ]
+ ],
+ "sfx": [
+  [
+   "okay",
+   "blip",
+   0.6
+  ],
+  [
+   "three:9",
+   "boom",
+   0.5
+  ],
+  [
+   "nobody:end",
+   "heart",
+   0.6
+  ],
+  [
+   "app:3",
+   "click",
+   0.7
+  ],
+  [
+   "mon",
+   "pop",
+   0.7
+  ],
+  [
+   "tue",
+   "pop",
+   0.7
+  ],
+  [
+   "tonight",
+   "pop",
+   0.8
+  ],
+  [
+   "voice:2",
+   "click",
+   0.8
+  ],
+  [
+   "voice:6",
+   "sting",
+   0.6
+  ],
+  [
+   "map:4",
+   "ping",
+   0.5
+  ],
+  [
+   "map:8",
+   "ping",
+   0.5
+  ],
+  [
+   "map:12",
+   "ping",
+   0.9
+  ],
+  [
+   "bought:5",
+   "boom",
+   0.7
+  ],
+  [
+   "creak:3",
+   "step",
+   1
+  ],
+  [
+   "whisper",
+   "rumble",
+   0.5
+  ],
+  [
+   "one",
+   "ding",
+   0.6
+  ],
+  [
+   "two",
+   "ding",
+   0.6
+  ],
+  [
+   "ladder:3",
+   "hit",
+   0.8
+  ],
+  [
+   "ladder:6",
+   "step",
+   0.8
+  ],
+  [
+   "cta",
+   "heart",
+   0.9
+  ],
+  [
+   "cta:3",
+   "tick",
+   0.7
+  ]
+ ],
+ "partie": "PICK 1 OR 2",
+ "commun": "YD-008-commun.js"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "YD-008-1",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "Your smart speaker is talking to someone else. 1 or 2? #shorts",
+  "description": "3:00 AM. You live alone. Your smart speaker whispers: \"Okay. I won't tell him.\"\n\nHide or run? Comment 1 or 2. Both endings are on the channel.\n\nOriginal fiction.\n\nAnimation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "scary story",
+   "thriller",
+   "animated story",
+   "pov",
+   "what would you do"
+  ]
+ },
+ "tiktok": {
+  "caption": "3:00 AM. You live alone, and your smart speaker just said \"I won't tell him.\" Hide or run? Comment 1 or 2. #scarystory #whatwouldyoudo #pov #storytime #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale.",
+ "serie": "YD-008",
+ "partie": "dilemme",
+ "apres_publication": "Mettre le lien des deux autres vidéos en commentaire et réunir les trois dans une playlist."
+}

@@ -1,0 +1,38 @@
+{
+ "id": "YD-011",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "He didn't sleep for 264 hours (true story) #shorts",
+  "description": "December 28, 1963. A 17-year-old in San Diego decides to stay awake for eleven days, for a science fair.\n\nTrue story of Randy Gardner. Please don't try this: the record book closed the category for safety.\n\nSources: Wikipedia, NPR Hidden Brain, Guinness World Records. Images are illustrations, not real footage.\n\nAnimation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "true story",
+   "randy gardner",
+   "sleep deprivation",
+   "history",
+   "animated story"
+  ]
+ },
+ "tiktok": {
+  "caption": "December 1963: a 17-year-old stays awake for 264 hours to win a science fair. Then, decades later… True story. Don't try this. #truestory #history #sleep #storytime #animation"
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment",
+  "https://www.npr.org/transcripts/562305141",
+  "https://www.guinnessworldrecords.com/news/2023/1/whats-the-limit-to-how-long-a-human-can-stay-awake-733188"
+ ],
+ "reserve": "Faits recoupés entre Wikipédia et NPR. Le jour exact des premières hallucinations varie selon les récits. Les insomnies des années 2000 : c'est lui qui y voit une revanche, rien ne le prouve. Dialogues et images reconstitués. Son record a été dépassé depuis : ne pas écrire « record du monde actuel ». Date idéale : un 28 décembre."
+}

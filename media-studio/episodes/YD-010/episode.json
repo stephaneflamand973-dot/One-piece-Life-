@@ -1,0 +1,280 @@
+{
+ "id": "YD-010",
+ "title": "In this town, you're born with a word limit",
+ "pillar": "Émotion",
+ "header": [
+  [
+   "IN THIS TOWN YOU'RE BORN"
+  ],
+  [
+   "WITH A ",
+   "WORD LIMIT*y"
+  ]
+ ],
+ "mood": "emotion",
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "ivy": {
+   "id": "af_heart",
+   "speed": 1.05
+  },
+  "you": {
+   "id": "am_puck",
+   "speed": 0.82
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "rule",
+   "say": "In this town, everyone is born with a number over their head. It's how many words you have left.",
+   "gap": 0.25
+  },
+  {
+   "id": "zero",
+   "say": "When it hits zero, you never speak again.",
+   "gap": 0.4
+  },
+  {
+   "id": "nine",
+   "say": "You're nineteen. You have twenty-four. You wasted the rest as a kid. Dinosaurs, mostly.",
+   "gap": 0.25
+  },
+  {
+   "id": "nod",
+   "say": "So you nod. You point. You save them for something important."
+  },
+  {
+   "id": "ivy",
+   "say": "And then there's Ivy, at the bakery.",
+   "gap": 0.15
+  },
+  {
+   "id": "morning",
+   "say": "Morning! I love that hat! Say hi to your mom!",
+   "voice": "ivy",
+   "gap": 0.2
+  },
+  {
+   "id": "talks",
+   "say": "Ivy talks to everybody. She talks to dogs. She talks to the bread."
+  },
+  {
+   "id": "had",
+   "say": "She was born with a million words. This morning, she has two hundred.",
+   "gap": 0.3
+  },
+  {
+   "id": "stop",
+   "say": "You want to tell her to stop. But that would cost you five.",
+   "gap": 0.3
+  },
+  {
+   "id": "walk",
+   "say": "That night, you walk her home. Her number says nine.",
+   "gap": 0.4
+  },
+  {
+   "id": "ivy9",
+   "say": "I have to tell you something. I think I",
+   "voice": "ivy",
+   "gap": 0.7
+  },
+  {
+   "id": "gone",
+   "say": "Zero. Her mouth moves. Nothing comes out.",
+   "gap": 0.6
+  },
+  {
+   "id": "look",
+   "say": "You look up. Funny. You had twenty-four words this morning. Now it says thirty-three.",
+   "gap": 0.35
+  },
+  {
+   "id": "spend",
+   "say": "You were saving them for something important. So you spend them all.",
+   "gap": 0.4
+  },
+  {
+   "id": "speech",
+   "say": "Ivy. I kept every note you gave me with the bread. I know how you take your tea. I was scared to waste a word. You never wasted one. I love you. Stay.",
+   "voice": "you",
+   "gap": 0.9
+  },
+  {
+   "id": "quiet",
+   "say": "Zero. It's very quiet.",
+   "gap": 0.6
+  },
+  {
+   "id": "moves",
+   "say": "And then, her number moves. One. Ten. Thirty-three.",
+   "gap": 0.4
+  },
+  {
+   "id": "told",
+   "say": "Nobody ever told you this part. Words don't disappear. They go to the person you say them to.",
+   "gap": 0.3
+  },
+  {
+   "id": "bakery",
+   "say": "That's why nobody at that bakery ever ran out.",
+   "gap": 0.45
+  },
+  {
+   "id": "idiot",
+   "say": "You idiot. I love you too.",
+   "voice": "ivy",
+   "gap": 0.4
+  },
+  {
+   "id": "years",
+   "say": "That was forty years ago. You two are still passing the same thirty-three words back and forth.",
+   "gap": 0.45
+  },
+  {
+   "id": "cta",
+   "say": "You have ten words left. Who gets them? Follow, and write them below.",
+   "variants": {
+    "youtube": {
+     "say": "You have ten words left. Who gets them? Subscribe, and write them below."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "ivy9:end",
+   "gone"
+  ],
+  [
+   "speech:end",
+   "quiet"
+  ]
+ ],
+ "sfx": [
+  [
+   "rule:9",
+   "ding",
+   0.5
+  ],
+  [
+   "zero:3",
+   "powerdown",
+   0.5
+  ],
+  [
+   "nine:3",
+   "pop",
+   0.6
+  ],
+  [
+   "nine:9",
+   "rumble",
+   0.3
+  ],
+  [
+   "nod:2",
+   "pop",
+   0.4
+  ],
+  [
+   "nod:4",
+   "pop",
+   0.4
+  ],
+  [
+   "ivy:3",
+   "chime",
+   0.5
+  ],
+  [
+   "talks:6",
+   "pop",
+   0.5
+  ],
+  [
+   "talks:10",
+   "pop",
+   0.5
+  ],
+  [
+   "had:10",
+   "hit",
+   0.5
+  ],
+  [
+   "walk:9",
+   "ding",
+   0.4
+  ],
+  [
+   "ivy9:end",
+   "powerdown",
+   0.7
+  ],
+  [
+   "look:9",
+   "blip",
+   0.3
+  ],
+  [
+   "look:12",
+   "ding",
+   0.6
+  ],
+  [
+   "speech",
+   "tick",
+   0.4
+  ],
+  [
+   "quiet",
+   "hit",
+   0.4
+  ],
+  [
+   "moves:5",
+   "ping",
+   0.6
+  ],
+  [
+   "moves:6",
+   "ping",
+   0.7
+  ],
+  [
+   "moves:7",
+   "shine",
+   0.8
+  ],
+  [
+   "told:9",
+   "shine",
+   0.5
+  ],
+  [
+   "bakery:3",
+   "chime",
+   0.5
+  ],
+  [
+   "idiot",
+   "ding",
+   0.3
+  ],
+  [
+   "years:3",
+   "whoosh",
+   0.4
+  ],
+  [
+   "cta:3",
+   "pop",
+   0.5
+  ]
+ ]
+}

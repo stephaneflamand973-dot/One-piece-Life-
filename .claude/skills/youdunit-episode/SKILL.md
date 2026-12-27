@@ -27,6 +27,12 @@ Demandé par Stéphane le 27/12/2026 : des histoires plus développées. Modèle
 - `episode.json` : `partie` (« PART 1 OF 2 »), `commun` (décors et personnages partagés), `mood` en liste `[[repère, ambiance], …]` pour changer de musique, `pitch` dans une voix pour un enfant.
 - Fabriquer toutes les parties ensemble ; les publier à un jour d'écart.
 
+## 3 ter. Formats qui marchent (chiffres dans `docs/STRATEGIE.md`)
+- **Dilemme.** `YD-008-1` pose un choix en 60 s et finit sur « Comment 1 or 2 ». `YD-008-2` et `-3` sont deux fins complètes, compréhensibles seules, qui renvoient l'une à l'autre. Jamais de promesse de fin sans l'avoir fabriquée.
+- **Règle étrange.** « In this town… » : une seule règle, un compteur visible, une histoire d'amour ou de famille qui en découle (`YD-010`).
+- **Et si ton corps…** Compteur d'heures ou de jours, faits vérifiés sur deux sources (`YD-011`).
+- Reprendre la mécanique, jamais l'intrigue, le nom ou les images d'un autre compte. Un `~` dans `show` retire le mot de la liste : les repères `ligne:n` se comptent sur les mots affichés.
+
 ## 4. Dessin (`scenes.js`)
 Une scène par ligne environ. Réutiliser `engine/kit.js` (person, phone, door, monitor, city…), mais créer des décors et personnages propres à l'épisode. Zones : accroche y<200, compteur y 270 à 350, sujet y 400 à 1300, sous-titres y≈1385, rien d'important sous 1600.
 

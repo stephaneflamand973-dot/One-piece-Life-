@@ -1,0 +1,37 @@
+{
+ "id": "YD-008-3",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "You picked 2: you run to your car (Ending 2) #shorts",
+  "description": "You picked 2. Every lock in the house opens at once.\n\nEnding 2 of 2. The choice comes first: start with \"1 or 2?\"\n\nOriginal fiction.\n\nAnimation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "scary story",
+   "thriller",
+   "animated story",
+   "pov",
+   "what would you do"
+  ]
+ },
+ "tiktok": {
+  "caption": "You picked 2. She unlocked every door, like you asked. Every door. Ending 2 of 2. #scarystory #whatwouldyoudo #pov #storytime #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale.",
+ "serie": "YD-008",
+ "partie": "fin 2",
+ "apres_publication": "Mettre le lien des deux autres vidéos en commentaire et réunir les trois dans une playlist."
+}

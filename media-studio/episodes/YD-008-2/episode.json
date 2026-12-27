@@ -1,0 +1,299 @@
+{
+ "id": "YD-008-2",
+ "title": "Your smart speaker, ending 1: hide",
+ "pillar": "Thriller",
+ "header": [
+  [
+   "YOU PICKED ",
+   "1*y"
+  ],
+  [
+   "YOU ",
+   "HIDE*g"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "tension"
+  ],
+  [
+   "click2",
+   "mystery"
+  ],
+  [
+   "remember",
+   "emotion"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "juno": {
+   "id": "af_kore",
+   "speed": 0.95,
+   "fx": "phone"
+  },
+  "echo": {
+   "id": "am_puck",
+   "speed": 0.95,
+   "fx": "phone"
+  },
+  "cop": {
+   "id": "am_fenrir",
+   "speed": 1.05,
+   "fx": "phone"
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "pick",
+   "say": "You picked one. Every lock in the house clicks at once.",
+   "gap": 0.3
+  },
+  {
+   "id": "under",
+   "say": "You slide under the bed. You hold your breath.",
+   "gap": 0.3
+  },
+  {
+   "id": "stairs",
+   "say": "Footsteps. Slow. He knows which stair creaks. He skips it.",
+   "gap": 0.5
+  },
+  {
+   "id": "handle",
+   "say": "The handle turns. Locked.",
+   "gap": 0.7
+  },
+  {
+   "id": "key",
+   "say": "Then you hear a key. He has a key.",
+   "gap": 0.5
+  },
+  {
+   "id": "boots",
+   "say": "Two boots. Right next to your face.",
+   "gap": 0.6
+  },
+  {
+   "id": "then",
+   "say": "Then, from the kitchen, you hear a voice. Your voice.",
+   "gap": 0.35
+  },
+  {
+   "id": "echo",
+   "say": "Hello? Is somebody there?",
+   "voice": "echo",
+   "gap": 0.45
+  },
+  {
+   "id": "didnt",
+   "say": "You didn't say that. Juno did.",
+   "gap": 0.35
+  },
+  {
+   "id": "turn",
+   "say": "The boots turn around. They walk to the kitchen. Fast.",
+   "gap": 0.4
+  },
+  {
+   "id": "click2",
+   "say": "Click. She locks the kitchen door behind him.",
+   "gap": 0.45
+  },
+  {
+   "id": "out",
+   "say": "You can come out now. The police are outside.",
+   "voice": "juno",
+   "gap": 0.4
+  },
+  {
+   "id": "already",
+   "say": "Already? You never called them.",
+   "gap": 0.35
+  },
+  {
+   "id": "idid",
+   "say": "I did. One minute before I woke you up.",
+   "voice": "juno",
+   "gap": 0.5
+  },
+  {
+   "id": "remember",
+   "say": "And you remember the first thing she said tonight.",
+   "gap": 0.2
+  },
+  {
+   "id": "wont",
+   "say": "Okay. I won't tell him.",
+   "voice": "juno",
+   "gap": 0.5
+  },
+  {
+   "id": "secret",
+   "say": "She wasn't hiding something from you. She was talking to the police.",
+   "gap": 0.4
+  },
+  {
+   "id": "attic",
+   "say": "In your attic, they find a mattress, a phone charger, and three weeks of your leftovers.",
+   "gap": 0.35
+  },
+  {
+   "id": "please",
+   "say": "You never unplug her again. And now you always say please.",
+   "gap": 0.35
+  },
+  {
+   "id": "cta",
+   "say": "That was one. Follow, and go see what happens if you pick two.",
+   "variants": {
+    "youtube": {
+     "say": "That was one. Subscribe, and go see what happens if you pick two."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "key:end",
+   "boots"
+  ],
+  [
+   "boots:end",
+   "then"
+  ],
+  [
+   "idid:end",
+   "remember"
+  ]
+ ],
+ "sfx": [
+  [
+   "pick:9",
+   "click",
+   1
+  ],
+  [
+   "pick",
+   "hit",
+   0.5
+  ],
+  [
+   "under:1",
+   "whoosh",
+   0.6
+  ],
+  [
+   "stairs",
+   "step",
+   1
+  ],
+  [
+   "handle:1",
+   "type",
+   0.4
+  ],
+  [
+   "handle:3",
+   "hit",
+   0.8
+  ],
+  [
+   "key:4",
+   "click",
+   0.9
+  ],
+  [
+   "boots",
+   "hit",
+   1
+  ],
+  [
+   "boots:end",
+   "heart",
+   0.9
+  ],
+  [
+   "then:2",
+   "blip",
+   0.5
+  ],
+  [
+   "didnt:5",
+   "ding",
+   0.5
+  ],
+  [
+   "turn:1",
+   "runstep",
+   0.8
+  ],
+  [
+   "click2",
+   "click",
+   1.1
+  ],
+  [
+   "click2:1",
+   "hit",
+   0.8
+  ],
+  [
+   "out",
+   "chime",
+   0.5
+  ],
+  [
+   "idid:2",
+   "boom",
+   0.5
+  ],
+  [
+   "wont",
+   "blip",
+   0.6
+  ],
+  [
+   "secret:7",
+   "shine",
+   0.5
+  ],
+  [
+   "attic:6",
+   "pop",
+   0.7
+  ],
+  [
+   "attic:9",
+   "pop",
+   0.7
+  ],
+  [
+   "attic:14",
+   "pop",
+   0.7
+  ],
+  [
+   "please:4",
+   "powerdown",
+   0.2
+  ],
+  [
+   "please:10",
+   "ding",
+   0.6
+  ],
+  [
+   "cta:3",
+   "shine",
+   0.4
+  ]
+ ],
+ "partie": "ENDING 1",
+ "commun": "YD-008-commun.js"
+}

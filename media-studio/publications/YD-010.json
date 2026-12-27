@@ -1,0 +1,34 @@
+{
+ "id": "YD-010",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "In this town, you're born with a word limit #shorts",
+  "description": "You have twenty-four words left. She has nine.\n\nYou have ten words left. Who gets them?\n\nOriginal fiction.\n\nAnimation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "love story",
+   "animated story",
+   "emotional story",
+   "pov",
+   "short film"
+  ]
+ },
+ "tiktok": {
+  "caption": "In this town you're born with a word limit. You have 24 left. She has 9. Who would get your last ten words? #lovestory #storytime #pov #sadstory #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale."
+}

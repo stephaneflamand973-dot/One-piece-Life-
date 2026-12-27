@@ -1,0 +1,319 @@
+{
+ "id": "YD-011",
+ "title": "Awake for 264 hours",
+ "pillar": "Histoire vraie",
+ "header": [
+  [
+   "YOU HAVEN'T SLEPT"
+  ],
+  [
+   "IN ",
+   "264 HOURS*r"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "mystery"
+  ],
+  [
+   "why",
+   "tension"
+  ],
+  [
+   "stopped",
+   "mystery"
+  ],
+  [
+   "did",
+   "emotion"
+  ],
+  [
+   "then",
+   "mystery"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "doc": {
+   "id": "am_fenrir",
+   "speed": 1.0
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "jail",
+   "say": "It's three in the morning, and you walk into a jail. Because it's the only place still open.",
+   "gap": 0.25
+  },
+  {
+   "id": "days",
+   "say": "You haven't slept in days.",
+   "gap": 0.3
+  },
+  {
+   "id": "why",
+   "say": "It's Christmas break, nineteen sixty-three. You're seventeen, and you want to win the science fair.",
+   "show": "It's Christmas break, ~ 1963. You're seventeen, and you want to win the science fair."
+  },
+  {
+   "id": "idea",
+   "say": "So you and two friends pick a simple question. How long can a human stay awake?",
+   "gap": 0.2
+  },
+  {
+   "id": "goal",
+   "say": "The record is two hundred and sixty hours. You say: let's do two sixty-four.",
+   "show": "The record is ~ ~ ~ 260 hours. You say: let's do ~ 264.",
+   "gap": 0.25
+  },
+  {
+   "id": "d2",
+   "say": "Day two. Easy. You just stay away from beds."
+  },
+  {
+   "id": "d3",
+   "say": "Day three. You feel sick every morning. Tangerines help. Nobody knows why."
+  },
+  {
+   "id": "d4",
+   "say": "Day four. Words start falling out of your head."
+  },
+  {
+   "id": "see",
+   "say": "Then you start seeing things that aren't there.",
+   "gap": 0.3
+  },
+  {
+   "id": "turns",
+   "say": "Your friends take turns sleeping. You don't get a turn."
+  },
+  {
+   "id": "dement",
+   "say": "A sleep scientist shows up from Stanford. He keeps you awake with pinball. You beat him.",
+   "gap": 0.25
+  },
+  {
+   "id": "d11",
+   "say": "Day eleven. A doctor asks you to count down from one hundred, by sevens.",
+   "show": "Day eleven. A doctor asks you to count down from ~ 100, by sevens.",
+   "gap": 0.2
+  },
+  {
+   "id": "count",
+   "say": "Ninety-three. Eighty-six. Seventy-nine. Seventy-two. Sixty-five.",
+   "speed": 0.88,
+   "gap": 1.1
+  },
+  {
+   "id": "stopped",
+   "say": "Why did you stop?",
+   "voice": "doc",
+   "gap": 0.5
+  },
+  {
+   "id": "forgot",
+   "say": "You forgot what you were doing.",
+   "gap": 0.4
+  },
+  {
+   "id": "did",
+   "say": "Two hundred and sixty-four hours. You did it. And finally, you sleep.",
+   "show": "~ ~ ~ 264 hours. You did it. And finally, you sleep.",
+   "gap": 0.3
+  },
+  {
+   "id": "fourteen",
+   "say": "Fourteen hours. That's all. And you win first place.",
+   "gap": 0.3
+  },
+  {
+   "id": "forty",
+   "say": "For more than forty years, that's the happy ending.",
+   "gap": 0.35
+  },
+  {
+   "id": "then",
+   "say": "Then one night, you can't fall asleep. The next night, same thing. For years.",
+   "gap": 0.3
+  },
+  {
+   "id": "scream",
+   "say": "At three in the morning, you stand in your backyard, and you scream.",
+   "gap": 0.5
+  },
+  {
+   "id": "payback",
+   "say": "You think it's payback. Nobody can prove it."
+  },
+  {
+   "id": "name",
+   "say": "Your name is Randy Gardner. And the record book doesn't take this record anymore. It's too dangerous.",
+   "gap": 0.3
+  },
+  {
+   "id": "cta",
+   "say": "What time is it where you are? Follow. Then go to sleep.",
+   "variants": {
+    "youtube": {
+     "say": "What time is it where you are? Subscribe. Then go to sleep."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "count:end",
+   "stopped"
+  ],
+  [
+   "forgot:end",
+   "did"
+  ],
+  [
+   "scream:end",
+   "payback"
+  ]
+ ],
+ "sfx": [
+  [
+   "jail:8",
+   "hit",
+   0.7
+  ],
+  [
+   "days:2",
+   "boom",
+   0.5
+  ],
+  [
+   "why",
+   "ding",
+   0.4
+  ],
+  [
+   "idea:5",
+   "pop",
+   0.5
+  ],
+  [
+   "goal:3",
+   "stamp",
+   0.5
+  ],
+  [
+   "goal:9",
+   "stamp",
+   0.8
+  ],
+  [
+   "d2",
+   "pop",
+   0.5
+  ],
+  [
+   "d3",
+   "pop",
+   0.5
+  ],
+  [
+   "d3:7",
+   "ding",
+   0.4
+  ],
+  [
+   "d4",
+   "pop",
+   0.5
+  ],
+  [
+   "d4:4",
+   "type",
+   0.5
+  ],
+  [
+   "see:3",
+   "sting",
+   0.6
+  ],
+  [
+   "turns:4",
+   "whoosh",
+   0.4
+  ],
+  [
+   "dement:11",
+   "ping",
+   0.7
+  ],
+  [
+   "dement:14",
+   "ding",
+   0.7
+  ],
+  [
+   "d11",
+   "hit",
+   0.7
+  ],
+  [
+   "count",
+   "tick",
+   0.6
+  ],
+  [
+   "count:end",
+   "heart",
+   0.7
+  ],
+  [
+   "forgot:1",
+   "powerdown",
+   0.5
+  ],
+  [
+   "did:1",
+   "shine",
+   0.7
+  ],
+  [
+   "did:7",
+   "chime",
+   0.5
+  ],
+  [
+   "fourteen:6",
+   "ding",
+   0.7
+  ],
+  [
+   "then:4",
+   "heart",
+   0.6
+  ],
+  [
+   "scream:12",
+   "boom",
+   0.9
+  ],
+  [
+   "payback:3",
+   "boom",
+   0.3
+  ],
+  [
+   "name:9",
+   "stamp",
+   0.7
+  ],
+  [
+   "cta:3",
+   "tick",
+   0.4
+  ]
+ ]
+}

@@ -35,6 +35,23 @@ Stéphane a validé les pilotes le 27/12/2026 et veut des histoires plus longues
 - Mesures : vues de la partie 2 divisées par celles de la partie 1 (l'exemple : 44 %, à des âges différents), abonnés gagnés par la partie 1, part regardée.
 - Si la partie 2 fait moins de 30 % des vues de la partie 1 sur trois histoires, réunir l'histoire dans une seule vidéo de 2 à 3 minutes. Seuil choisi par le studio, à revoir avec les vrais chiffres.
 
+## Formats qui marchent (relevé du 27/12/2026)
+Vues médianes des ~10 dernières vidéos de chaque compte, relevées par Firecrawl. Comptes choisis parce qu'ils marchent : ils montrent ce qui est possible, pas ce qui est probable.
+
+| Compte | Format | Médiane | Record |
+|---|---|---|---|
+| @signalost0 | Dilemme « Comment 1 or 2 », 62 à 133 s | 2,48 M | 14,1 M |
+| @whatwouldyoudoooooooo | Vote A ou B qui décide de la suite | 237 000 | 4,8 M |
+| @stickfallstories | Série à épisodes | 93 000 | 5,77 M |
+| @inthistown.parts | « In this town, [règle étrange] » | 91 000 | 7,26 M |
+| @KiriAndNova (YouTube) | « What happens if your body… », ~35 s | non calculée | 12 M |
+
+- La série @stickfallstories perd ses spectateurs : 5,77 M, 1,56 M, 273 000, 271 000, 122 000… Un dilemme avec deux fins indépendantes limite ce risque.
+- Étude Faceless.so (65 109 publications, 28/09 au 20/12/2026, CC BY 4.0, https://faceless.so/research/faceless-shorts-benchmark) : médiane TikTok de 155 vues pour les histoires racontées par IA, 208 pour 30 à 44 s, 169 pour 60 à 89 s, 132 au-delà de 90 s. Surtout des comptes neufs, données d'observation : la plupart des vidéos restent sous 500 vues.
+
+Nos versions, avec des histoires originales : dilemme et deux fins (YD-008), règle étrange (YD-010), « tu ne dors plus » en histoire vraie (YD-011). On garde la mécanique d'un format, jamais l'intrigue, le nom ou les images d'un autre compte.
+Mesures propres au dilemme : commentaires « 1 » ou « 2 » pour 1 000 vues, vues des deux fins divisées par celles du choix.
+
 ## Cadence
 2 épisodes par semaine au départ. 1 à 2 par jour serait possible techniquement, mais ferait des vidéos interchangeables, ce que YouTube exclut de la monétisation pour toute la chaîne. Les vidéos longues 16:9 attendent qu'un pilier soit gagnant : le moteur ne dessine aujourd'hui qu'en vertical.
 

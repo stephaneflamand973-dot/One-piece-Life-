@@ -1,0 +1,302 @@
+{
+ "id": "YD-008-3",
+ "title": "Your smart speaker, ending 2: run",
+ "pillar": "Thriller",
+ "header": [
+  [
+   "YOU PICKED ",
+   "2*y"
+  ],
+  [
+   "YOU ",
+   "RUN*r"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "tension"
+  ],
+  [
+   "lights",
+   "mystery"
+  ],
+  [
+   "horn",
+   "tension"
+  ],
+  [
+   "found",
+   "mystery"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "juno": {
+   "id": "af_kore",
+   "speed": 0.95,
+   "fx": "phone"
+  },
+  "echo": {
+   "id": "am_puck",
+   "speed": 0.95,
+   "fx": "phone"
+  },
+  "cop": {
+   "id": "am_fenrir",
+   "speed": 1.05,
+   "fx": "phone"
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "pick",
+   "say": "You picked two. Every lock in the house opens at once.",
+   "gap": 0.25
+  },
+  {
+   "id": "jump",
+   "say": "You run. You jump over the stair that creaks.",
+   "gap": 0.35
+  },
+  {
+   "id": "creak",
+   "say": "Behind you, the stair creaks.",
+   "gap": 0.5
+  },
+  {
+   "id": "door",
+   "say": "Front door. Open. Cold air. Street."
+  },
+  {
+   "id": "car",
+   "say": "You jump in your car. You lock it. You're safe.",
+   "gap": 0.4
+  },
+  {
+   "id": "lights",
+   "say": "You look back at the house. The lights turn on. Bedroom. Stairs. Kitchen.",
+   "gap": 0.4
+  },
+  {
+   "id": "dark",
+   "say": "Then they all go out.",
+   "gap": 0.6
+  },
+  {
+   "id": "cop",
+   "say": "Stay in the car. We're two minutes away.",
+   "voice": "cop",
+   "gap": 0.3
+  },
+  {
+   "id": "fine",
+   "say": "Two minutes. You can do two minutes.",
+   "gap": 0.4
+  },
+  {
+   "id": "buzz",
+   "say": "Your phone buzzes. It's Juno.",
+   "gap": 0.25
+  },
+  {
+   "id": "isnt",
+   "say": "He isn't in the house anymore.",
+   "voice": "juno",
+   "gap": 0.5
+  },
+  {
+   "id": "watch",
+   "say": "But you were watching the door. Nobody came out.",
+   "gap": 0.35
+  },
+  {
+   "id": "every",
+   "say": "You asked me to unlock every door.",
+   "voice": "juno",
+   "gap": 0.5
+  },
+  {
+   "id": "march",
+   "say": "Every door. And your car is connected to Juno. You set that up yourself.",
+   "gap": 0.5
+  },
+  {
+   "id": "mirror",
+   "say": "Very slowly, you look in the mirror.",
+   "gap": 0.9
+  },
+  {
+   "id": "dont",
+   "say": "Don't turn around. When I honk, run.",
+   "voice": "juno",
+   "gap": 0.5
+  },
+  {
+   "id": "horn",
+   "say": "The horn screams. You throw the door open, and you run straight into blue lights.",
+   "gap": 0.45
+  },
+  {
+   "id": "found",
+   "say": "They search the car. It's empty. But the back seat is still warm.",
+   "gap": 0.45
+  },
+  {
+   "id": "last",
+   "say": "They never found him. And last night, at three in the morning, Juno said:",
+   "gap": 0.35
+  },
+  {
+   "id": "wont",
+   "say": "Okay. I won't tell him.",
+   "voice": "juno",
+   "gap": 0.6
+  },
+  {
+   "id": "cta",
+   "say": "That was two. Follow, and go see what happens if you pick one.",
+   "variants": {
+    "youtube": {
+     "say": "That was two. Subscribe, and go see what happens if you pick one."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "creak:end",
+   "door"
+  ],
+  [
+   "dark:end",
+   "cop"
+  ],
+  [
+   "mirror:end",
+   "dont"
+  ],
+  [
+   "wont:end",
+   "cta"
+  ]
+ ],
+ "sfx": [
+  [
+   "pick:9",
+   "click",
+   1
+  ],
+  [
+   "jump:1",
+   "runstep",
+   1
+  ],
+  [
+   "creak:4",
+   "step",
+   1
+  ],
+  [
+   "door",
+   "hit",
+   0.7
+  ],
+  [
+   "door:2",
+   "whoosh",
+   0.8
+  ],
+  [
+   "car:7",
+   "click",
+   0.9
+  ],
+  [
+   "lights:9",
+   "click",
+   0.7
+  ],
+  [
+   "lights:10",
+   "click",
+   0.7
+  ],
+  [
+   "lights:11",
+   "click",
+   0.7
+  ],
+  [
+   "dark:4",
+   "powerdown",
+   0.9
+  ],
+  [
+   "buzz:2",
+   "buzz",
+   0.8
+  ],
+  [
+   "isnt",
+   "heart",
+   0.7
+  ],
+  [
+   "every:5",
+   "boom",
+   0.7
+  ],
+  [
+   "march:4",
+   "ping",
+   0.6
+  ],
+  [
+   "mirror:6",
+   "sting",
+   0.9
+  ],
+  [
+   "dont:6",
+   "heart",
+   1
+  ],
+  [
+   "horn:1",
+   "alarm",
+   0.8
+  ],
+  [
+   "horn:7",
+   "runstep",
+   0.8
+  ],
+  [
+   "found:8",
+   "boom",
+   0.5
+  ],
+  [
+   "last:4",
+   "rumble",
+   0.4
+  ],
+  [
+   "wont",
+   "blip",
+   0.6
+  ],
+  [
+   "cta:3",
+   "hit",
+   0.4
+  ]
+ ],
+ "partie": "ENDING 2",
+ "commun": "YD-008-commun.js"
+}

@@ -92,6 +92,72 @@
    "stats": null
   },
   {
+   "id": "YD-008-1",
+   "titre": "Your smart speaker answers someone else, 1 ou 2 ?",
+   "pilier": "Thriller",
+   "serie": "YD-008",
+   "partie": "dilemme",
+   "etat": "a_valider",
+   "duree": "1:01",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-008-2",
+   "titre": "Your smart speaker, fin 1 : hide",
+   "pilier": "Thriller",
+   "serie": "YD-008",
+   "partie": "fin 1",
+   "etat": "a_valider",
+   "duree": "1:01",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-008-3",
+   "titre": "Your smart speaker, fin 2 : run",
+   "pilier": "Thriller",
+   "serie": "YD-008",
+   "partie": "fin 2",
+   "etat": "a_valider",
+   "duree": "1:05",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-010",
+   "titre": "In this town, you're born with a word limit",
+   "pilier": "Émotion",
+   "etat": "a_valider",
+   "duree": "1:33",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-011",
+   "titre": "Awake for 264 hours",
+   "pilier": "Histoire vraie",
+   "etat": "a_valider",
+   "duree": "1:33",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
    "id": "YD-006",
    "titre": "The lunch nobody claimed",
    "pilier": "Émotion",
@@ -104,13 +170,6 @@
    "pilier": "Histoire vraie",
    "etat": "idee",
    "note": "À documenter avant écriture : choisir un cas avec deux sources solides."
-  },
-  {
-   "id": "YD-008",
-   "titre": "Your smart speaker answers someone else",
-   "pilier": "Thriller",
-   "etat": "idee",
-   "note": "Elle répond à une question que tu n'as pas posée."
   },
   {
    "id": "YD-009",
@@ -126,7 +185,7 @@
   {
    "nom": "Production d'un épisode",
    "etat": "active",
-   "note": "Mercredi et samedi, 4 h 38 (Martinique), dans le cloud : ton ordinateur peut être éteint. Une histoire en deux parties compte pour deux vidéos. S'arrête quand 6 vidéos attendent d'être publiées. Elle n'a encore produit aucune vidéo seule."
+   "note": "Mercredi et samedi, 4 h 38 (Martinique), dans le cloud : ton ordinateur peut être éteint. S'arrête quand 6 vidéos attendent d'être publiées : avec 10 en réserve, elle ne produira rien tant que les premières ne sont pas en ligne. Elle n'a encore produit aucune vidéo seule."
   },
   {
    "nom": "Bilan des statistiques",
@@ -136,38 +195,56 @@
  ],
  "resume": "Les trois pilotes sont validés. La première histoire en deux parties est prête à être regardée. Rien n'est publié : il manque les deux comptes.",
  "a_faire": [
-  "Regarde « The elevator has one extra button », parties 1 et 2, avec le son, et dis-moi si ce format développé te convient.",
+  "Regarde les cinq nouvelles vidéos et « The elevator » (parties 1 et 2) avec le son, et dis-moi lesquelles tu valides.",
   "Crée le compte TikTok et la chaîne YouTube @youdunitstories. Logo, bannière et bio sont prêts.",
   "Connecte les deux comptes au connecteur Picsart pour que la publication parte d'ici.",
   "Ajoute le dépôt One-piece-Life- à la tâche planifiée : sans lui, elle peut le lire mais son droit d'y enregistrer n'est pas confirmé."
  ],
  "calendrier": [
   {
-   "quoi": "Don't open the door",
+   "quoi": "Your smart speaker, 1 ou 2 ?",
    "quand": "Jour 1, 19 h",
-   "note": "TikTok et YouTube Shorts. Le jour 1 est celui où les comptes sont prêts."
+   "note": "Le format le plus vu en ce moment. Après ton accord. Le jour 1 est celui où les comptes sont prêts."
   },
   {
-   "quoi": "The computer says war",
+   "quoi": "Your smart speaker, fin 1",
    "quand": "Jour 2, 19 h"
   },
   {
-   "quoi": "He never gets off",
+   "quoi": "Your smart speaker, fin 2",
    "quand": "Jour 3, 19 h"
   },
   {
+   "quoi": "Awake for 264 hours",
+   "quand": "Jour 4, 19 h"
+  },
+  {
+   "quoi": "In this town, words run out",
+   "quand": "Jour 5, 19 h"
+  },
+  {
+   "quoi": "Don't open the door",
+   "quand": "Jour 6, 19 h"
+  },
+  {
+   "quoi": "The computer says war",
+   "quand": "Jour 7, 19 h"
+  },
+  {
+   "quoi": "He never gets off",
+   "quand": "Jour 8, 19 h"
+  },
+  {
    "quoi": "The elevator, partie 1",
-   "quand": "Jour 4, 19 h",
-   "note": "Après ton accord sur cette histoire."
+   "quand": "Jour 9, 19 h"
   },
   {
    "quoi": "The elevator, partie 2",
-   "quand": "Jour 5, 19 h",
-   "note": "Le lendemain, pour ne pas perdre ceux qui attendent la suite."
+   "quand": "Jour 10, 19 h"
   },
   {
    "quoi": "Premier bilan",
-   "quand": "Jour 12",
+   "quand": "Jour 17",
    "note": "Chaque vidéo est comparée à 7 jours d'âge."
   }
  ],
