@@ -1,0 +1,37 @@
+{
+ "id": "YD-005-1",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "Your building has 12 floors. Someone pressed 13. (Part 1) #shorts",
+  "description": "2:13 AM. You press 12, like every night. The elevator doesn't stop at 12.\n\nPart 1 of 2.\n\nOriginal fiction. Animation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "scary story",
+   "thriller",
+   "animated story",
+   "pov",
+   "part 1"
+  ]
+ },
+ "tiktok": {
+  "caption": "2:13 AM. Your building has twelve floors. The elevator stops at thirteen, and someone up there is burning toast. Part 1 of 2. #scarystory #storytime #pov #part1 #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale.",
+ "serie": "YD-005",
+ "partie": "1/2",
+ "apres_publication": "Mettre le lien de l'autre partie en commentaire et réunir les deux dans une playlist."
+}

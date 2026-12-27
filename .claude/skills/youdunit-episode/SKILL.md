@@ -13,11 +13,19 @@ Prendre la première `idee` du pilier le moins servi, ou le mieux noté si des s
 Deux sources, dont une de référence. Chaque affirmation du script doit s'y trouver ; ce qui diverge est évité ou noté dans `reserve`. Aucun fait solide : changer de sujet.
 
 ## 3. Script (`episode.json`)
-- 170 à 200 mots, 20 à 24 lignes, 61 à 80 secondes.
+- Histoire complète : 170 à 200 mots, 20 à 24 lignes, 61 à 80 secondes. Histoire en parties : voir la section 3 bis.
 - Ligne 1 : l'événement étrange, sans introduction. Un retournement vers 40 %, un autre vers 75 %. La fin répond à l'accroche ou reboucle dessus.
 - Chaque ligne doit pouvoir se dessiner. Dernière ligne : une vraie question, puis l'appel (variante `youtube` : « Subscribe »).
 - `show` remplace le texte affiché, avec le même nombre de mots ; `~` = mot dit mais masqué. Écrire les nombres en lettres dans `say`.
 - Repères : `ligne`, `ligne:3` (4e mot), `ligne:end`.
+
+## 3 bis. Histoire en deux ou trois parties
+Demandé par Stéphane le 27/12/2026 : des histoires plus développées. Modèle : `episodes/YD-005-1`, `YD-005-2` et `YD-005-commun.js`.
+- Identifiants `YD-0XX-1`, `YD-0XX-2` ; 250 à 330 mots et 90 à 120 secondes par partie. Écrire toute l'histoire, fin comprise, avant de fabriquer la partie 1.
+- Un enjeu affectif, des personnages nommés, une règle étrange simple. La partie 1 répond à une première question avant d'en ouvrir une plus forte : jamais de coupure artificielle.
+- Partie 2 : accroche comprise sans avoir vu la partie 1, puis rappel de 10 secondes au plus. Elle termine vraiment l'histoire.
+- `episode.json` : `partie` (« PART 1 OF 2 »), `commun` (décors et personnages partagés), `mood` en liste `[[repère, ambiance], …]` pour changer de musique, `pitch` dans une voix pour un enfant.
+- Fabriquer toutes les parties ensemble ; les publier à un jour d'écart.
 
 ## 4. Dessin (`scenes.js`)
 Une scène par ligne environ. Réutiliser `engine/kit.js` (person, phone, door, monitor, city…), mais créer des décors et personnages propres à l'épisode. Zones : accroche y<200, compteur y 270 à 350, sujet y 400 à 1300, sous-titres y≈1385, rien d'important sous 1600.

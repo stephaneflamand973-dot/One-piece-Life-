@@ -79,7 +79,9 @@ def main(ep, var):
     for ln in e["lines"]:
         ln = {**ln, **ln.get("variants", {}).get(var, {})}
         v = e["voices"][ln.get("voice", "narrator")]
-        a = trim(tts(ln["say"], v["id"], v.get("speed", 1.1)*ln.get("speed", 1)), 24000)
+        p = v.get("pitch", 1)   # > 1 : voix plus aiguë, même durée
+        a = trim(tts(ln["say"], v["id"], v.get("speed", 1.1)*ln.get("speed", 1)/p), 24000)
+        if p != 1: a = resample_poly(a, 100, round(100*p))
         a = resample_poly(a, 2, 1)
         words = ln["say"].split()
         st, r = align(asr, resample_poly(a, 1, 3).astype(np.float32), 16000, words); hit.append(r)

@@ -1,0 +1,37 @@
+{
+ "id": "YD-005-2",
+ "language": "en",
+ "audience": "Pas conçue pour les enfants",
+ "label_ia": {
+  "tiktok": true,
+  "youtube": true
+ },
+ "musique": "Originale, générée par engine/audio.py",
+ "liens": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "publie_le": {
+  "tiktok": null,
+  "youtube": null
+ },
+ "youtube": {
+  "title": "There's another you, and she went to your brother (Part 2) #shorts",
+  "description": "She has your face, your coat, and she just took the elevator to your floor.\n\nPart 2 of 2, the ending. Who would be on your floor thirteen?\n\nOriginal fiction. Animation and script made with AI assistance. The voices are synthetic.",
+  "tags": [
+   "scary story",
+   "thriller",
+   "animated story",
+   "pov",
+   "part 2"
+  ]
+ },
+ "tiktok": {
+  "caption": "She has your face. She has your coat. And she just took the elevator to your little brother. Part 2 of 2, the ending. Who would be on your floor thirteen? #storytime #part2 #pov #emotional #animation"
+ },
+ "sources": [],
+ "reserve": "Fiction originale.",
+ "serie": "YD-005",
+ "partie": "2/2",
+ "apres_publication": "Mettre le lien de l'autre partie en commentaire et réunir les deux dans une playlist."
+}

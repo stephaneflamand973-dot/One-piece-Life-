@@ -94,7 +94,11 @@ def main(ep, var):
     v, _ = sf.read(B/"voice.wav"); n = len(v); D = n/SR
     for l in tl["lines"]:
         if l["fx"]: a, b = int(l["start"]*SR), int(l["end"]*SR); v[a:b] = vfx(v[a:b], l["fx"])
-    m = music(e["mood"], D)[:n]
+    if isinstance(e["mood"], str): m = music(e["mood"], D)[:n]
+    else:   # [[repère, ambiance], …] : fondu d'environ une seconde entre deux ambiances
+        m = np.zeros(n); q = [int(at(c)*SR) for c, _ in e["mood"]]+[n]; f = 24000; h = np.hanning(2*f+1); h /= h.sum()
+        for (_, mo), a, b in zip(e["mood"], q, q[1:]):
+            w = np.zeros(n); w[a:b] = 1; m += music(mo, D)[:n]*fftconvolve(np.pad(w, f, "edge"), h, "valid")[:n]
     env = np.convolve(np.abs(v), np.ones(4800)/4800, "same"); duck = 1-.5*np.clip(env/.03, 0, 1)
     g = np.ones(n)
     for a, b in e.get("silence", []): g[int(at(a)*SR):int(at(b)*SR)] = .04

@@ -3,8 +3,8 @@
  "identifiant": "youdunitstories",
  "maj": "2026-12-27",
  "langue": "en",
- "validation_pilotes": false,
- "publication_en_pause": true,
+ "validation_pilotes": true,
+ "publication_en_pause": false,
  "comptes": [
   {
    "plateforme": "TikTok",
@@ -24,7 +24,7 @@
    "id": "YD-001",
    "titre": "The computer says war",
    "pilier": "Histoire vraie",
-   "etat": "a_valider",
+   "etat": "valide",
    "duree": "1:05",
    "variantes": [
     "tiktok",
@@ -36,7 +36,7 @@
    "id": "YD-002",
    "titre": "Don't open the door",
    "pilier": "Thriller",
-   "etat": "a_valider",
+   "etat": "valide",
    "duree": "1:01",
    "variantes": [
     "tiktok",
@@ -48,7 +48,7 @@
    "id": "YD-003",
    "titre": "He never gets off",
    "pilier": "Émotion",
-   "etat": "a_valider",
+   "etat": "valide",
    "duree": "1:03",
    "variantes": [
     "tiktok",
@@ -64,11 +64,32 @@
    "note": "Agloe (New York) : une ville inventée par des cartographes pour piéger les copieurs, puis devenue réelle."
   },
   {
-   "id": "YD-005",
-   "titre": "The elevator has one extra button",
+   "id": "YD-005-1",
+   "titre": "The elevator has one extra button, partie 1",
    "pilier": "Thriller",
-   "etat": "idee",
-   "note": "Un bouton apparaît chaque nuit. Quelqu'un a déjà appuyé dessus pour toi."
+   "serie": "YD-005",
+   "partie": "1/2",
+   "etat": "a_valider",
+   "duree": "1:31",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
+  },
+  {
+   "id": "YD-005-2",
+   "titre": "The elevator has one extra button, partie 2",
+   "pilier": "Thriller",
+   "serie": "YD-005",
+   "partie": "2/2",
+   "etat": "a_valider",
+   "duree": "1:46",
+   "variantes": [
+    "tiktok",
+    "youtube"
+   ],
+   "stats": null
   },
   {
    "id": "YD-006",
@@ -104,8 +125,8 @@
  "automatisations": [
   {
    "nom": "Production d'un épisode",
-   "etat": "en_attente",
-   "note": "Mercredi et samedi, 4 h 38 (Martinique), dans le cloud : ton ordinateur peut être éteint. S'arrête d'elle-même tant que les pilotes ne sont pas validés."
+   "etat": "active",
+   "note": "Mercredi et samedi, 4 h 38 (Martinique), dans le cloud : ton ordinateur peut être éteint. Une histoire en deux parties compte pour deux vidéos. S'arrête quand 6 vidéos attendent d'être publiées. Elle n'a encore produit aucune vidéo seule."
   },
   {
    "nom": "Bilan des statistiques",
@@ -113,9 +134,9 @@
    "note": "Le samedi, dès qu'un compte existe."
   }
  ],
- "resume": "Trois pilotes sont prêts à être regardés. Rien n'est publié : il manque ta validation et les deux comptes.",
+ "resume": "Les trois pilotes sont validés. La première histoire en deux parties est prête à être regardée. Rien n'est publié : il manque les deux comptes.",
  "a_faire": [
-  "Regarde les trois vidéos avec le son et réponds « validé », ou dis ce que tu veux changer.",
+  "Regarde « The elevator has one extra button », parties 1 et 2, avec le son, et dis-moi si ce format développé te convient.",
   "Crée le compte TikTok et la chaîne YouTube @youdunitstories. Logo, bannière et bio sont prêts.",
   "Connecte les deux comptes au connecteur Picsart pour que la publication parte d'ici.",
   "Ajoute le dépôt One-piece-Life- à la tâche planifiée : sans lui, elle peut le lire mais son droit d'y enregistrer n'est pas confirmé."
@@ -135,8 +156,18 @@
    "quand": "Jour 3, 19 h"
   },
   {
+   "quoi": "The elevator, partie 1",
+   "quand": "Jour 4, 19 h",
+   "note": "Après ton accord sur cette histoire."
+  },
+  {
+   "quoi": "The elevator, partie 2",
+   "quand": "Jour 5, 19 h",
+   "note": "Le lendemain, pour ne pas perdre ceux qui attendent la suite."
+  },
+  {
    "quoi": "Premier bilan",
-   "quand": "Jour 10",
+   "quand": "Jour 12",
    "note": "Chaque vidéo est comparée à 7 jours d'âge."
   }
  ],

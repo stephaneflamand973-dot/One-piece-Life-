@@ -1,0 +1,431 @@
+{
+ "id": "YD-005-2",
+ "title": "The elevator has one extra button, part 2",
+ "pillar": "Thriller",
+ "partie": "PART 2 OF 2",
+ "commun": "YD-005-commun.js",
+ "header": [
+  [
+   "SHE HAS ",
+   "YOUR FACE*r"
+  ],
+  [
+   "SHE WENT TO ",
+   "YOUR BROTHER*y"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "tension"
+  ],
+  [
+   "dadq",
+   "emotion"
+  ],
+  [
+   "down",
+   "mystery"
+  ],
+  [
+   "listen",
+   "emotion"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "dad": {
+   "id": "am_onyx",
+   "speed": 0.98
+  },
+  "her": {
+   "id": "af_sarah",
+   "speed": 0.92
+  },
+  "sam": {
+   "id": "af_sky",
+   "speed": 1.0,
+   "pitch": 1.2
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "face",
+   "say": "There's another you. And she's going straight to your little brother.",
+   "gap": 0.25
+  },
+  {
+   "id": "recap",
+   "say": "Floor thirteen doesn't exist. But up here, Dad is alive, and Sam is gone. On your floor, it's the other way around.",
+   "gap": 0.25
+  },
+  {
+   "id": "call",
+   "say": "You hit the call button. Nothing. The screen says twelve."
+  },
+  {
+   "id": "stairs",
+   "say": "You try the stairs. Up, a brick wall. Down, a brick wall.",
+   "gap": 0.35
+  },
+  {
+   "id": "dadq",
+   "say": "You're not my girl, are you?",
+   "voice": "dad",
+   "gap": 0.4
+  },
+  {
+   "id": "shake",
+   "say": "You shake your head.",
+   "gap": 0.25
+  },
+  {
+   "id": "hum",
+   "say": "I figured. You were humming. She hasn't hummed in two years.",
+   "voice": "dad",
+   "gap": 0.35
+  },
+  {
+   "id": "tell",
+   "say": "So you tell him. Downstairs, Sam is nine now. He lost a tooth. He cheats at cards."
+  },
+  {
+   "id": "hold",
+   "say": "Dad laughs. Then he has to hold on to the wall.",
+   "gap": 0.4
+  },
+  {
+   "id": "month",
+   "say": "She found that button a month ago. She goes out every night. I never asked where.",
+   "voice": "dad",
+   "gap": 0.3
+  },
+  {
+   "id": "stood",
+   "say": "Every night, she stood outside your door. She never knocked.",
+   "gap": 0.3
+  },
+  {
+   "id": "tonight",
+   "say": "And tonight, she pressed thirteen. For you.",
+   "gap": 0.45
+  },
+  {
+   "id": "panel",
+   "say": "Dad opens the control box. He fixed elevators for twenty years."
+  },
+  {
+   "id": "wire",
+   "say": "I can send you down. But somebody has to stay here and hold this wire.",
+   "voice": "dad",
+   "gap": 0.4
+  },
+  {
+   "id": "choice",
+   "say": "So he can save you. He just can't come with you.",
+   "gap": 0.45
+  },
+  {
+   "id": "hug",
+   "say": "You hug him. You get eleven seconds. You count every one.",
+   "gap": 0.7
+  },
+  {
+   "id": "go",
+   "say": "Go on. Somebody has to burn his toast.",
+   "voice": "dad",
+   "gap": 0.6
+  },
+  {
+   "id": "down",
+   "say": "Thirteen. Twelve.",
+   "speed": 0.85,
+   "gap": 0.4
+  },
+  {
+   "id": "dark",
+   "say": "Your door is open. Sam's room is dark. And she's in there.",
+   "gap": 0.45
+  },
+  {
+   "id": "listen",
+   "say": "She isn't taking him. She's on the floor, listening to him breathe.",
+   "gap": 0.4
+  },
+  {
+   "id": "just",
+   "say": "I just wanted to hear it. One more time.",
+   "voice": "her",
+   "gap": 0.5
+  },
+  {
+   "id": "speech",
+   "say": "You had a whole speech ready. It's gone.",
+   "gap": 0.4
+  },
+  {
+   "id": "two",
+   "say": "Why are there two of you?",
+   "voice": "sam",
+   "gap": 0.8
+  },
+  {
+   "id": "scoot",
+   "say": "Nobody moves. Then Sam slides over, and pats the other side of the bed.",
+   "gap": 0.45
+  },
+  {
+   "id": "morning",
+   "say": "By sunrise, she's gone. So is the button. You check every night.",
+   "gap": 0.45
+  },
+  {
+   "id": "sunday",
+   "say": "Then, on Sunday, at two thirteen.",
+   "gap": 0.9
+  },
+  {
+   "id": "plates",
+   "say": "Now there are four plates on Sundays. Dad burns the toast. Sam cheats at cards.",
+   "gap": 0.3
+  },
+  {
+   "id": "lease",
+   "say": "Your lease says twelve floors. You know better.",
+   "gap": 0.35
+  },
+  {
+   "id": "cta",
+   "say": "Who would be on your floor thirteen? Follow, and tell me.",
+   "variants": {
+    "youtube": {
+     "say": "Who would be on your floor thirteen? Subscribe, and tell me."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "go:end",
+   "down"
+  ],
+  [
+   "just:end",
+   "speech"
+  ],
+  [
+   "two:end",
+   "scoot"
+  ],
+  [
+   "sunday:end",
+   "plates"
+  ]
+ ],
+ "sfx": [
+  [
+   "0",
+   "sting",
+   0.8
+  ],
+  [
+   "face:4",
+   "rumble",
+   0.5
+  ],
+  [
+   "recap",
+   "boom",
+   0.6
+  ],
+  [
+   "recap:7",
+   "shine",
+   0.3
+  ],
+  [
+   "call:1",
+   "click",
+   0.9
+  ],
+  [
+   "call:5",
+   "blip",
+   0.7
+  ],
+  [
+   "stairs",
+   "runstep",
+   0.6
+  ],
+  [
+   "stairs:5",
+   "hit",
+   0.9
+  ],
+  [
+   "stairs:9",
+   "hit",
+   0.9
+  ],
+  [
+   "dadq",
+   "step",
+   0.4
+  ],
+  [
+   "hum:2",
+   "chime",
+   0.4
+  ],
+  [
+   "tell:5",
+   "pop",
+   0.5
+  ],
+  [
+   "tell:13",
+   "pop",
+   0.5
+  ],
+  [
+   "hold:1",
+   "shine",
+   0.3
+  ],
+  [
+   "stood",
+   "step",
+   0.7
+  ],
+  [
+   "tonight:3",
+   "click",
+   0.9
+  ],
+  [
+   "tonight:4",
+   "ding",
+   0.6
+  ],
+  [
+   "panel:1",
+   "hit",
+   0.7
+  ],
+  [
+   "wire:3",
+   "blip",
+   0.4
+  ],
+  [
+   "choice:4",
+   "boom",
+   0.5
+  ],
+  [
+   "hug",
+   "heart",
+   0.8
+  ],
+  [
+   "go:1",
+   "rumble",
+   0.6
+  ],
+  [
+   "down",
+   "blip",
+   0.7
+  ],
+  [
+   "down:1",
+   "ding",
+   0.8
+  ],
+  [
+   "dark:4",
+   "step",
+   0.6
+  ],
+  [
+   "dark:9",
+   "boom",
+   0.8
+  ],
+  [
+   "listen:3",
+   "shine",
+   0.2
+  ],
+  [
+   "speech:6",
+   "powerdown",
+   0.3
+  ],
+  [
+   "two",
+   "pop",
+   0.4
+  ],
+  [
+   "scoot:4",
+   "whoosh",
+   0.4
+  ],
+  [
+   "scoot:6",
+   "chime",
+   0.4
+  ],
+  [
+   "morning",
+   "bird",
+   0.7
+  ],
+  [
+   "morning:5",
+   "powerdown",
+   0.4
+  ],
+  [
+   "sunday:end",
+   "ding",
+   1
+  ],
+  [
+   "plates:3",
+   "pop",
+   0.6
+  ],
+  [
+   "plates:7",
+   "hit",
+   0.4
+  ],
+  [
+   "plates:11",
+   "type",
+   0.4
+  ],
+  [
+   "lease:3",
+   "stamp",
+   0.7
+  ],
+  [
+   "lease:6",
+   "ding",
+   0.6
+  ],
+  [
+   "cta:7",
+   "shine",
+   0.6
+  ]
+ ]
+}

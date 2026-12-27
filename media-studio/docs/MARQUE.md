@@ -8,5 +8,5 @@
 - Couleurs : prune `#3a2470`, ambre `#ffc53d` (mot prononcé), corail `#ff5d5d` (danger), menthe `#3fe0a5` (espoir).
 - Ton : phrases de 3 à 10 mots, présent, « you ». Humour sec. Jamais de morale explicite.
 - Interdits : personnages, titres, univers ou noms d'un autre créateur ; imitation de l'exemple au-delà du genre.
-- Fixe à chaque épisode : accroche en deux lignes en haut, lieu et heure à gauche, compteur à droite, sous-titres au mot, question finale.
+- Fixe à chaque épisode : accroche en deux lignes en haut, lieu et heure à gauche, compteur à droite, sous-titres au mot, question finale (ou suspense si une partie suit), badge « PART 1 OF 2 » pour les histoires en parties.
 - Différent à chaque épisode : décors, personnages, musique, compteur, structure. C'est ce qui sépare une série d'un gabarit.

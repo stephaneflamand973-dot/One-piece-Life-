@@ -30,6 +30,11 @@ Règles de décision :
 4. Rien n'est tranché avant 3 vidéos par pilier. Ensuite, le meilleur pilier prend la moitié des épisodes et le plus faible s'arrête.
 5. Un seul paramètre changé à la fois : sujet, puis accroche, puis durée.
 
+## Histoires en parties
+Stéphane a validé les pilotes le 27/12/2026 et veut des histoires plus longues et développées, en partie 1 et partie 2. Cible : une histoire en parties sur deux productions, l'autre reste une histoire complète d'une minute, pour pouvoir comparer.
+- Mesures : vues de la partie 2 divisées par celles de la partie 1 (l'exemple : 44 %, à des âges différents), abonnés gagnés par la partie 1, part regardée.
+- Si la partie 2 fait moins de 30 % des vues de la partie 1 sur trois histoires, réunir l'histoire dans une seule vidéo de 2 à 3 minutes. Seuil choisi par le studio, à revoir avec les vrais chiffres.
+
 ## Cadence
 2 épisodes par semaine au départ. 1 à 2 par jour serait possible techniquement, mais ferait des vidéos interchangeables, ce que YouTube exclut de la monétisation pour toute la chaîne. Les vidéos longues 16:9 attendent qu'un pilier soit gagnant : le moteur ne dessine aujourd'hui qu'en vertical.
 

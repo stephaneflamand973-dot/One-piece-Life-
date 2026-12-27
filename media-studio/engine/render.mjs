@@ -4,7 +4,7 @@ const require=createRequire(import.meta.url);let pw;try{pw=require('playwright')
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),[ep,vr='tiktok',...opt]=process.argv.slice(2),B=`${R}/build/${ep}-${vr}`,FPS=30,N=4;
 const rd=f=>fs.readFileSync(f,'utf8'),b64=w=>fs.readFileSync(`${R}/engine/fonts/poppins-latin-${w}-normal.woff2`).toString('base64');
 const tl=JSON.parse(rd(B+'/timeline.json')),meta=JSON.parse(rd(`${R}/episodes/${ep}/episode.json`));
-const html=`<style>${[800,900].map(w=>`@font-face{font-family:Poppins;font-weight:${w};src:url(data:font/woff2;base64,${b64(w)})}`).join('')}</style><canvas id=c width=1080 height=1920></canvas><script>${rd(R+'/engine/kit.js')}\n${rd(R+'/engine/runtime.js')}\nconst META=${JSON.stringify(meta)};\n${rd(`${R}/episodes/${ep}/scenes.js`)}</script>`;
+const html=`<style>${[800,900].map(w=>`@font-face{font-family:Poppins;font-weight:${w};src:url(data:font/woff2;base64,${b64(w)})}`).join('')}</style><canvas id=c width=1080 height=1920></canvas><script>${rd(R+'/engine/kit.js')}\n${rd(R+'/engine/runtime.js')}\nconst META=${JSON.stringify(meta)};\n${meta.commun?rd(`${R}/episodes/${meta.commun}`):''}\n${rd(`${R}/episodes/${ep}/scenes.js`)}</script>`;
 const br=await pw.chromium.launch();
 async function page(){const p=await br.newPage();p.on('pageerror',e=>{console.error('ERREUR SCÈNE',e.message);process.exit(1)});await p.setContent(html);
  await p.evaluate(async tl=>{await Promise.all([800,900].map(w=>document.fonts.load(w+' 40px Poppins')));g=document.getElementById('c').getContext('2d',{willReadFrequently:true});boot({...META,...EPISODE},tl)},tl);return p}

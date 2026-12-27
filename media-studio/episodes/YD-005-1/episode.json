@@ -1,0 +1,394 @@
+{
+ "id": "YD-005-1",
+ "title": "The elevator has one extra button, part 1",
+ "pillar": "Thriller",
+ "partie": "PART 1 OF 2",
+ "commun": "YD-005-commun.js",
+ "header": [
+  [
+   "YOUR BUILDING HAS ",
+   "12 FLOORS*g"
+  ],
+  [
+   "SOMEONE PRESSED ",
+   "13*r"
+  ]
+ ],
+ "mood": [
+  [
+   "0",
+   "mystery"
+  ],
+  [
+   "dadv",
+   "emotion"
+  ],
+  [
+   "where",
+   "mystery"
+  ],
+  [
+   "run",
+   "tension"
+  ]
+ ],
+ "voices": {
+  "narrator": {
+   "id": "am_michael",
+   "speed": 1.02
+  },
+  "dad": {
+   "id": "am_onyx",
+   "speed": 0.98
+  },
+  "her": {
+   "id": "af_sarah",
+   "speed": 0.92
+  },
+  "sam": {
+   "id": "af_sky",
+   "speed": 1.0,
+   "pitch": 1.2
+  }
+ },
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "count",
+   "say": "Your building has twelve floors. Tonight, the elevator has thirteen buttons.",
+   "gap": 0.15
+  },
+  {
+   "id": "lit",
+   "say": "And somebody already pressed the last one.",
+   "gap": 0.45
+  },
+  {
+   "id": "shift",
+   "say": "It's two thirteen in the morning. You just finished a double shift."
+  },
+  {
+   "id": "home",
+   "say": "You press twelve. Home. Your little brother Sam is asleep up there."
+  },
+  {
+   "id": "raise",
+   "say": "For two years, it's been just you and him. Since the crash. Since Dad.",
+   "gap": 0.35
+  },
+  {
+   "id": "pass",
+   "say": "Ten. Eleven. Twelve.",
+   "speed": 0.85,
+   "gap": 0.3
+  },
+  {
+   "id": "stuck",
+   "say": "The doors don't open.",
+   "gap": 0.7
+  },
+  {
+   "id": "ding",
+   "say": "Thirteen.",
+   "gap": 0.8
+  },
+  {
+   "id": "same",
+   "say": "It's your hallway. Same carpet. Same broken light."
+  },
+  {
+   "id": "open",
+   "say": "But your front door is open. And somebody is cooking.",
+   "gap": 0.25
+  },
+  {
+   "id": "toast",
+   "say": "Garlic. Burnt toast. Nobody burns toast like that. Nobody, except",
+   "gap": 0.35
+  },
+  {
+   "id": "dadv",
+   "say": "Kiddo? Is that you? You're late.",
+   "voice": "dad",
+   "gap": 0.45
+  },
+  {
+   "id": "legs",
+   "say": "Your legs stop working. It's Dad.",
+   "gap": 0.3
+  },
+  {
+   "id": "alive",
+   "say": "Two years older. More gray hair. Very alive.",
+   "gap": 0.25
+  },
+  {
+   "id": "eat",
+   "say": "Sit down. Eat something. You look like you've seen a ghost.",
+   "voice": "dad",
+   "gap": 0.3
+  },
+  {
+   "id": "laugh",
+   "say": "You laugh. And then you can't stop crying."
+  },
+  {
+   "id": "sit",
+   "say": "So you hang up your coat, and you eat the worst toast of your life. It's perfect.",
+   "gap": 0.4
+  },
+  {
+   "id": "wall",
+   "say": "Then you notice the photos on the wall."
+  },
+  {
+   "id": "photos",
+   "say": "You and Dad at the lake. You and Dad at Christmas. You and Dad. You and Dad.",
+   "gap": 0.35
+  },
+  {
+   "id": "where",
+   "say": "You put down your fork. Dad, where's Sam?",
+   "gap": 0.6
+  },
+  {
+   "id": "quiet",
+   "say": "He stops smiling.",
+   "gap": 0.5
+  },
+  {
+   "id": "lost",
+   "say": "Honey. We lost Sam. In the crash.",
+   "voice": "dad",
+   "gap": 0.6
+  },
+  {
+   "id": "same2",
+   "say": "Same crash. Same red light. But on this floor, it took the other one.",
+   "gap": 0.4
+  },
+  {
+   "id": "hits",
+   "say": "Then it hits you. If you live up here too, where are you right now?",
+   "gap": 0.35
+  },
+  {
+   "id": "run",
+   "say": "You run for the elevator. The doors are closing."
+  },
+  {
+   "id": "inside",
+   "say": "And inside, wearing your coat, is you.",
+   "gap": 0.6
+  },
+  {
+   "id": "press",
+   "say": "She looks you in the eye. She's crying. And she presses twelve.",
+   "gap": 0.35
+  },
+  {
+   "id": "cta",
+   "say": "She's going to Sam. Follow for part two.",
+   "variants": {
+    "youtube": {
+     "say": "She's going to Sam. Subscribe for part two."
+    }
+   }
+  }
+ ],
+ "silence": [
+  [
+   "stuck:end",
+   "ding"
+  ],
+  [
+   "toast:end",
+   "dadv"
+  ],
+  [
+   "quiet:end",
+   "lost"
+  ],
+  [
+   "inside:end",
+   "press"
+  ]
+ ],
+ "sfx": [
+  [
+   "count:8",
+   "pop",
+   0.9
+  ],
+  [
+   "lit:3",
+   "boom",
+   0.7
+  ],
+  [
+   "shift",
+   "rumble",
+   0.6
+  ],
+  [
+   "home:2",
+   "click",
+   0.9
+  ],
+  [
+   "raise:10",
+   "brake",
+   0.35
+  ],
+  [
+   "pass",
+   "blip",
+   0.7
+  ],
+  [
+   "pass:1",
+   "blip",
+   0.7
+  ],
+  [
+   "pass:2",
+   "blip",
+   0.8
+  ],
+  [
+   "stuck:3",
+   "heart",
+   0.9
+  ],
+  [
+   "ding",
+   "ding",
+   1
+  ],
+  [
+   "ding:end",
+   "sting",
+   0.7
+  ],
+  [
+   "same:5",
+   "blip",
+   0.2
+  ],
+  [
+   "open:5",
+   "step",
+   0.6
+  ],
+  [
+   "toast:4",
+   "shine",
+   0.3
+  ],
+  [
+   "legs:4",
+   "boom",
+   0.5
+  ],
+  [
+   "alive:6",
+   "shine",
+   0.5
+  ],
+  [
+   "eat:2",
+   "hit",
+   0.4
+  ],
+  [
+   "laugh:1",
+   "chime",
+   0.5
+  ],
+  [
+   "sit:4",
+   "step",
+   0.5
+  ],
+  [
+   "photos",
+   "pop",
+   0.6
+  ],
+  [
+   "photos:6",
+   "pop",
+   0.6
+  ],
+  [
+   "photos:11",
+   "pop",
+   0.6
+  ],
+  [
+   "photos:14",
+   "pop",
+   0.6
+  ],
+  [
+   "where:4",
+   "hit",
+   0.6
+  ],
+  [
+   "lost:1",
+   "boom",
+   0.6
+  ],
+  [
+   "same2:1",
+   "brake",
+   0.4
+  ],
+  [
+   "same2:4",
+   "ding",
+   0.3
+  ],
+  [
+   "hits:3",
+   "boom",
+   0.9
+  ],
+  [
+   "hits:8",
+   "heart",
+   0.9
+  ],
+  [
+   "run",
+   "runstep",
+   0.9
+  ],
+  [
+   "run:5",
+   "rumble",
+   0.6
+  ],
+  [
+   "inside:5",
+   "sting",
+   0.9
+  ],
+  [
+   "press:8",
+   "click",
+   1
+  ],
+  [
+   "press:9",
+   "ding",
+   0.7
+  ],
+  [
+   "cta:4",
+   "boom",
+   0.7
+  ]
+ ]
+}

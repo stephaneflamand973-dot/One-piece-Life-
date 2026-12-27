@@ -9,7 +9,7 @@ const word=(id,i=0)=>L[id].words[i].t,since=(T,id,i=0)=>T-word(id,i),talking=(T,
 const val=(T,v)=>{let r=v[0][1];for(const[k,x]of v){if(k==='0'||T>=word(...k.split(':').map((q,i)=>i?+q:q)))r=x}return r};
 const PAL={r:C.coral,g:C.mint,y:C.amber};
 function rich(parts,y,size){font(size);const p=parts.map(s=>{const m=s.match(/^(.*)\*([rgy])$/);return m?[m[1],PAL[m[2]]]:[s,'#fff']}),w=p.reduce((a,q)=>a+g.measureText(q[0]).width,0);let k=Math.min(1,940/w);at(540,y,k,0,()=>{let x=-w/2;for(const q of p){txt(q[0],x,0,size,q[1],{align:'left',sw:15});font(size);x+=g.measureText(q[0]).width}})}
-function hud(T){EP.header.forEach((h,i)=>rich(h,150+i*66,56));
+function hud(T){if(EP.partie)pill(EP.partie,540,306,32,C.violet);EP.header.forEach((h,i)=>rich(h,150+i*66,56));
  const[a,b]=val(T,EP.hud);txt(a,56,292,40,'#fff',{align:'left',sw:10,w:800});txt(b,56,334,27,'#d7d3f0',{align:'left',sw:8,w:800});
  if(EP.counter){const c=EP.counter,v=typeof c.fn==='function'?c.fn(T):val(T,c.values),ch=EP._c;let p=1;const ts=c.values?.map(q=>q[0]==='0'?0:word(...q[0].split(':').map((z,i)=>i?+z:z))).filter(z=>z<=T);if(ts?.length){const d=T-ts[ts.length-1];p=1+.55*(1-eo(d/.3))*(ts.length>1)}
   at(1024,292,p,0,()=>txt(String(v),0,0,50,c.color||C.amber,{align:'right',sw:11}));txt(c.label,1024,334,27,'#d7d3f0',{align:'right',sw:8,w:800})}}
