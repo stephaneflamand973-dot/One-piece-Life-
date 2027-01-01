@@ -2,7 +2,7 @@
 // iPhone : un petit relais personnel (dossier relais-rappels) l'envoie à l'heure voulue, et la montre reçoit celles de l'iPhone
 // verrouillé. Le relais ne reçoit qu'une durée : l'exercice et la charge restent ici, sw.js les ajoute à l'affichage.
 (() => {
-  const RELAIS = ""; // adresse du relais, sans / à la fin ; vide : la fonction n'apparaît pas
+  const RELAIS = "https://one-piece-life.stephaneflamand973.workers.dev"; // adresse du relais, sans / à la fin ; vide : la fonction n'apparaît pas
   const CLE = "hoop-performance-rappels", BOITE = "hoop-rappel";
   // actif : choix de l'utilisateur sur ce téléphone ; cle : clé publique du relais ; prevu : fin du repos connue du relais (0 = rien)
   let d = { actif: false, cle: "", prevu: 0 }, voulu = null, enCours = false, minuterie = 0, panne = false, surPanne = () => {};
