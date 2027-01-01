@@ -153,3 +153,14 @@ test("hors ligne : tous les fichiers de la page sont mis en cache", () => {
   for (const f of liste) assert.ok(existsSync("hoop-performance/" + f), f);
   for (const m of page.matchAll(/(?:src|href)="(?!data:|#)([^"]+)"|url\("([^"]+)"\)/g)) assert.ok(liste.includes((m[1] || m[2]).replace("./", "")), m[0]);
 });
+test("notification de repos : annonce la bonne série, à une heure que ntfy accepte", () => {
+  const e = D.etat(); e.active = L.creer(e, "A", {}); assert.equal(L.rappelRepos(e), null, "rien sans repos");
+  const a = e.active, squat = a.exos[1]; a.etape = 2; squat.sets[0].fait = true; a.minuteur = { type: "repos", debut: 1000, fin: 181000 };
+  assert.deepEqual(L.rappelRepos(e), { debut: 1000, fin: 181000, texte: `${squat.nom}, série 2 sur ${squat.sets.length} : ${L.fr(squat.sets[1].charge)} kg × ${squat.sets[1].reps}` });
+  squat.sets.forEach(s => { s.fait = true; }); assert.ok(L.rappelRepos(e).texte.startsWith(a.exos[2].nom + ", série 1"), "exercice suivant");
+  a.exos.slice(2).forEach(x => x.sets.forEach(s => { s.fait = true; })); assert.ok(L.rappelRepos(e).texte.startsWith(a.exos[0].nom), "puis les exercices laissés de côté");
+  a.minuteur.type = "effort"; assert.equal(L.rappelRepos(e), null); a.minuteur.type = "repos"; a.bilan = {}; assert.equal(L.rappelRepos(e), null);
+  const t = 1_800_000_000_000;
+  assert.equal(L.heureRappel(t + 90000, t), t / 1000 + 85); assert.equal(L.heureRappel(t + 11000, t), null);
+  for (let r = 12000; r < 40000; r += 777) for (const d of [0, 1, 499, 999]) { const h = L.heureRappel(t + d + r, t + d); assert.ok(h - Math.floor((t + d + 900) / 1000) >= 10, "délai minimal de ntfy"); assert.ok(h * 1000 <= t + d + Math.max(r, 12001), "jamais après la fin"); }
+});

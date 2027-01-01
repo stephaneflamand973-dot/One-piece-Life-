@@ -1,6 +1,6 @@
 // Écrans et interactions. Les règles sont dans logique.js, la sauvegarde dans stockage.js.
 (() => {
-  const L = globalThis.HoopLogique, S = globalThis.HoopStockage, D = globalThis.HoopDonnees, { fr } = L;
+  const L = globalThis.HoopLogique, S = globalThis.HoopStockage, R = globalThis.HoopRappels, D = globalThis.HoopDonnees, { fr } = L;
   const $ = s => document.querySelector(s);
   const h = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const JOURS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"], ORDRE = [1, 2, 3, 4, 5, 6, 0];
@@ -24,6 +24,7 @@
     if (annulation) { annulation = null; $("#toast").innerHTML = ""; } // « Annuler » ne doit jamais effacer une modification plus récente
     E.maj = Math.max(Date.now(), E.maj + 1);
     if (!S.ecrire(E)) toast("Impossible d'enregistrer : la mémoire du téléphone est pleine ou bloquée.");
+    R.suivre(L.rappelRepos(E));
   }
   const sauver = () => { garder(); rendre(); };
   const groupeDe = e => e.groupe || D.groupes[e.id], exoActif = () => E.active.exos[E.active.etape - 1];
@@ -174,6 +175,20 @@
 
   // --- Réglages ---
   const STATUTS = { local: "Enregistré sur cet appareil seulement. Fais une copie de temps en temps.", chargement: "Synchronisation en cours…", ok: "Enregistré sur cet appareil et dans ton espace Claude privé.", attente: "Enregistré sur cet appareil. L'envoi vers ton espace Claude reprendra dès que possible." };
+  const RAPPELS = {
+    claude: "Disponibles dans l'app installée sur ton écran d'accueil, pas dans Claude.",
+    installer: "Sur iPhone, ouvre l'app depuis son icône. Pas encore d'icône ? Dans Safari : Partager, puis « Sur l'écran d'accueil ».",
+    bloque: "Elles sont bloquées. Sur ton iPhone : Réglages, Notifications, Hoop, puis autorise-les.",
+    eteint: "Elle arrive même iPhone verrouillé, et sur ton Apple Watch",
+    actif: "Elle arrive même iPhone verrouillé, et sur ton Apple Watch",
+  };
+  let activation = false;
+  function vueRappels() {
+    const e = R.etat(), nom = "Notification de fin de repos";
+    if (e === "claude" || e === "installer" || e === "bloque") return `<div><p>${nom}</p><p class="doux petit">${RAPPELS[e]}</p></div>`;
+    return `<label class="bascule"><span>${nom}<small>${activation ? "Activation en cours…" : RAPPELS[e]}</small></span><input type="checkbox" id="r-rappel" data-c="rappel"${e === "actif" || activation ? " checked" : ""}${activation ? " disabled" : ""}></label>
+      ${e === "actif" ? `<div><button class="b large" data-a="essayerRappel">Essayer la notification</button><p class="doux petit" style="margin-top:8px">La montre ne sonne que si l'iPhone est verrouillé : appuie sur son bouton latéral pendant le repos. Il faut du réseau, et l'heure est précise à quelques secondes près. L'envoi passe par le service gratuit ntfy.sh, qui ne reçoit ni tes exercices ni tes charges.</p></div>` : ""}`;
+  }
   function vueReglages() {
     const r = E.reglages, b = (c, nom, aide) => `<label class="bascule"><span>${nom}<small>${aide}</small></span><input type="checkbox" id="r-${c}" data-c="reglage" data-champ="${c}"${r[c] ? " checked" : ""}></label>`;
     const avenir = E.matchs.filter(m => m.date >= L.cleJour(Date.now())).sort((a, b) => a.date.localeCompare(b.date));
@@ -182,7 +197,7 @@
         <button class="b large" data-a="match" data-v="">${ico("plus")}Ajouter un match</button></section>
       <section><h2>Entraînements club</h2><div class="choix">${ORDRE.map(j => `<button data-a="club" data-v="${j}" aria-label="${JOURS[j]}" aria-pressed="${E.club.jours.includes(j)}">${JOURS[j].slice(0, 3)}</button>`).join("")}</div>
         <div class="grille2" style="margin-top:12px"><label class="champ">Début<input type="time" id="club-debut" data-c="club" data-champ="debut" value="${h(E.club.debut)}"></label><label class="champ">Fin<input type="time" id="club-fin" data-c="club" data-champ="fin" value="${h(E.club.fin)}"></label></div></section>
-      <section><h2>Séances</h2><div class="pile">${b("auto", "Augmenter les charges automatiquement", "Si tu réussis plus lourd que prévu, la prochaine même séance démarre à la nouvelle charge")}${b("son", "Son de fin de repos", "Écran allumé et application ouverte")}${b("ecran", "Garder l'écran allumé", "Pendant une séance, si le téléphone l'autorise")}
+      <section><h2>Séances</h2><div class="pile">${b("auto", "Augmenter les charges automatiquement", "Si tu réussis plus lourd que prévu, la prochaine même séance démarre à la nouvelle charge")}${b("son", "Son de fin de repos", "Écran allumé et application ouverte")}${vueRappels()}${b("ecran", "Garder l'écran allumé", "Pendant une séance, si le téléphone l'autorise")}
         <div><p style="margin-bottom:8px">Objectif par semaine</p>${choix("objectif", [1, 2, 3, 4].map(n => [String(n), n]), String(r.objectif), "Objectif par semaine")}</div></div></section>
       <section><h2>Mes données</h2><p class="doux" id="statut">${STATUTS[S.statut()]}</p><div class="pile" style="margin-top:14px"><button class="b large" data-a="exporter">Faire une copie</button><button class="b large" data-a="importer">Restaurer une copie</button></div>
         <p style="margin-top:22px">Totaux repris de l'ancienne application</p><div class="grille2" style="margin-top:8px"><label class="champ">Séances<input id="rep-seances" data-c="reprise" data-champ="seances" inputmode="numeric" value="${E.reprise.seances}"></label><label class="champ">Séries<input id="rep-series" data-c="reprise" data-champ="series" inputmode="numeric" value="${E.reprise.series}"></label></div>
@@ -398,6 +413,7 @@
     copier: async (v, d, el) => { const z = $("#copie"); try { await navigator.clipboard.writeText(z.value); el.textContent = "Texte copié"; copieFaite(); } catch { z.focus(); z.select(); el.textContent = "Texte sélectionné : copie-le à la main"; } },
     importer: () => ouvrir(`<div class="pile"><h2>Restaurer une copie</h2><p class="doux">Elle remplacera tout ce qui est dans l'application.</p><label class="champ">Fichier de copie<input type="file" id="fichierCopie" data-c="fichierCopie" accept=".txt,.json,text/plain,application/json"></label><label class="champ">Ou colle le texte<textarea id="colle" rows="5"></textarea></label><p id="i-err" role="alert"></p><button class="b fort large" data-a="restaurer">Restaurer</button><button class="b nu large" data-a="fermer">Annuler</button></div>`),
     restaurer: () => { let n = null; try { n = L.verifier(JSON.parse($("#colle").value)); } catch {} if (!n) { $("#i-err").textContent = "Ce texte n'est pas une copie complète de Hoop Performance. Rien n'a été modifié."; return; } fermer(); remplacer(n, "Copie restaurée."); },
+    essayerRappel: async (v, d, el) => { el.disabled = true; const ok = await R.essayer(); el.disabled = false; toast(ok ? "C'est parti : verrouille ton iPhone, elle arrive dans 10 à 25 secondes." : "Envoi impossible. Vérifie le réseau, puis réessaie."); },
     effacer: () => confirmer("Tout effacer ?", "Séances, charges, matchs et réglages reviendront à zéro. Fais d'abord une copie si tu veux les garder.", "Tout effacer", () => remplacer({ ...D.etat(), reprise: { seances: 0, series: 0 } }, "Données effacées.")),
   };
   const texteCopie = () => { const { synchro, ...propre } = E; return JSON.stringify(propre); };
@@ -425,6 +441,13 @@
     dateSeance: el => { const s = E.seances.find(x => x.id === ui.seance); if (!el.value || el.value > L.cleJour(Date.now())) return rendre(); const j = L.deCle(el.value), v = new Date(s.debut), n = new Date(j.getFullYear(), j.getMonth(), j.getDate(), v.getHours(), v.getMinutes()).getTime(); s.fin += n - s.debut; s.debut = n; s.maj = Date.now(); sauver(); },
     serie: (el, d) => { const s = E.seances.find(x => x.id === ui.seance), z = s.exos[d.i].sets[d.k], n = vide(d.champ, el.value) ? null : lireNombre(d.champ, el.value); if (n !== undefined) { z[d.champ] = n; s.maj = Date.now(); } sauver(); },
     reglage: (el, d) => { E.reglages[d.champ] = el.checked; sauver(); if (d.champ === "son" && el.checked) { reveillerSon(); son(); } },
+    rappel: async el => {
+      if (!el.checked) { const fini = R.desactiver(); rendre(); return fini; }
+      const attente = R.activer(); activation = true; rendre(); // activer() d'abord : iOS veut la demande dans l'appui
+      const e = await attente.catch(() => "panne"); activation = false; if (ui.onglet === "reglages" && !ui.plein) rendre();
+      toast(e === "actif" ? "Notifications activées. Fais un essai." : e === "panne" ? "Activation impossible pour l'instant. Vérifie le réseau, puis réessaie." : "Notifications non autorisées.");
+      if (e === "actif") R.suivre(L.rappelRepos(E));
+    },
     club: (el, d) => { if (el.value) E.club[d.champ] = el.value; garder(); },
     reprise: (el, d) => { const n = L.nombre(el.value, 100000); if (n != null) E.reprise[d.champ] = Math.round(n); sauver(); },
   };
@@ -443,8 +466,9 @@
     const change = JSON.stringify(n) !== JSON.stringify(E); E = n;
     if (change && !(document.activeElement?.matches?.("input,textarea") || $("#dialogue").open)) rendre();
   }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { if (!ui.plein) rendre(); else { tic(); ecranAllume(); } if (globalThis.claude?.use) synchroniser(); } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { R.preparer(); R.nettoyer(); if (!ui.plein) rendre(); else { tic(); ecranAllume(); } if (globalThis.claude?.use) synchroniser(); } });
   addEventListener("online", () => S.pousser());
+  R.surPanne(() => annulation || toast("Pas de notification pour ce repos : ntfy ne répond pas. Garde l'app ouverte pour le son."));
   (async () => {
     const connu = !!S.lire();
     if (!connu && globalThis.claude?.use) await Promise.race([synchroniser(), new Promise(r => setTimeout(r, 10000))]); else synchroniser();
@@ -455,6 +479,7 @@
       const ancienne = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (ancienne) toast("Nouvelle version prête.", () => location.reload(), "Recharger"); });
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+      R.suivre(L.rappelRepos(E)); R.preparer(); R.nettoyer();
     }
   })();
 })();

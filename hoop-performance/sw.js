@@ -1,7 +1,7 @@
 // Hors ligne : tout est servi depuis le cache, même avec un mauvais réseau à la salle.
 // À chaque modification de l'app, augmenter le numéro de version pour que les téléphones se mettent à jour.
-const CACHE = "hoop-performance-v2";
-const FICHIERS = ["./index.html", "./style.css", "./donnees.js", "./logique.js", "./stockage.js", "./app.js", "./manifest.webmanifest",
+const CACHE = "hoop-performance-v3";
+const FICHIERS = ["./index.html", "./style.css", "./donnees.js", "./logique.js", "./stockage.js", "./rappels.js", "./app.js", "./manifest.webmanifest",
   "./icone.svg", "./icone-180.png", "./icone-512.png", "./polices/dm-sans.woff2", "./polices/barlow-condensed-700.woff2"];
 self.addEventListener("install", e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FICHIERS.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
@@ -15,4 +15,30 @@ self.addEventListener("fetch", e => {
     const c = await caches.open(CACHE);
     return await c.match(e.request.mode === "navigate" ? "./index.html" : e.request, { ignoreSearch: true }) || fetch(e.request);
   })());
+});
+
+// --- Notifications (voir rappels.js) ---
+const LOGO = new URL("./icone-180.png", location).href;
+async function rappel() {
+  try { return await (await (await caches.open("hoop-rappel")).match("rappel")).json(); } catch { return null; }
+}
+async function contenu(m) {
+  if (m.event === "subscription_expiring") return { titre: "Hoop Performance", texte: "Ouvre l'app pour continuer à recevoir tes fins de repos." };
+  if (m.message?.sequence_id === "essai") return { titre: "Notification d'essai", texte: "Tout fonctionne : tes fins de repos arriveront ici." };
+  const r = await Promise.race([rappel(), new Promise(f => setTimeout(f, 1000))]), reste = r?.fin ? Math.round((r.fin - Date.now()) / 1000) : 0;
+  if (r?.passe || reste < -120) return { titre: "Repos déjà passé", texte: "Rien à faire.", muet: true };
+  return { titre: reste > 1 ? `Fin du repos dans ${reste} s` : "Repos terminé", texte: r?.texte || "C'est reparti." };
+}
+// iOS exige une notification visible à chaque message reçu, sinon il coupe l'abonnement.
+async function prevenir(donnees) {
+  let m = {}; try { m = donnees.json(); } catch {}
+  const { titre, texte, muet } = await contenu(m), anciennes = await self.registration.getNotifications().catch(() => []);
+  const ouverte = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).some(c => c.visibilityState === "visible"); // l'app sonne déjà
+  await self.registration.showNotification(titre, { body: texte, icon: LOGO, lang: "fr", silent: !!muet || ouverte });
+  for (const n of anciennes) n.close();
+}
+self.addEventListener("push", e => e.waitUntil(prevenir(e.data)));
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil((async () => { const [c] = await self.clients.matchAll({ type: "window", includeUncontrolled: true }); return c ? c.focus() : self.clients.openWindow("./"); })());
 });

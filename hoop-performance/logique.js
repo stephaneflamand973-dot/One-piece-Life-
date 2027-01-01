@@ -267,6 +267,19 @@
       ...(o.synchro ? { synchro: true } : {}) });
   }
 
+  // Repos en cours, avec la série qui suit, pour la notification. Null s'il n'y a rien à annoncer.
+  function rappelRepos(etat) {
+    const a = etat.active, m = a?.minuteur;
+    if (!a || a.bilan || m?.type !== "repos") return null;
+    const libre = e => e.sets.some(s => !s.fait), i = a.etape - 1, ordre = [...a.exos.slice(Math.max(0, i)), ...a.exos.slice(0, Math.max(0, i))], e = ordre.find(libre);
+    if (!e) return { debut: m.debut, fin: m.fin, texte: "C'est reparti." };
+    const k = e.sets.findIndex(s => !s.fait), s = e.sets[k], u = e.unite === "s" ? " s" : s.charge ? "" : " reps";
+    return { debut: m.debut, fin: m.fin, texte: `${e.nom}, série ${k + 1} sur ${e.sets.length} : ${s.charge ? fr(s.charge) + " kg × " : ""}${s.reps}${u}` };
+  }
+  // Heure d'envoi à demander à ntfy, en secondes. Il envoie par vagues, toutes les 10 s : viser 5 s avant la fin tombe au plus juste.
+  // Il refuse un délai de moins de 10 s ; un repos si court n'a pas besoin de notification (null).
+  const heureRappel = (fin, t) => fin - t < 12000 ? null : Math.max(Math.floor((fin - 5000) / 1000), Math.ceil(t / 1000) + 11);
+
   globalThis.HoopLogique = { copie, arrondi, cleJour, deCle, ajoute, ecartJours, lundi, nombre, fr, faits, nbSeries, volume, chargeMax, force, alleger, duree, exosPrevus, creer, remplacer, montee, avantClub, heure, autresExos, copieARefaire, proposer, dernierLog, bilan, appliquer,
-    prochainMatch, derniere, prochaine, infosJour, meilleurJour, conseil, semaines, historique, disques, fusionner, verifier };
+    prochainMatch, derniere, prochaine, infosJour, meilleurJour, conseil, semaines, historique, disques, fusionner, verifier, rappelRepos, heureRappel };
 })();

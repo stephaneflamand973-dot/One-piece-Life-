@@ -23,6 +23,7 @@ const clic = (nom, exact = false) => p.getByRole("button", { name: nom, exact })
 const etat = () => p.evaluate(() => JSON.parse(localStorage.getItem("hoop-performance")));
 const texte = async t => assert.ok((await p.locator("body").innerText()).includes(t), "absent : " + t);
 
+const aCote = Promise.all([synchro(), nouveautes(), rappels()]); aCote.catch(() => {}); // indépendants : lancés en même temps que le parcours
 await p.goto(url); await p.waitForSelector(".heros"); await photo("01-accueil", true);
 await clic("Commencer", true); await photo("02-preparation"); await clic("C'est parti");
 await p.locator(".cases label").first().click(); await photo("03-echauffement"); await clic("Commencer les exercices");
@@ -64,7 +65,7 @@ await clic("Progrès"); await photo("13-progres", true); await p.locator(".rang"
 for (const w of [320, 740]) { await p.setViewportSize({ width: w, height: 800 }); for (const o of ["Accueil", "Séances", "Progrès", "Réglages"]) { await clic(o, true); await photo(`large-${w}-${o}`); } }
 // Hors ligne
 await p.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise((_, non) => { const c = new MessageChannel(); let n = 0; c.port1.onmessage = () => ++n > 2e5 ? non(new Error("hors ligne indisponible")) : c.port2.postMessage(0); c.port2.postMessage(0); })]));
-await Promise.all([synchro(), nouveautes()]);
+await aCote;
 serveur.close(); serveur.closeAllConnections(); await p.reload(); await p.waitForSelector(".heros"); assert.ok(await p.evaluate(() => document.fonts.ready.then(() => document.fonts.check("700 20px 'Barlow Condensed'"))));
 assert.deepEqual(erreurs, []); console.log("Parcours réussi"); await b.close();
 
@@ -116,4 +117,47 @@ async function nouveautes() {
   await k("Tout effacer"); await q.locator("dialog").getByRole("button", { name: "Tout effacer" }).click();
   assert.equal((await lu()).seances.length, 0); await k("Restaurer une copie"); await q.setInputFiles("#fichierCopie", chemin); await q.waitForFunction(() => document.querySelector("#colle").value.length > 100); await k("Restaurer", true);
   e = await lu(); assert.equal(e.seances.length, 1); assert.equal(e.mesures.length, 2); await c.close();
+}
+
+// Notification de fin de repos : faux ntfy, qui suit les règles du vrai (canaux remplacés à chaque abonnement, même nom = remplacement, 10 s au moins)
+async function rappels() {
+  const complet = await chromium.launch({ channel: "chromium" }), c = await complet.newContext({ viewport: { width: 393, height: 852 }, locale: "fr-FR", permissions: ["notifications"] }); c.setDefaultTimeout(8000);
+  const q = await c.newPage(); q.on("pageerror", e => erreurs.push(e.message));
+  let canaux = [], panne = false, requetes = 0; const prevus = new Map();
+  await c.route("https://ntfy.sh/**", async route => {
+    const r = route.request(), u = new URL(r.url()), rep = (status, o) => route.fulfill({ status, headers: { "access-control-allow-origin": "*" }, json: o }); requetes++;
+    if (panne) return route.abort();
+    if (u.pathname === "/v1/config") return rep(200, { web_push_public_key: "BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc" });
+    if (u.pathname === "/v1/webpush") { const o = r.postDataJSON(); assert.ok(o.endpoint && o.auth); if (r.method() === "POST") { assert.ok(o.p256dh); canaux = o.topics; } else canaux = []; return rep(200, { success: true }); }
+    const [, canal, nom] = u.pathname.split("/"), at = +u.searchParams.get("at"); assert.match(canal, /^[-_A-Za-z0-9]{1,64}$/); assert.equal(r.method(), "POST"); assert.deepEqual(r.headers()["at"], undefined);
+    if (at < Math.floor(Date.now() / 1000) + 10) return rep(400, {});
+    assert.ok(!/squat|kg|\d/i.test(r.postData()), "rien de personnel"); prevus.set(canal + "/" + nom, at); return rep(200, {});
+  });
+  await q.addInitScript(() => { let s = null;
+    PushManager.prototype.getSubscription = async () => s;
+    PushManager.prototype.subscribe = async o => { if (!o.userVisibleOnly || !o.applicationServerKey) throw new Error("abonnement"); return s = { toJSON: () => ({ endpoint: "https://web.push.apple.com/essai", keys: { auth: "a", p256dh: "p" } }), unsubscribe: async () => { s = null; return true; } }; }; });
+  const attendus = () => canaux.flatMap(x => prevus.has(x + "/repos") && prevus.get(x + "/repos") * 1000 > Date.now() ? [prevus.get(x + "/repos")] : []);
+  const attendre = async (f, quoi) => { for (let i = 0; i < 60; i++) { if (await f()) return; await new Promise(r => setTimeout(r, 100)); } assert.fail(quoi); };
+  const k = (nom, exact = false) => q.getByRole("button", { name: nom, exact }).first().click(), fin = () => q.evaluate(() => JSON.parse(localStorage.getItem("hoop-performance")).active.minuteur?.fin);
+  const cdp = await c.newCDPSession(q); let id; cdp.on("ServiceWorker.workerRegistrationUpdated", e => { id = e.registrations.find(x => !x.isDeleted)?.registrationId ?? id; }); await cdp.send("ServiceWorker.enable");
+  const pousser = o => cdp.send("ServiceWorker.deliverPushMessage", { origin: new URL(url).origin, registrationId: id, data: JSON.stringify(o) });
+  const affichees = () => q.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map(n => [n.title, n.body]));
+  await q.goto(url); await q.waitForSelector(".heros"); await q.evaluate(() => navigator.serviceWorker.ready.then(() => 0)); assert.equal(requetes, 0, "aucun envoi tant que ce n'est pas activé");
+  await k("Réglages"); await q.locator("#r-rappel").click(); await q.getByText("Notifications activées").waitFor(); assert.equal(canaux.length, 1);
+  await k("Essayer la notification"); await q.getByText("verrouille ton iPhone, elle").waitFor(); assert.ok(prevus.has(canaux[0] + "/essai"));
+  await pousser({ event: "message", message: { event: "message", sequence_id: "essai" } }); await attendre(async () => (await affichees())[0]?.[0] === "Notification d'essai", "essai affiché");
+  if (dossier) { await q.evaluate(() => { document.querySelector("#toast").innerHTML = ""; document.querySelector("#r-rappel").scrollIntoView({ block: "center" }); }); await q.screenshot({ path: `${dossier}/30-rappels.png` }); }
+  // Repos : une heure prévue, déplacée par ±15, remplacée par la série suivante, annulée par « Passer »
+  await k("Accueil"); await k("Commencer", true); await k("C'est parti"); await k("Squat libre"); await k("Valider la série 1"); await attendre(() => attendus().length === 1, "repos annoncé"); const f1 = await fin(); assert.ok(Math.abs(attendus()[0] * 1000 + 5000 - f1) <= 1000);
+  const note = t => attendre(() => q.evaluate(async t => (await (await (await caches.open("hoop-rappel")).match("rappel"))?.text())?.includes(t), t), "note pour sw.js : " + t);
+  await note("série 2"); await pousser({ event: "message", message: { event: "message", sequence_id: "repos" } }); await attendre(async () => { const n = await affichees(); return n.length === 1 && /^Fin du repos dans \d+ s$/.test(n[0][0]) && /^Squat libre, série 2 sur \d : 70 kg × \d+$/.test(n[0][1]); }, "exercice ajouté sur le téléphone");
+  await k("15 secondes de plus"); await k("15 secondes de plus"); await attendre(() => Math.abs(attendus()[0] * 1000 + 5000 - f1 - 30000) <= 1000, "repos allongé"); assert.equal(attendus().length, 1);
+  await k("Valider la série 2"); const f2 = await fin(); await attendre(() => attendus().length === 1 && Math.abs(attendus()[0] * 1000 + 5000 - f2) <= 1000, "repos suivant");
+  await q.reload(); await q.waitForSelector(".etapes"); const avant = canaux[0]; await k("Passer", true); await attendre(() => canaux[0] !== avant && !attendus().length, "repos passé, annulé"); assert.equal(canaux.length, 1);
+  await note("passe"); await pousser({ event: "message", message: { event: "message", sequence_id: "repos" } }); await attendre(async () => (await affichees()).some(n => n[0] === "Repos déjà passé"), "jamais de message muet pour iOS");
+  // Sans réseau : l'app continue et le dit une fois ; au retour, le repos suivant est annoncé
+  panne = true; await k("Valider la série 3"); await q.getByText("ntfy ne répond pas").waitFor(); assert.ok(await fin()); panne = false; await k("15 secondes de plus"); await attendre(() => attendus().length === 1, "reprise");
+  await k("Options"); await k("Abandonner la séance"); await k("Abandonner", true); await attendre(() => !attendus().length, "séance abandonnée"); await k("Annuler"); await attendre(() => attendus().length === 1, "abandon annulé");
+  await k("Réglages"); await q.locator("#r-rappel").click(); await attendre(() => !canaux.length, "désactivé"); const n = requetes; await k("Accueil"); await k("Reprendre ma séance"); await k("15 secondes de plus"); await q.waitForTimeout(900); assert.equal(requetes, n, "plus aucun envoi");
+  await complet.close();
 }
