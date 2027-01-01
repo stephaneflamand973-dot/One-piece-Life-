@@ -8,5 +8,10 @@
   // Seul site autorisé à programmer des rappels
   "vars": { "SITE": "https://stephaneflamand973-dot.github.io" },
   "durable_objects": { "bindings": [{ "name": "RAPPELS", "class_name": "Rappel" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rappel"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rappel"] }],
+  // Versions d'essai des autres branches : mêmes réglages, mémoire séparée
+  "previews": {
+    "vars": { "SITE": "https://stephaneflamand973-dot.github.io" },
+    "durable_objects": { "bindings": [{ "name": "RAPPELS", "class_name": "Rappel" }] }
+  }
 }
