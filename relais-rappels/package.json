@@ -1,0 +1,9 @@
+{
+  "name": "hoop-rappels",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Relais personnel de Hoop Performance : envoie la notification de fin de repos à la bonne seconde.",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

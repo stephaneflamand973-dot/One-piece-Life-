@@ -184,10 +184,10 @@
   };
   let activation = false;
   function vueRappels() {
-    const e = R.etat(), nom = "Notification de fin de repos";
+    const e = R.etat(), nom = "Notification de fin de repos"; if (e === "absent") return "";
     if (e === "claude" || e === "installer" || e === "bloque") return `<div><p>${nom}</p><p class="doux petit">${RAPPELS[e]}</p></div>`;
     return `<label class="bascule"><span>${nom}<small>${activation ? "Activation en cours…" : RAPPELS[e]}</small></span><input type="checkbox" id="r-rappel" data-c="rappel"${e === "actif" || activation ? " checked" : ""}${activation ? " disabled" : ""}></label>
-      ${e === "actif" ? `<div><button class="b large" data-a="essayerRappel">Essayer la notification</button><p class="doux petit" style="margin-top:8px">La montre ne sonne que si l'iPhone est verrouillé : appuie sur son bouton latéral pendant le repos. Il faut du réseau, et l'heure est précise à quelques secondes près. L'envoi passe par le service gratuit ntfy.sh, qui ne reçoit ni tes exercices ni tes charges.</p></div>` : ""}`;
+      ${e === "actif" ? `<div><button class="b large" data-a="essayerRappel">Essayer la notification</button><p class="doux petit" style="margin-top:8px">La montre ne sonne que si l'iPhone est verrouillé : appuie sur son bouton latéral pendant le repos. Il faut du réseau. Tes exercices et tes charges ne quittent pas ton téléphone.</p></div>` : ""}`;
   }
   function vueReglages() {
     const r = E.reglages, b = (c, nom, aide) => `<label class="bascule"><span>${nom}<small>${aide}</small></span><input type="checkbox" id="r-${c}" data-c="reglage" data-champ="${c}"${r[c] ? " checked" : ""}></label>`;
@@ -413,7 +413,7 @@
     copier: async (v, d, el) => { const z = $("#copie"); try { await navigator.clipboard.writeText(z.value); el.textContent = "Texte copié"; copieFaite(); } catch { z.focus(); z.select(); el.textContent = "Texte sélectionné : copie-le à la main"; } },
     importer: () => ouvrir(`<div class="pile"><h2>Restaurer une copie</h2><p class="doux">Elle remplacera tout ce qui est dans l'application.</p><label class="champ">Fichier de copie<input type="file" id="fichierCopie" data-c="fichierCopie" accept=".txt,.json,text/plain,application/json"></label><label class="champ">Ou colle le texte<textarea id="colle" rows="5"></textarea></label><p id="i-err" role="alert"></p><button class="b fort large" data-a="restaurer">Restaurer</button><button class="b nu large" data-a="fermer">Annuler</button></div>`),
     restaurer: () => { let n = null; try { n = L.verifier(JSON.parse($("#colle").value)); } catch {} if (!n) { $("#i-err").textContent = "Ce texte n'est pas une copie complète de Hoop Performance. Rien n'a été modifié."; return; } fermer(); remplacer(n, "Copie restaurée."); },
-    essayerRappel: async (v, d, el) => { el.disabled = true; const ok = await R.essayer(); el.disabled = false; toast(ok ? "C'est parti : verrouille ton iPhone, elle arrive dans 10 à 25 secondes." : "Envoi impossible. Vérifie le réseau, puis réessaie."); },
+    essayerRappel: async (v, d, el) => { el.disabled = true; const ok = await R.essayer(); el.disabled = false; toast(ok ? "C'est parti : verrouille ton iPhone, elle arrive dans 10 secondes." : "Envoi impossible. Vérifie le réseau, puis réessaie."); },
     effacer: () => confirmer("Tout effacer ?", "Séances, charges, matchs et réglages reviendront à zéro. Fais d'abord une copie si tu veux les garder.", "Tout effacer", () => remplacer({ ...D.etat(), reprise: { seances: 0, series: 0 } }, "Données effacées.")),
   };
   const texteCopie = () => { const { synchro, ...propre } = E; return JSON.stringify(propre); };
@@ -466,9 +466,9 @@
     const change = JSON.stringify(n) !== JSON.stringify(E); E = n;
     if (change && !(document.activeElement?.matches?.("input,textarea") || $("#dialogue").open)) rendre();
   }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { R.preparer(); R.nettoyer(); if (!ui.plein) rendre(); else { tic(); ecranAllume(); } if (globalThis.claude?.use) synchroniser(); } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { R.nettoyer(); if (!ui.plein) rendre(); else { tic(); ecranAllume(); } if (globalThis.claude?.use) synchroniser(); } });
   addEventListener("online", () => S.pousser());
-  R.surPanne(() => annulation || toast("Pas de notification pour ce repos : ntfy ne répond pas. Garde l'app ouverte pour le son."));
+  R.surPanne(() => annulation || toast("Pas de notification pour ce repos : le relais ne répond pas. Garde l'app ouverte pour le son."));
   (async () => {
     const connu = !!S.lire();
     if (!connu && globalThis.claude?.use) await Promise.race([synchroniser(), new Promise(r => setTimeout(r, 10000))]); else synchroniser();
@@ -479,7 +479,7 @@
       const ancienne = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (ancienne) toast("Nouvelle version prête.", () => location.reload(), "Recharger"); });
       navigator.serviceWorker.register("./sw.js").catch(() => {});
-      R.suivre(L.rappelRepos(E)); R.preparer(); R.nettoyer();
+      R.suivre(L.rappelRepos(E)); R.nettoyer();
     }
   })();
 })();

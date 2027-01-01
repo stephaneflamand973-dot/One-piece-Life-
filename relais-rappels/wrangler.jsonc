@@ -1,0 +1,10 @@
+{
+  "name": "hoop-rappels",
+  "main": "./src/index.js",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": true,
+  // Seul site autorisé à programmer des rappels
+  "vars": { "SITE": "https://stephaneflamand973-dot.github.io" },
+  "durable_objects": { "bindings": [{ "name": "RAPPELS", "class_name": "Rappel" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rappel"] }]
+}

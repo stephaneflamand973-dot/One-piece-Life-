@@ -23,8 +23,7 @@ async function rappel() {
   try { return await (await (await caches.open("hoop-rappel")).match("rappel")).json(); } catch { return null; }
 }
 async function contenu(m) {
-  if (m.event === "subscription_expiring") return { titre: "Hoop Performance", texte: "Ouvre l'app pour continuer à recevoir tes fins de repos." };
-  if (m.message?.sequence_id === "essai") return { titre: "Notification d'essai", texte: "Tout fonctionne : tes fins de repos arriveront ici." };
+  if (m.type === "essai") return { titre: "Notification d'essai", texte: "Tout fonctionne : tes fins de repos arriveront ici." };
   const r = await Promise.race([rappel(), new Promise(f => setTimeout(f, 1000))]), reste = r?.fin ? Math.round((r.fin - Date.now()) / 1000) : 0;
   if (r?.passe || reste < -120) return { titre: "Repos déjà passé", texte: "Rien à faire.", muet: true };
   return { titre: reste > 1 ? `Fin du repos dans ${reste} s` : "Repos terminé", texte: r?.texte || "C'est reparti." };
