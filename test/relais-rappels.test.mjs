@@ -15,5 +15,5 @@ test("relais : signature VAPID valide, pour Apple, pendant moins de 24 h", async
 test("relais : n'appelle que les services de notification, et sert le bon site", () => {
   for (const a of ["https://web.push.apple.com/Q1", "https://fcm.googleapis.com/fcm/send/x", "https://updates.push.services.mozilla.com/wpush/v2/x"]) assert.ok(adresseValide(a), a);
   for (const a of ["http://web.push.apple.com/x", "https://web.push.apple.com.pirate.test/", "https://pirate.test/?web.push.apple.com", "https://web.push.apple.com:8443/", "https://x@pirate.test/", "https://localhost/", "", null]) assert.ok(!adresseValide(a), String(a));
-  assert.match(readFileSync("relais-rappels/wrangler.jsonc", "utf8"), /"SITE": "https:\/\/[a-z0-9-]+\.github\.io"/);
+  assert.match(readFileSync("wrangler.jsonc", "utf8"), /"SITE": "https:\/\/[a-z0-9-]+\.github\.io"/);
 });

@@ -1,6 +1,8 @@
 {
-  "name": "hoop-rappels",
-  "main": "./src/index.js",
+  // Cloudflare est relié à ce dépôt : à chaque modification de main, il réinstalle le relais des notifications de Hoop Performance.
+  // Rien d'autre du dépôt n'est envoyé chez Cloudflare. Voir relais-rappels/README.md.
+  "name": "one-piece-life",
+  "main": "./relais-rappels/src/index.js",
   "compatibility_date": "2026-07-01",
   "workers_dev": true,
   // Seul site autorisé à programmer des rappels
