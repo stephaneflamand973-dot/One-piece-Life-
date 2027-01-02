@@ -180,14 +180,14 @@
     installer: "Sur iPhone, ouvre l'app depuis son icône. Pas encore d'icône ? Dans Safari : Partager, puis « Sur l'écran d'accueil ».",
     bloque: "Elles sont bloquées. Sur ton iPhone : Réglages, Notifications, Hoop, puis autorise-les.",
     eteint: "Elle arrive même iPhone verrouillé, et sur ton Apple Watch",
-    actif: "Elle arrive même iPhone verrouillé, et sur ton Apple Watch",
+    actif: "Temps restant et fin du repos, même iPhone verrouillé, et sur ton Apple Watch",
   };
   let activation = false;
   function vueRappels() {
-    const e = R.etat(), nom = "Notification de fin de repos"; if (e === "absent") return "";
+    const e = R.etat(), nom = "Repos dans les notifications"; if (e === "absent") return "";
     if (e === "claude" || e === "installer" || e === "bloque") return `<div><p>${nom}</p><p class="doux petit">${RAPPELS[e]}</p></div>`;
     return `<label class="bascule"><span>${nom}<small>${activation ? "Activation en cours…" : RAPPELS[e]}</small></span><input type="checkbox" id="r-rappel" data-c="rappel"${e === "actif" || activation ? " checked" : ""}${activation ? " disabled" : ""}></label>
-      ${e === "actif" ? `<div><button class="b large" data-a="essayerRappel">Essayer la notification</button><p class="doux petit" style="margin-top:8px">La montre ne sonne que si l'iPhone est verrouillé : appuie sur son bouton latéral pendant le repos. Il faut du réseau. Tes exercices et tes charges ne quittent pas ton téléphone.</p></div>` : ""}`;
+      ${e === "actif" ? `<div><button class="b large" data-a="essayerRappel"${ui.essai?.attente ? " disabled" : ""}>Essayer la notification</button>${ui.essai ? `<p role="status" style="margin-top:8px">${h(ui.essai.texte)}</p>` : ""}<p class="doux petit" style="margin-top:8px">Le temps restant s'affiche dans tes notifications dès que tu verrouilles l'iPhone ou que tu quittes l'app. La montre ne sonne que si l'iPhone est verrouillé : appuie sur son bouton latéral pendant le repos. Il faut du réseau. Tes exercices et tes charges ne quittent pas ton téléphone.</p></div>` : ""}`;
   }
   function vueReglages() {
     const r = E.reglages, b = (c, nom, aide) => `<label class="bascule"><span>${nom}<small>${aide}</small></span><input type="checkbox" id="r-${c}" data-c="reglage" data-champ="${c}"${r[c] ? " checked" : ""}></label>`;
@@ -413,7 +413,16 @@
     copier: async (v, d, el) => { const z = $("#copie"); try { await navigator.clipboard.writeText(z.value); el.textContent = "Texte copié"; copieFaite(); } catch { z.focus(); z.select(); el.textContent = "Texte sélectionné : copie-le à la main"; } },
     importer: () => ouvrir(`<div class="pile"><h2>Restaurer une copie</h2><p class="doux">Elle remplacera tout ce qui est dans l'application.</p><label class="champ">Fichier de copie<input type="file" id="fichierCopie" data-c="fichierCopie" accept=".txt,.json,text/plain,application/json"></label><label class="champ">Ou colle le texte<textarea id="colle" rows="5"></textarea></label><p id="i-err" role="alert"></p><button class="b fort large" data-a="restaurer">Restaurer</button><button class="b nu large" data-a="fermer">Annuler</button></div>`),
     restaurer: () => { let n = null; try { n = L.verifier(JSON.parse($("#colle").value)); } catch {} if (!n) { $("#i-err").textContent = "Ce texte n'est pas une copie complète de Hoop Performance. Rien n'a été modifié."; return; } fermer(); remplacer(n, "Copie restaurée."); },
-    essayerRappel: async (v, d, el) => { el.disabled = true; const ok = await R.essayer(); el.disabled = false; toast(ok ? "C'est parti : verrouille ton iPhone, elle arrive dans 10 secondes." : "Envoi impossible. Vérifie le réseau, puis réessaie."); },
+    essayerRappel: async () => {
+      const dire = (texte, attente) => { ui.essai = { texte, attente }; if (ui.onglet === "reglages" && !ui.plein) rendre(); };
+      dire("Envoi…", true);
+      if (!await R.essayer()) return dire("Envoi impossible. Vérifie le réseau, puis réessaie.");
+      dire("C'est parti : verrouille ton iPhone, elle arrive dans 10 secondes.", true);
+      const r = await R.resultat(), heure = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      dire(!r ? "Le relais n'a pas confirmé l'envoi. Vérifie le réseau, puis réessaie."
+        : r.statut < 300 ? `Notification acceptée à ${heure}. Rien reçu ? Dans Réglages de l'iPhone, Notifications, Hoop, autorise l'écran verrouillé et les sons, et coupe le mode Concentration.`
+        : `Notification refusée (${r.statut} ${r.raison}). Réessaie une fois. Si ça recommence, envoie cette ligne à Claude.`);
+    },
     effacer: () => confirmer("Tout effacer ?", "Séances, charges, matchs et réglages reviendront à zéro. Fais d'abord une copie si tu veux les garder.", "Tout effacer", () => remplacer({ ...D.etat(), reprise: { seances: 0, series: 0 } }, "Données effacées.")),
   };
   const texteCopie = () => { const { synchro, ...propre } = E; return JSON.stringify(propre); };

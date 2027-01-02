@@ -123,12 +123,14 @@ async function nouveautes() {
 async function rappels() {
   const complet = await chromium.launch({ channel: "chromium" }), c = await complet.newContext({ viewport: { width: 393, height: 852 }, locale: "fr-FR", permissions: ["notifications"] }); c.setDefaultTimeout(8000); // la version allégée refuse les notifications
   const q = await c.newPage(); q.on("pageerror", e => erreurs.push(e.message));
-  let panne = false, requetes = 0; const prevus = {};
+  let panne = false, requetes = 0, suivi = false, reponse = { statut: 201, raison: "" }; const prevus = {};
   await c.route("https://relais.test/**", async route => {
     const r = route.request(), rep = o => route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: o }); requetes++;
     if (panne) return route.abort();
     if (new URL(r.url()).pathname === "/cle") return rep({ cle: "BEMjM0sNxh41x0a6Lz3YaqkJ7AUhZefxsOQgw-at69i0fM1CybVBcj7-QQXf4N_tPCgFnOXdRbQ5jrSrr9Yg9Lc" });
-    const o = r.postDataJSON(); assert.deepEqual(Object.keys(o).sort(), ["abonnement", "dans", "type"], "rien de personnel"); assert.ok(o.abonnement.endpoint && o.abonnement.keys.auth);
+    const o = r.postDataJSON(); assert.ok(o.abonnement.endpoint && o.abonnement.keys.auth);
+    if (new URL(r.url()).pathname === "/resultat") { assert.deepEqual(Object.keys(o).sort(), ["abonnement", "type"]); return rep({ resultat: reponse }); }
+    assert.deepEqual(Object.keys(o).sort(), ["abonnement", "dans", "suivi", "type"], "rien de personnel"); if (o.type === "repos") suivi = o.suivi;
     if (o.dans === null) delete prevus[o.type]; else prevus[o.type] = Date.now() + o.dans; return rep({ ok: true });
   });
   await q.addInitScript(() => { let s = null;
@@ -143,11 +145,15 @@ async function rappels() {
   await q.goto(url); await q.waitForSelector(".heros"); await q.evaluate(() => navigator.serviceWorker.ready.then(() => 0)); assert.equal(requetes, 0, "aucun envoi tant que ce n'est pas activé");
   await k("Réglages"); panne = true; await q.locator("#r-rappel").click(); await q.getByText("Activation impossible").waitFor(); assert.ok(!(await q.locator("#r-rappel").isChecked())); panne = false;
   await q.locator("#r-rappel").click(); await q.getByText("Notifications activées").waitFor(); await k("Essayer la notification"); await q.getByText("verrouille ton iPhone, elle").waitFor(); assert.ok(proche(prevus.essai, Date.now() + 10000));
+  await q.getByText("Notification acceptée à").waitFor(); reponse = { statut: 400, raison: "BadWebPushTopic" }; await k("Essayer la notification"); await q.getByText("Notification refusée (400 BadWebPushTopic)").waitFor(); // la raison d'Apple est affichée
   await pousser("essai"); await attendre(async () => (await affichees())[0]?.[0] === "Notification d'essai", "essai affiché");
   if (dossier) { await q.evaluate(() => { document.querySelector("#toast").innerHTML = ""; document.querySelector("#r-rappel").scrollIntoView({ block: "center" }); }); await q.screenshot({ path: `${dossier}/30-rappels.png` }); }
   // Repos : un rappel prévu, déplacé par ±15, remplacé par la série suivante, annulé par « Passer »
   await k("Accueil"); await k("Commencer", true); await k("C'est parti"); await k("Squat libre"); await k("Valider la série 1"); await attendre(() => prevus.repos, "repos annoncé"); const f1 = await fin(); assert.ok(proche(prevus.repos, f1));
-  await note("série 2"); await pousser("repos"); await attendre(async () => { const n = await affichees(); return n.length === 1 && /^Fin du repos dans \d+ s$/.test(n[0][0]) && /^Squat libre, série 2 sur \d : 70 kg × \d+$/.test(n[0][1]); }, "exercice ajouté sur le téléphone");
+  await note("série 2"); await pousser("repos"); await attendre(async () => { const n = await affichees(); return n.length === 1 && /^Repos : encore \d min( \d+ s)?$/.test(n[0][0]) && /^Reprise à \d\d:\d\d\. Ensuite : Squat libre, série 2 sur \d : 70 kg × \d+$/.test(n[0][1]); }, "temps restant et exercice ajoutés sur le téléphone");
+  // iPhone verrouillé : le relais suit le temps restant ; de retour dans l'app, il ne garde que la fin
+  const voir = v => q.evaluate(v => { Object.defineProperty(document, "visibilityState", { value: v, configurable: true }); document.dispatchEvent(new Event("visibilitychange")); }, v);
+  assert.equal(suivi, false); await voir("hidden"); await attendre(() => suivi, "suivi au verrouillage"); assert.ok(proche(prevus.repos, f1)); await voir("visible"); await attendre(() => !suivi, "suivi arrêté au retour"); assert.ok(proche(prevus.repos, f1));
   const avant = requetes; await k("15 secondes de plus"); await k("15 secondes de plus"); await attendre(() => proche(prevus.repos, f1 + 30000), "repos allongé"); assert.equal(requetes, avant + 1, "un seul envoi pour deux appuis");
   await k("Valider la série 2"); const f2 = await fin(); await attendre(() => proche(prevus.repos, f2), "repos suivant");
   await q.reload(); await q.waitForSelector(".etapes"); await k("Passer", true); await attendre(() => !prevus.repos, "repos passé, annulé");

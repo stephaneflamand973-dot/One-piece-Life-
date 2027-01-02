@@ -51,7 +51,7 @@ export class Rappel extends DurableObject {
     const t = Date.now(), fini = t >= r.heure - AVANCE - 200;
     if (t < r.heure + 60000) { // trop tard, mieux vaut ne rien envoyer
       const x = await fetch(r.abonnement.endpoint, { method: "POST", body: await chiffrer(JSON.stringify({ type: r.type }), r.abonnement.keys),
-        headers: { authorization: await this.env.RAPPELS.get(this.env.RAPPELS.idFromName("cles")).entete(r.abonnement.endpoint), "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: "60", urgency: "high", topic: r.type } });
+        headers: { authorization: await this.env.RAPPELS.get(this.env.RAPPELS.idFromName("cles")).entete(r.abonnement.endpoint), "content-encoding": "aes128gcm", "content-type": "application/octet-stream", ttl: "60", urgency: "high" } }); // pas d'en-tête Topic : Apple refuse ceux dont la longueur n'est pas un multiple de 4
       const texte = x.ok ? "" : await x.text(); let raison = texte.slice(0, 80); try { raison = String(JSON.parse(texte).reason).slice(0, 80); } catch {}
       if (r.type === "essai") await this.ctx.storage.put("resultat", { statut: x.status, raison }); // l'app l'affiche, pour savoir où ça coince
       if (x.status === 429 || x.status >= 500) throw new Error("envoi " + x.status); // Cloudflare réessaie tout seul
